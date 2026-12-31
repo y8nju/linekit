@@ -1,4 +1,11 @@
 export {
+  Alert,
+  type AlertProps,
+  type AlertRole,
+  type AlertVariant,
+} from './Alert.js';
+
+export {
   Badge,
   type BadgeProps,
   type BadgeSize,
@@ -72,6 +79,12 @@ export {
   type SkeletonVariant,
 } from './Skeleton.js';
 
+export {
+  Pagination,
+  type PaginationProps,
+  type PaginationSize,
+} from './Pagination.js';
+
 export { Switch, type SwitchProps, type SwitchSize } from './Switch.js';
 
 export {
@@ -123,3 +136,9 @@ export {
   type ToastProviderProps,
   type ToastVariant,
 } from './Toast.js';
+
+export {
+  Tooltip,
+  type TooltipPlacement,
+  type TooltipProps,
+} from './Tooltip.js';

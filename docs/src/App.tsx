@@ -5,6 +5,7 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  Alert,
   Badge,
   Button,
   Card,
@@ -18,6 +19,7 @@ import {
   Divider,
   Input,
   Modal,
+  Pagination,
   Radio,
   RadioGroup,
   Select,
@@ -37,6 +39,7 @@ import {
   TabsTrigger,
   Textarea,
   Toast,
+  Tooltip,
   useToast,
 } from 'linekit';
 
@@ -70,6 +73,9 @@ const NAV: { title: string; items: { id: string; label: string }[] }[] = [
       { id: 'table', label: 'Table' },
       { id: 'modal', label: 'Modal' },
       { id: 'toast', label: 'Toast' },
+      { id: 'alert', label: 'Alert' },
+      { id: 'tooltip', label: 'Tooltip' },
+      { id: 'pagination', label: 'Pagination' },
       { id: 'divider', label: 'Divider' },
       { id: 'skeleton', label: 'Skeleton' },
     ],
@@ -521,6 +527,16 @@ function Accessibility() {
               <span className="g-kbd">Home</span> <span className="g-kbd">End</span>
             </TableCell>
             <TableCell>이동과 동시에 선택 (roving tabindex, 비활성 항목 건너뜀). 네이티브 radio라 폼 제출도 동작합니다.</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>Tooltip</TableCell>
+            <TableCell>호버 / 포커스 <span className="g-kbd">Esc</span></TableCell>
+            <TableCell>호버와 키보드 포커스 모두에서 열리고 Esc로 닫힙니다. aria-describedby로 트리거와 연결됩니다.</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>Alert / Pagination</TableCell>
+            <TableCell><span className="g-kbd">Tab</span> <span className="g-kbd">Enter</span></TableCell>
+            <TableCell>Alert는 role=&quot;status&quot;/&quot;alert&quot;로 공지되고, Pagination 현재 페이지는 aria-current=&quot;page&quot;와 이중선으로 표시됩니다.</TableCell>
           </TableRow>
           <TableRow>
             <TableCell>Toast</TableCell>
@@ -1392,11 +1408,160 @@ toast({ message: '긴급 알림', variant: 'double', duration: 0 });`}</Code>
   );
 }
 
+function AlertSection() {
+  const [showDismissible, setShowDismissible] = useState(true);
+  const variants = ['default', 'strong', 'dashed', 'soft', 'double'] as const;
+  const icon = (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square">
+      <rect x="2.5" y="2.5" width="11" height="11" />
+      <path d="M8 5v4M8 11.5v.01" />
+    </svg>
+  );
+  return (
+    <Section
+      id="alert"
+      no="18"
+      title="Alert"
+      en="Component"
+      lead="페이지 안에 고정되는 인라인 알림입니다. 긴급도는 색이 아니라 선의 종류로 표현합니다. strong/double은 role=&quot;alert&quot;, 나머지는 role=&quot;status&quot;로 공지되며 role=&quot;note&quot;로 정적 주석으로도 쓸 수 있습니다."
+    >
+      <Demo>
+        <div className="g-stack">
+          {variants.map((variant) => (
+            <Alert
+              key={variant}
+              variant={variant}
+              icon={icon}
+              title={`variant="${variant}"`}
+              description="선의 종류만으로 위계를 만드는 알림입니다."
+            />
+          ))}
+          {showDismissible ? (
+            <Alert
+              title="닫을 수 있는 알림"
+              description="dismissible이면 닫기 버튼이 생기고, 닫으면 스스로 사라집니다."
+              dismissible
+              onClose={() => setShowDismissible(false)}
+            />
+          ) : (
+            <Button variant="dashed" onClick={() => setShowDismissible(true)}>
+              알림 다시 보기
+            </Button>
+          )}
+        </div>
+      </Demo>
+      <Code>{`import { Alert } from 'linekit';
+
+<Alert title="공지" description="도면이 갱신되었습니다." />
+<Alert variant="double" title="긴급" dismissible onClose={...}>
+  본문은 children으로도 넣을 수 있습니다.
+</Alert>`}</Code>
+      <PropsTable
+        rows={[
+          ['variant', "'default' | 'strong' | 'dashed' | 'soft' | 'double'", "'default'", '선의 종류. strong/double은 긴급 공지'],
+          ['title / description', 'ReactNode', '—', '제목·본문. description이 없으면 children 사용'],
+          ['icon', 'ReactNode', '—', '왼쪽 아이콘 슬롯 (장식, aria-hidden)'],
+          ['dismissible / onClose', 'boolean / () => void', 'false', '닫기 버튼 표시, 닫을 때 콜백'],
+          ['role', "'alert' | 'status' | 'note'", 'variant 따라 자동', '라이브 영역 의미. note는 공지 없음'],
+        ]}
+      />
+    </Section>
+  );
+}
+
+function TooltipSection() {
+  return (
+    <Section
+      id="tooltip"
+      no="19"
+      title="Tooltip"
+      en="Component"
+      lead="호버와 키보드 포커스 모두에서 열리는 선 박스 툴팁입니다. Esc로 닫히고, 열려 있는 동안 트리거의 aria-describedby로 연결됩니다. 포털 없이 absolute로 배치됩니다."
+    >
+      <Demo>
+        <div className="g-stack">
+          <div className="g-row" style={{ padding: '2.5rem 3rem' }}>
+            <Tooltip content="위쪽 툴팁입니다" delay={0}>
+              <Button variant="secondary">top</Button>
+            </Tooltip>
+            <Tooltip content="아래쪽 툴팁입니다" placement="bottom" delay={0}>
+              <Button variant="secondary">bottom</Button>
+            </Tooltip>
+            <Tooltip content="왼쪽 툴팁입니다" placement="left" delay={0}>
+              <Button variant="secondary">left</Button>
+            </Tooltip>
+            <Tooltip content="오른쪽 툴팁입니다" placement="right" delay={0}>
+              <Button variant="secondary">right</Button>
+            </Tooltip>
+          </div>
+          <p className="g-note">Tab으로 버튼에 포커스한 뒤 Esc를 눌러 보세요. 기본 delay는 300ms입니다.</p>
+        </div>
+      </Demo>
+      <Code>{`import { Button, Tooltip } from 'linekit';
+
+<Tooltip content="저장 (Ctrl+S)" placement="top" delay={300}>
+  <Button>저장</Button>
+</Tooltip>`}</Code>
+      <PropsTable
+        rows={[
+          ['content', 'ReactNode', '—', '툴팁 본문 (role="tooltip")'],
+          ['placement', "'top' | 'bottom' | 'left' | 'right'", "'top'", '표시 방향'],
+          ['delay', 'number', '300', '호버·포커스 후 표시까지의 지연(ms)'],
+          ['open / defaultOpen / onOpenChange', 'boolean / boolean / (open) => void', '—', '제어/비제어 열림 상태'],
+          ['children', 'ReactElement', '—', '트리거. aria-describedby가 자동 연결됨'],
+        ]}
+      />
+    </Section>
+  );
+}
+
+function PaginationSection() {
+  const [page, setPage] = useState(6);
+  const [smallPage, setSmallPage] = useState(2);
+  return (
+    <Section
+      id="pagination"
+      no="20"
+      title="Pagination"
+      en="Component"
+      lead="페이지 탐색입니다. 현재 페이지는 채움이 아니라 이중선과 굵은 숫자로 표시하고 aria-current=&quot;page&quot;를 노출합니다. 먼 페이지는 점선 줄임표로 접힙니다."
+    >
+      <Demo>
+        <div className="g-stack">
+          <Pagination page={page} totalPages={20} onPageChange={setPage} />
+          <p className="g-note">현재 {page} / 20 페이지</p>
+          <Pagination
+            page={smallPage}
+            totalPages={5}
+            onPageChange={setSmallPage}
+            size="sm"
+          />
+          <Pagination page={1} totalPages={10} onPageChange={() => undefined} disabled />
+        </div>
+      </Demo>
+      <Code>{`import { Pagination } from 'linekit';
+
+<Pagination page={page} totalPages={20} onPageChange={setPage} />
+<Pagination page={page} totalPages={5} onPageChange={setPage} size="sm" />`}</Code>
+      <PropsTable
+        rows={[
+          ['page / totalPages', 'number', '—', '현재 페이지(1부터)와 전체 페이지 수'],
+          ['onPageChange', '(page: number) => void', '—', '페이지 변경 콜백'],
+          ['siblingCount / boundaryCount', 'number', '1 / 1', '현재 페이지 양옆·양끝에 고정 표시할 개수'],
+          ['size', "'sm' | 'md'", "'md'", '셀 크기'],
+          ['disabled / showPrevNext', 'boolean', 'false / true', '전체 비활성, 이전·다음 버튼 표시'],
+          ['prevLabel / nextLabel / ariaLabel', 'string', '이전/다음 페이지, 페이지 탐색', '접근성 라벨'],
+        ]}
+      />
+    </Section>
+  );
+}
+
 function DividerSection() {
   return (
     <Section
       id="divider"
-      no="18"
+      no="21"
       title="Divider"
       en="Component"
       lead="섹션을 나누는 선입니다. 인라인 라벨을 얹거나 세로 방향으로 쓸 수 있으며 role=&quot;separator&quot;를 노출합니다."
@@ -1437,7 +1602,7 @@ function SkeletonSection() {
   return (
     <Section
       id="skeleton"
-      no="19"
+      no="22"
       title="Skeleton"
       en="Component"
       lead="로딩 중 자리를 점선 프레임으로 표시합니다. aria-hidden으로 스크린리더에서는 숨겨집니다."
@@ -1590,7 +1755,7 @@ export default function App() {
           </p>
           <div className="g-hero-meta">
             <Badge variant="double" marker numeric>v0.1.0</Badge>
-            <Badge variant="dashed">컴포넌트 15종</Badge>
+            <Badge variant="dashed">컴포넌트 18종</Badge>
             <Badge>의존성 0개</Badge>
             <Badge>React ≥ 18</Badge>
             <Badge variant="soft">MIT</Badge>
@@ -1614,6 +1779,9 @@ export default function App() {
         <TableSection />
         <ModalSection />
         <ToastSection />
+        <AlertSection />
+        <TooltipSection />
+        <PaginationSection />
         <DividerSection />
         <SkeletonSection />
 

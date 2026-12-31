@@ -71,7 +71,7 @@ import { LINEKIT_TOKENS, LINEKIT_CSS_VARS } from 'linekit/tokens';
 
 ---
 
-## 컴포넌트 목록 (15종)
+## 컴포넌트 목록 (18종)
 
 | 컴포넌트 | 주요 변형 / 표현 방식 |
 | --- | --- |
@@ -88,6 +88,9 @@ import { LINEKIT_TOKENS, LINEKIT_CSS_VARS } from 'linekit/tokens';
 | `Checkbox` | 빈 사각 박스 + 레드 체크/부분선택 스트로크 (`indeterminate` 지원), `onCheckedChange(checked)`와 네이티브 `onChange` 모두 지원 |
 | `RadioGroup` | `RadioGroup` + `Radio`, 네이티브 radio 기반, `value` / `onValueChange`, `orientation`, 방향키 이동 + roving tabindex |
 | `Switch` | 점선/직선 사각 트랙 + 이동형 빈 사각 썸 & ON 세로 직선 표시, `onCheckedChange(checked)` |
+| `Alert` | `default` / `strong` / `dashed` / `soft` / `double`, `title` / `description` / `icon`, `dismissible`, `role`(`alert` / `status` / `note`) |
+| `Tooltip` | `placement`(`top` / `bottom` / `left` / `right`), `delay`, 호버·포커스 표시, `Esc` 닫기, `aria-describedby` 연결 |
+| `Pagination` | `page` / `totalPages` / `onPageChange`, `siblingCount` / `boundaryCount`, 현재 페이지는 이중선 + `aria-current` |
 | `Divider` | `horizontal` / `vertical`, `default` / `dashed` / `dotted` / `double` / `soft`, 인라인 `label` 지원 |
 | `Skeleton` | `default` / `text` / `rule`, 점선 외곽 프레임 펄스 애니메이션 (`lines` 스택 지원) |
 
@@ -268,6 +271,7 @@ src/
 │   ├── cn.ts                # className 병합 유틸
 │   └── useDialogA11y.ts     # 모달 포커스 트랩 / Esc / 포커스 복원 훅
 └── components/
+    ├── Alert.tsx
     ├── Badge.tsx
     ├── Button.tsx
     ├── Card.tsx
@@ -275,6 +279,7 @@ src/
     ├── Divider.tsx
     ├── Input.tsx
     ├── Modal.tsx
+    ├── Pagination.tsx
     ├── RadioGroup.tsx
     ├── Select.tsx
     ├── Skeleton.tsx
@@ -283,6 +288,7 @@ src/
     ├── Tabs.tsx
     ├── Textarea.tsx
     ├── Toast.tsx
+    ├── Tooltip.tsx
     └── index.ts
 ```
 
