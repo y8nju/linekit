@@ -9,6 +9,32 @@
     />
     <title>linekit — White + Red Line Design System</title>
     <script>
+      // Resolve language metadata before first paint (stored choice, else
+      // browser language) so crawlers and the first frame match the guide.
+      (function () {
+        var lang = 'ko';
+        try {
+          var storedLang = window.localStorage.getItem('linekit-guide-lang');
+          if (storedLang === 'ko' || storedLang === 'en') lang = storedLang;
+          else if ((window.navigator.language || '').toLowerCase().indexOf('en') === 0)
+            lang = 'en';
+        } catch (e) {
+          if ((window.navigator.language || '').toLowerCase().indexOf('en') === 0)
+            lang = 'en';
+        }
+        document.documentElement.lang = lang;
+        document.title =
+          lang === 'ko'
+            ? 'linekit — 화이트 + 레드 선 디자인 시스템'
+            : 'linekit — White + Red Line Design System';
+        var description = document.querySelector('meta[name="description"]');
+        if (description && lang === 'en') {
+          description.setAttribute(
+            'content',
+            'linekit — a two-color React component library guide built only from red straight, dashed, and double lines and sharp boxes on white'
+          );
+        }
+      })();
       // Resolve the theme before first paint (stored choice, else system)
       // so a dark-mode visit never flashes white.
       (function () {
@@ -27,8 +53,8 @@
           theme === 'dark' ? '#0a0a0a' : '#ffffff';
       })();
     </script>
-    <script type="module" crossorigin src="/linekit/assets/index-DsuyYO6h.js"></script>
-    <link rel="stylesheet" crossorigin href="/linekit/assets/index-j1NZVw6a.css">
+    <script type="module" crossorigin src="/linekit/assets/index-D4KZjGD5.js"></script>
+    <link rel="stylesheet" crossorigin href="/linekit/assets/index-DvFW7hNT.css">
   </head>
   <body>
     <div id="root"></div>
