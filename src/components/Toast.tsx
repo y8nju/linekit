@@ -92,6 +92,8 @@ export interface ToastOptions {
    *  The timer pauses while the toast is hovered or focused. */
   duration?: number;
   action?: ReactNode;
+  /** Accessible name for this toast's close button. Overrides the provider. */
+  closeLabel?: string;
 }
 
 export interface ToastItem extends ToastOptions {
@@ -112,6 +114,8 @@ export interface ToastProviderProps {
   position?: ToastPosition;
   defaultDuration?: number;
   maxToasts?: number;
+  /** Default accessible name for toast close buttons. Default: '알림 닫기'. */
+  closeLabel?: string;
 }
 
 interface TimerEntry {
@@ -133,6 +137,7 @@ export function ToastProvider({
   position = 'bottom-center',
   defaultDuration = 3200,
   maxToasts = 4,
+  closeLabel = '알림 닫기',
 }: ToastProviderProps) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const timersRef = useRef<Map<string, TimerEntry>>(new Map());
@@ -292,6 +297,7 @@ export function ToastProvider({
               message={item.message}
               variant={item.variant}
               action={item.action}
+              closeLabel={item.closeLabel ?? closeLabel}
               live={false}
               onClose={() => dismiss(item.id)}
             />

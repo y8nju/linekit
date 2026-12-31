@@ -102,6 +102,33 @@ describe('Pagination', () => {
     expect(screen.getByRole('button', { name: '이전 페이지' })).toBeEnabled();
   });
 
+  it('localizes numbered page labels with a formatter or template', () => {
+    const { rerender } = render(
+      <Pagination
+        page={2}
+        totalPages={3}
+        onPageChange={() => undefined}
+        pageLabel={(page) => `Page ${page}`}
+      />
+    );
+    expect(screen.getByRole('button', { name: 'Page 2' })).toHaveAttribute(
+      'aria-current',
+      'page'
+    );
+
+    rerender(
+      <Pagination
+        page={2}
+        totalPages={3}
+        onPageChange={() => undefined}
+        pageLabel="Go to page {page}"
+      />
+    );
+    expect(
+      screen.getByRole('button', { name: 'Go to page 3' })
+    ).toBeInTheDocument();
+  });
+
   it('collapses distant pages with ellipsis and keeps boundaries', () => {
     render(
       <Pagination page={10} totalPages={20} onPageChange={() => undefined} />

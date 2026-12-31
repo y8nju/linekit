@@ -3,6 +3,12 @@ import { cn } from '../utils/cn.js';
 
 export type PaginationSize = 'sm' | 'md';
 
+/**
+ * Accessible name for a numbered page button. Either a formatter receiving
+ * the page number, or a template string containing `{page}`.
+ */
+export type PaginationPageLabel = string | ((page: number) => string);
+
 export interface PaginationProps
   extends Omit<HTMLAttributes<HTMLElement>, 'onChange'> {
   /** Current page, 1-based. Clamped into range for display. */
@@ -18,6 +24,12 @@ export interface PaginationProps
   showPrevNext?: boolean;
   prevLabel?: string;
   nextLabel?: string;
+  /**
+   * Accessible name for numbered page buttons. Pass a formatter such as
+   * `(page) => 'Page ' + page` or a template such as `'Page {page}'`.
+   * Default: `(page) => page + ' 페이지'`.
+   */
+  pageLabel?: PaginationPageLabel;
   /** Accessible name of the nav landmark. Default: '페이지 탐색'. */
   ariaLabel?: string;
 }
@@ -99,6 +111,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
       showPrevNext = true,
       prevLabel = '이전 페이지',
       nextLabel = '다음 페이지',
+      pageLabel = (pageNumber: number) => `${pageNumber} 페이지`,
       ariaLabel = '페이지 탐색',
       className,
       ...rest
@@ -145,7 +158,11 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
                 'lk-pagination-item',
                 item === current && 'lk-pagination-item--current'
               )}
-              aria-label={`${item} 페이지`}
+              aria-label={
+                typeof pageLabel === 'function'
+                  ? pageLabel(item)
+                  : pageLabel.replaceAll('{page}', String(item))
+              }
               aria-current={item === current ? 'page' : undefined}
               disabled={disabled}
               onClick={() => go(item)}

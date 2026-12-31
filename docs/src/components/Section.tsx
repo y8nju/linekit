@@ -9,6 +9,39 @@ import {
   TableRow,
   useToast,
 } from 'linekit';
+import { useStrings, type Localized } from '../i18n';
+
+const STRINGS: Localized<{
+  copy: string;
+  copiedTitle: string;
+  copiedMessage: string;
+  copyFailedTitle: string;
+  copyFailedMessage: string;
+  propType: string;
+  propDefault: string;
+  propDesc: string;
+}> = {
+  ko: {
+    copy: '복사',
+    copiedTitle: '복사됨',
+    copiedMessage: '코드 스니펫을 클립보드에 복사했습니다.',
+    copyFailedTitle: '복사 실패',
+    copyFailedMessage: '브라우저가 클립보드 접근을 막았습니다. 직접 선택해 복사하세요.',
+    propType: '타입',
+    propDefault: '기본값',
+    propDesc: '설명',
+  },
+  en: {
+    copy: 'Copy',
+    copiedTitle: 'Copied',
+    copiedMessage: 'The code snippet was copied to your clipboard.',
+    copyFailedTitle: 'Copy failed',
+    copyFailedMessage: 'The browser blocked clipboard access. Select the code and copy it manually.',
+    propType: 'Type',
+    propDefault: 'Default',
+    propDesc: 'Description',
+  },
+};
 
 export function Section({
   id,
@@ -44,14 +77,15 @@ export function Demo({ children }: { children: ReactNode }) {
 
 export function Code({ title = 'Code', children }: { title?: string; children: string }) {
   const { toast } = useToast();
+  const t = useStrings(STRINGS);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(children);
-      toast({ title: '복사됨', message: '코드 스니펫을 클립보드에 복사했습니다.' });
+      toast({ title: t.copiedTitle, message: t.copiedMessage });
     } catch {
       toast({
-        title: '복사 실패',
-        message: '브라우저가 클립보드 접근을 막았습니다. 직접 선택해 복사하세요.',
+        title: t.copyFailedTitle,
+        message: t.copyFailedMessage,
         variant: 'strong',
       });
     }
@@ -61,7 +95,7 @@ export function Code({ title = 'Code', children }: { title?: string; children: s
       <div className="g-code-head">
         <span>{title}</span>
         <Button variant="ghost" size="sm" onClick={copy}>
-          복사
+          {t.copy}
         </Button>
       </div>
       <pre>
@@ -74,15 +108,16 @@ export function Code({ title = 'Code', children }: { title?: string; children: s
 export type PropRow = [name: string, type: string, def: string, desc: string];
 
 export function PropsTable({ rows, note }: { rows: PropRow[]; note?: ReactNode }) {
+  const t = useStrings(STRINGS);
   return (
     <>
       <Table grid>
         <TableHeader>
           <TableRow>
             <TableHead>Prop</TableHead>
-            <TableHead>타입</TableHead>
-            <TableHead>기본값</TableHead>
-            <TableHead>설명</TableHead>
+            <TableHead>{t.propType}</TableHead>
+            <TableHead>{t.propDefault}</TableHead>
+            <TableHead>{t.propDesc}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>

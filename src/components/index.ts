@@ -81,6 +81,7 @@ export {
 
 export {
   Pagination,
+  type PaginationPageLabel,
   type PaginationProps,
   type PaginationSize,
 } from './Pagination.js';

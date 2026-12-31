@@ -5,6 +5,19 @@ import { ToastProvider } from 'linekit';
 import 'linekit/styles.css';
 import './guide.css';
 import App from './App';
+import { LanguageProvider, useLanguage } from './i18n';
+
+function LocalizedToastProvider({ children }: { children: React.ReactNode }) {
+  const { lang } = useLanguage();
+  return (
+    <ToastProvider
+      position="bottom-right"
+      closeLabel={lang === 'ko' ? '알림 닫기' : 'Dismiss notification'}
+    >
+      {children}
+    </ToastProvider>
+  );
+}
 
 const rootEl = document.getElementById('root');
 if (!rootEl) throw new Error('#root element not found');
@@ -12,9 +25,11 @@ if (!rootEl) throw new Error('#root element not found');
 createRoot(rootEl).render(
   <StrictMode>
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-      <ToastProvider position="bottom-right">
-        <App />
-      </ToastProvider>
+      <LanguageProvider>
+        <LocalizedToastProvider>
+          <App />
+        </LocalizedToastProvider>
+      </LanguageProvider>
     </BrowserRouter>
   </StrictMode>
 );

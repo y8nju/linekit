@@ -160,3 +160,49 @@ describe('Toast', () => {
     expect(screen.queryAllByText('고정 알림')).toHaveLength(0);
   });
 });
+
+describe('Toast close labels', () => {
+  it('uses the provider label and lets an option override it', async () => {
+    function LabelTriggers() {
+      const { toast } = useToast();
+      return (
+        <>
+          <button
+            type="button"
+            onClick={() => toast({ message: 'Provider label', duration: 0 })}
+          >
+            provider
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              toast({
+                message: 'Option label',
+                duration: 0,
+                closeLabel: 'Close this toast',
+              })
+            }
+          >
+            option
+          </button>
+        </>
+      );
+    }
+
+    render(
+      <ToastProvider closeLabel="Dismiss notification">
+        <LabelTriggers />
+      </ToastProvider>
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'provider' }));
+    expect(
+      await screen.findByRole('button', { name: 'Dismiss notification' })
+    ).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'option' }));
+    expect(
+      await screen.findByRole('button', { name: 'Close this toast' })
+    ).toBeInTheDocument();
+  });
+});

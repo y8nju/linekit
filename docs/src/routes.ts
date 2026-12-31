@@ -1,37 +1,67 @@
+import type { Localized } from './i18n';
+
 export interface GuideRoute {
   /** Route path relative to the router basename (/linekit). */
   path: string;
   /** Legacy hash-anchor id, kept for old #button style links. */
   id: string;
-  label: string;
-  title: string;
+  label: Localized<string>;
+  title: Localized<string>;
 }
 
 export interface GuideGroup {
-  title: string;
+  title: Localized<string>;
   items: GuideRoute[];
 }
 
 const component = (id: string, label: string): GuideRoute => ({
   path: `/components/${id}`,
   id,
-  label,
-  title: `${label} — linekit`,
+  label: { ko: label, en: label },
+  title: { ko: `${label} — linekit`, en: `${label} — linekit` },
 });
 
 export const NAV: GuideGroup[] = [
   {
-    title: 'Guide',
+    title: { ko: '가이드', en: 'Guide' },
     items: [
-      { path: '/', id: 'home', label: '홈', title: 'linekit — White + Red Line Design System' },
-      { path: '/getting-started', id: 'getting-started', label: '시작하기', title: '시작하기 — linekit' },
-      { path: '/principles', id: 'principles', label: '디자인 원칙', title: '디자인 원칙 — linekit' },
-      { path: '/tokens', id: 'tokens', label: '디자인 토큰', title: '디자인 토큰 — linekit' },
-      { path: '/accessibility', id: 'accessibility', label: '접근성', title: '접근성 — linekit' },
+      {
+        path: '/',
+        id: 'home',
+        label: { ko: '홈', en: 'Home' },
+        title: {
+          ko: 'linekit — White + Red Line Design System',
+          en: 'linekit — White + Red Line Design System',
+        },
+      },
+      {
+        path: '/getting-started',
+        id: 'getting-started',
+        label: { ko: '시작하기', en: 'Getting Started' },
+        title: { ko: '시작하기 — linekit', en: 'Getting Started — linekit' },
+      },
+      {
+        path: '/principles',
+        id: 'principles',
+        label: { ko: '디자인 원칙', en: 'Design Principles' },
+        title: { ko: '디자인 원칙 — linekit', en: 'Design Principles — linekit' },
+      },
+      {
+        path: '/tokens',
+        id: 'tokens',
+        label: { ko: '디자인 토큰', en: 'Design Tokens' },
+        title: { ko: '디자인 토큰 — linekit', en: 'Design Tokens — linekit' },
+      },
+      {
+        path: '/accessibility',
+        id: 'accessibility',
+        label: { ko: '접근성', en: 'Accessibility' },
+        title: { ko: '접근성 — linekit', en: 'Accessibility — linekit' },
+      },
     ],
   },
   {
-    title: 'Components',
+    title: { ko: '컴포넌트', en: 'Components' },
     items: [
       component('button', 'Button'),
       component('card', 'Card'),

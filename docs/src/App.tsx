@@ -10,6 +10,7 @@ import {
 } from 'react-router-dom';
 import { Button } from 'linekit';
 import { ALL_ROUTES, NAV, routeByLegacyId, routeByPath } from './routes';
+import { useLanguage, useStrings, type Lang, type Localized } from './i18n';
 import { Home } from './pages/Home';
 import { GettingStarted } from './pages/GettingStarted';
 import { Principles } from './pages/Principles';
@@ -56,6 +57,65 @@ const COMPONENT_PAGES: Record<string, () => React.JSX.Element> = {
   skeleton: SkeletonSection,
 };
 
+const STRINGS: Localized<{
+  notFoundTitle: string;
+  pageNavLabel: string;
+  prev: string;
+  next: string;
+  menu: string;
+  closeMenu: string;
+  brandSub: [string, string];
+  navLabel: string;
+  languageLabel: string;
+}> = {
+  ko: {
+    notFoundTitle: '페이지를 찾을 수 없습니다 — linekit',
+    pageNavLabel: '이전/다음 페이지',
+    prev: '← 이전',
+    next: '다음 →',
+    menu: '메뉴',
+    closeMenu: '메뉴 닫기',
+    brandSub: ['White + Red 두 컬러', 'React 컴포넌트 라이브러리'],
+    navLabel: '가이드 목차',
+    languageLabel: '언어 선택',
+  },
+  en: {
+    notFoundTitle: 'Page not found — linekit',
+    pageNavLabel: 'Previous / next page',
+    prev: '← Previous',
+    next: 'Next →',
+    menu: 'Menu',
+    closeMenu: 'Close menu',
+    brandSub: ['White + Red, two colors only', 'React component library'],
+    navLabel: 'Guide contents',
+    languageLabel: 'Language',
+  },
+};
+
+function LanguageToggle() {
+  const { lang, setLang } = useLanguage();
+  const t = useStrings(STRINGS);
+  const options: { value: Lang; label: string }[] = [
+    { value: 'ko', label: 'KO' },
+    { value: 'en', label: 'EN' },
+  ];
+  return (
+    <div className="g-lang-toggle" role="group" aria-label={t.languageLabel}>
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          className={lang === option.value ? 'is-active' : undefined}
+          aria-pressed={lang === option.value}
+          onClick={() => setLang(option.value)}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function ComponentPage() {
   const { name } = useParams();
   const Page = name ? COMPONENT_PAGES[name] : undefined;
@@ -66,11 +126,14 @@ function ComponentPage() {
 /** Scroll to top and sync the document title on every route change. */
 function RouteEffects() {
   const { pathname } = useLocation();
+  const { lang } = useLanguage();
+  const t = useStrings(STRINGS);
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title =
-      routeByPath(pathname)?.title ?? '페이지를 찾을 수 없습니다 — linekit';
   }, [pathname]);
+  useEffect(() => {
+    document.title = routeByPath(pathname)?.title[lang] ?? t.notFoundTitle;
+  }, [pathname, lang, t]);
   return null;
 }
 
@@ -92,24 +155,26 @@ function LegacyHashRedirect() {
 
 function PageNav() {
   const { pathname } = useLocation();
+  const { lang } = useLanguage();
+  const t = useStrings(STRINGS);
   const index = ALL_ROUTES.findIndex((route) => route.path === pathname);
   if (index < 0) return null;
   const prev = ALL_ROUTES[index - 1];
   const next = ALL_ROUTES[index + 1];
   return (
-    <nav className="g-page-nav" aria-label="이전/다음 페이지">
+    <nav className="g-page-nav" aria-label={t.pageNavLabel}>
       {prev ? (
         <Link to={prev.path} className="g-page-nav-link">
-          <span className="g-page-nav-dir">← 이전</span>
-          <span>{prev.label}</span>
+          <span className="g-page-nav-dir">{t.prev}</span>
+          <span>{prev.label[lang]}</span>
         </Link>
       ) : (
         <span />
       )}
       {next && (
         <Link to={next.path} className="g-page-nav-link is-next">
-          <span className="g-page-nav-dir">다음 →</span>
-          <span>{next.label}</span>
+          <span className="g-page-nav-dir">{t.next}</span>
+          <span>{next.label[lang]}</span>
         </Link>
       )}
     </nav>
@@ -118,6 +183,8 @@ function PageNav() {
 
 export default function App() {
   const [navOpen, setNavOpen] = useState(false);
+  const { lang } = useLanguage();
+  const t = useStrings(STRINGS);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -136,6 +203,7 @@ export default function App() {
         <Link className="g-topbar-brand" to="/" onClick={() => setNavOpen(false)}>
           linekit
         </Link>
+        <LanguageToggle />
         <Button
           variant="secondary"
           size="sm"
@@ -143,7 +211,7 @@ export default function App() {
           aria-controls="guide-nav"
           onClick={() => setNavOpen((v) => !v)}
         >
-          {navOpen ? '메뉴 닫기' : '메뉴'}
+          {navOpen ? t.closeMenu : t.menu}
         </Button>
       </div>
 
@@ -151,7 +219,7 @@ export default function App() {
         <button
           type="button"
           className="g-scrim"
-          aria-label="메뉴 닫기"
+          aria-label={t.closeMenu}
           onClick={() => setNavOpen(false)}
         />
       )}
@@ -161,14 +229,15 @@ export default function App() {
           <span className="g-brand-name">linekit</span>
         </Link>
         <p className="g-brand-sub">
-          White + Red 두 컬러
+          {t.brandSub[0]}
           <br />
-          React 컴포넌트 라이브러리
+          {t.brandSub[1]}
         </p>
-        <nav id="guide-nav" className="g-nav" aria-label="가이드 목차">
+        <LanguageToggle />
+        <nav id="guide-nav" className="g-nav" aria-label={t.navLabel}>
           {NAV.map((group) => (
-            <div key={group.title} className="g-nav-group">
-              <div className="g-nav-group-title">{group.title}</div>
+            <div key={group.title.en} className="g-nav-group">
+              <div className="g-nav-group-title">{group.title[lang]}</div>
               {group.items.map((item) => {
                 const counter = ALL_ROUTES.indexOf(item) + 1;
                 return (
@@ -179,7 +248,7 @@ export default function App() {
                     className={({ isActive }) => (isActive ? 'is-active' : undefined)}
                     onClick={() => setNavOpen(false)}
                   >
-                    <span>{item.label}</span>
+                    <span>{item.label[lang]}</span>
                     <span className="g-nav-no">
                       {String(counter).padStart(2, '0')}
                     </span>

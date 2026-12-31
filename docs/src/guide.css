@@ -76,6 +76,47 @@ body {
   color: var(--lk-text-muted);
 }
 
+.g-lang-toggle {
+  display: inline-flex;
+  margin-top: 14px;
+  border: 1px solid var(--lk-line);
+}
+
+.g-topbar .g-lang-toggle {
+  margin-top: 0;
+  margin-left: auto;
+  margin-right: 8px;
+}
+
+.g-lang-toggle button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 4px 12px;
+  font-family: var(--lk-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--lk-text-muted);
+  cursor: pointer;
+}
+
+.g-lang-toggle button + button {
+  border-left: 1px dashed var(--lk-line-soft);
+}
+
+.g-lang-toggle button.is-active {
+  color: var(--lk-text);
+  box-shadow: inset 0 0 0 1px var(--lk-line);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.g-lang-toggle button:focus-visible {
+  outline: 2px dashed var(--lk-line);
+  outline-offset: 2px;
+}
+
 .g-nav-group {
   margin-top: 26px;
 }

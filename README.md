@@ -82,7 +82,7 @@ import { LINEKIT_TOKENS, LINEKIT_CSS_VARS } from 'linekit/tokens';
 | `Select` | `default` / `underline` / `dashed`, `options` 및 `SelectOptionGroup`, 레드 선형 화살표 |
 | `Badge` | `default` / `strong` / `dashed` / `soft` / `double`, `marker`(빈 사각 프레임), `strikethrough`, `numeric` |
 | `Modal` | 화이트 반투명 베일 + 2중 외곽선 직각 박스, 포커스 트랩 / `Esc` 닫기 / 포커스 복원 (`useDialogA11y`) |
-| `Toast` | `Toast`, `ToastProvider`, `useToast`, `variant`(`default` / `strong` / `dashed` / `soft` / `double`), 호버·포커스 시 자동 닫힘 타이머 정지 |
+| `Toast` | `Toast`, `ToastProvider`, `useToast`, `variant`(`default` / `strong` / `dashed` / `soft` / `double`), 호버·포커스 시 자동 닫힘 타이머 정지, `ToastProvider`/`toast()`의 `closeLabel`로 닫기 버튼 라벨 현지화 |
 | `Tabs` | `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`, `default` / `underline` / `dashed`, 방향키 내비게이션 |
 | `Table` | `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`, `TableEmpty`, `framed` / `grid` |
 | `Checkbox` | 빈 사각 박스 + 레드 체크/부분선택 스트로크 (`indeterminate` 지원), `onCheckedChange(checked)`와 네이티브 `onChange` 모두 지원 |
@@ -90,7 +90,7 @@ import { LINEKIT_TOKENS, LINEKIT_CSS_VARS } from 'linekit/tokens';
 | `Switch` | 점선/직선 사각 트랙 + 이동형 빈 사각 썸 & ON 세로 직선 표시, `onCheckedChange(checked)` |
 | `Alert` | `default` / `strong` / `dashed` / `soft` / `double`, `title` / `description` / `icon`, `dismissible`, `role`(`alert` / `status` / `note`) |
 | `Tooltip` | `placement`(`top` / `bottom` / `left` / `right`), `delay`, 호버·포커스 표시, `Esc` 닫기, `aria-describedby` 연결 |
-| `Pagination` | `page` / `totalPages` / `onPageChange`, `siblingCount` / `boundaryCount`, 현재 페이지는 이중선 + `aria-current` |
+| `Pagination` | `page` / `totalPages` / `onPageChange`, `siblingCount` / `boundaryCount`, 현재 페이지는 이중선 + `aria-current`, `prevLabel`/`nextLabel`/`ariaLabel`/`pageLabel`(함수 또는 `{page}` 템플릿)로 라벨 현지화 |
 | `Divider` | `horizontal` / `vertical`, `default` / `dashed` / `dotted` / `double` / `soft`, 인라인 `label` 지원 |
 | `Skeleton` | `default` / `text` / `rule`, 점선 외곽 프레임 펄스 애니메이션 (`lines` 스택 지원) |
 

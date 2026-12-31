@@ -36,6 +36,278 @@ import {
   useToast,
 } from 'linekit';
 import { Code } from '../components/Section';
+import { useStrings, type Localized } from '../i18n';
+
+const STRINGS: Localized<{
+  heroEyebrow: string;
+  heroTitle: ReactNode;
+  heroLead: string;
+  ctaStart: string;
+  ctaComponents: string;
+  badgeComponents: string;
+  badgeDeps: string;
+  linesAria: string;
+  /** [label, sub-label] pairs, aligned by index with LINE_VARIANTS. */
+  lineTypes: [string, string][];
+  installTitle: string;
+  installSubtitle: string;
+  installNote: ReactNode;
+  principlesTitle: string;
+  principlesSubtitle: string;
+  principles: [string, string][];
+  principlesNote: ReactNode;
+  previewTitle: string;
+  previewSubtitle: string;
+  previewLead: string;
+  tileCardTitle: string;
+  tileCardDesc: string;
+  tileInputLabel: string;
+  tileInputPlaceholder: string;
+  tileSelectLabel: string;
+  tileSelectPlaceholder: string;
+  tileSelectPlan: string;
+  tileSelectElevation: string;
+  tileTextareaLabel: string;
+  tileTextareaPlaceholder: string;
+  tileCheckboxDone: string;
+  tileCheckboxPartial: string;
+  tileSwitchLabel: string;
+  tileRadioLabel: string;
+  tileRadioPlan: string;
+  tileRadioSection: string;
+  tileTabList: string;
+  tileTabDetail: string;
+  tileTabListPanel: string;
+  tileTabDetailPanel: string;
+  tileTableItem: string;
+  tileTableDimension: string;
+  tileTableFrame: string;
+  tileTablePartition: string;
+  tileModalOpen: string;
+  tileModalTitle: string;
+  tileModalDesc: string;
+  tileModalCancel: string;
+  tileModalApprove: string;
+  tileModalBody: string;
+  tileToastTitle: string;
+  tileToastMessage: string;
+  tileToastButton: string;
+  tileToastNotifyTitle: string;
+  tileToastNotifyMessage: string;
+  tileAlertTitle: string;
+  tileAlertDesc: string;
+  tileTooltipContent: string;
+  tileTooltipButton: string;
+  tileModalCloseLabel: string;
+  tileToastCloseLabel: string;
+  tilePaginationPrevLabel: string;
+  tilePaginationNextLabel: string;
+  tilePaginationAriaLabel: string;
+  tilePaginationPageLabel: (page: number) => string;
+  ctaTitle: string;
+  ctaLead: string;
+  ctaTokens: string;
+}> = {
+  ko: {
+    heroEyebrow: 'Two-Color Line Design System',
+    heroTitle: (
+      <>
+        흰 종이 위에,
+        <br />
+        <span className="g-landing-h1-line">붉은 선</span>만으로.
+      </>
+    ),
+    heroLead:
+      'linekit은 화이트 배경 위에 레드 직선·점선·이중선·각진 박스 라인만으로 구성하는 엄격한 두 컬러 디자인 시스템이자, 런타임 의존성 0개의 React 컴포넌트 라이브러리입니다. 아래 미리보기는 전부 실제 컴포넌트로 렌더링됩니다.',
+    ctaStart: '시작하기 →',
+    ctaComponents: '컴포넌트 18종 보기',
+    badgeComponents: '컴포넌트 18종',
+    badgeDeps: '의존성 0개',
+    linesAria: '선의 종류',
+    lineTypes: [
+      ['실선', 'SOLID'],
+      ['점선', 'DASHED'],
+      ['점', 'DOTTED'],
+      ['이중선', 'DOUBLE'],
+      ['연한 선', 'SOFT'],
+    ],
+    installTitle: '설치는 한 줄',
+    installSubtitle: 'Getting Started',
+    installNote: (
+      <>
+        순수 CSS 변수 토큰과 컴포넌트 CSS만으로 동작해 Tailwind 없이 바로 쓸 수
+        있습니다. 자세한 단계는 <Link to="/getting-started">시작하기</Link>에서
+        확인하세요.
+      </>
+    ),
+    principlesTitle: '네 가지 원칙',
+    principlesSubtitle: 'Principles',
+    principles: [
+      ['두 컬러만', '화이트와 레드 계열뿐. 검정·회색 텍스트는 없습니다.'],
+      ['선과 각진 박스', '채움·사진·그라데이션 없이 직선, 점선, 이중선으로 위계를 만듭니다.'],
+      ['모서리는 0px', '모든 컴포넌트의 border-radius는 0으로 고정됩니다.'],
+      ['위계는 선의 종류로', '강조는 색이 아니라 선 굵기와 종류로 표현합니다.'],
+    ],
+    principlesNote: (
+      <>
+        다섯 번째 규칙까지 전체 설명은{' '}
+        <Link to="/principles">디자인 원칙</Link>에 있습니다.
+      </>
+    ),
+    previewTitle: '컴포넌트 미리보기',
+    previewSubtitle: 'Components',
+    previewLead:
+      '타일 제목을 누르면 각 컴포넌트의 데모·props 표 페이지로 이동합니다. 미리보기 자체도 실제로 조작할 수 있습니다.',
+    tileCardTitle: '평면도',
+    tileCardDesc: '이중선 외곽의 각진 박스 카드입니다.',
+    tileInputLabel: '도면명',
+    tileInputPlaceholder: '예: A-101 평면도',
+    tileSelectLabel: '도면 선택',
+    tileSelectPlaceholder: '도면을 고르세요',
+    tileSelectPlan: 'A-101 평면도',
+    tileSelectElevation: 'A-201 입면도',
+    tileTextareaLabel: '검수 메모',
+    tileTextareaPlaceholder: '메모를 입력하세요',
+    tileCheckboxDone: '검수 완료',
+    tileCheckboxPartial: '부분 선택',
+    tileSwitchLabel: '그리드 선 표시',
+    tileRadioLabel: '도면 종류',
+    tileRadioPlan: '평면도',
+    tileRadioSection: '단면도',
+    tileTabList: '목록',
+    tileTabDetail: '상세',
+    tileTabListPanel: '목록 패널입니다.',
+    tileTabDetailPanel: '상세 패널입니다.',
+    tileTableItem: '항목',
+    tileTableDimension: '치수 (MM)',
+    tileTableFrame: '외곽 프레임',
+    tileTablePartition: '내부 칸막이',
+    tileModalOpen: '모달 열기',
+    tileModalTitle: '도면 승인',
+    tileModalDesc: '승인하면 현재 리비전이 확정됩니다.',
+    tileModalCancel: '취소',
+    tileModalApprove: '승인',
+    tileModalBody: '포털·포커스 트랩·Esc 닫기를 제공합니다.',
+    tileToastTitle: '저장 완료',
+    tileToastMessage: '리비전이 확정되었습니다.',
+    tileToastButton: '토스트 띄우기',
+    tileToastNotifyTitle: '알림',
+    tileToastNotifyMessage: '토스트 메시지입니다.',
+    tileAlertTitle: '치수 확인 필요',
+    tileAlertDesc: '긴급도는 선의 종류로 표현합니다.',
+    tileTooltipContent: '호버와 포커스 모두 표시됩니다',
+    tileTooltipButton: '올려보세요',
+    tileModalCloseLabel: '닫기',
+    tileToastCloseLabel: '알림 닫기',
+    tilePaginationPrevLabel: '이전 페이지',
+    tilePaginationNextLabel: '다음 페이지',
+    tilePaginationAriaLabel: '페이지 탐색',
+    tilePaginationPageLabel: (page) => `${page} 페이지`,
+    ctaTitle: '선 하나로 시작하세요.',
+    ctaLead: '설치부터 첫 컴포넌트까지, 시작하기 페이지에서 순서대로 안내합니다.',
+    ctaTokens: '디자인 토큰',
+  },
+  en: {
+    heroEyebrow: '두 컬러 선 디자인 시스템',
+    heroTitle: (
+      <>
+        On white paper,
+        <br />
+        <span className="g-landing-h1-line">red lines</span> only.
+      </>
+    ),
+    heroLead:
+      'linekit is a strict two-color design system built only from red solid, dashed, and double lines and sharp box outlines on a white background — and a React component library with zero runtime dependencies. Every preview below is rendered with the real components.',
+    ctaStart: 'Get started →',
+    ctaComponents: 'Browse 18 components',
+    badgeComponents: '18 components',
+    badgeDeps: 'Zero dependencies',
+    linesAria: 'Line types',
+    lineTypes: [
+      ['Solid', '실선'],
+      ['Dashed', '점선'],
+      ['Dotted', '점'],
+      ['Double', '이중선'],
+      ['Soft', '연한 선'],
+    ],
+    installTitle: 'Install in one line',
+    installSubtitle: '시작하기',
+    installNote: (
+      <>
+        It runs on pure CSS variable tokens and component CSS, so you can use
+        it right away without Tailwind. See{' '}
+        <Link to="/getting-started">Getting Started</Link> for the full steps.
+      </>
+    ),
+    principlesTitle: 'Four principles',
+    principlesSubtitle: '디자인 원칙',
+    principles: [
+      ['Two colors only', 'White and the red family, nothing else. There is no black or gray text.'],
+      ['Lines and sharp boxes', 'Hierarchy from solid, dashed, and double lines — no fills, photos, or gradients.'],
+      ['Corners are 0px', 'Every component has its border-radius fixed at 0.'],
+      ['Hierarchy by line type', 'Emphasis is expressed through line weight and type, not color.'],
+    ],
+    principlesNote: (
+      <>
+        The full explanation, including the fifth rule, is in{' '}
+        <Link to="/principles">Design Principles</Link>.
+      </>
+    ),
+    previewTitle: 'Component preview',
+    previewSubtitle: '컴포넌트',
+    previewLead:
+      'Click a tile title to open that component’s demo and props table. The previews themselves are fully interactive.',
+    tileCardTitle: 'Floor plan',
+    tileCardDesc: 'A sharp box card with a double-line outline.',
+    tileInputLabel: 'Drawing name',
+    tileInputPlaceholder: 'e.g. A-101 floor plan',
+    tileSelectLabel: 'Select a drawing',
+    tileSelectPlaceholder: 'Choose a drawing',
+    tileSelectPlan: 'A-101 Floor plan',
+    tileSelectElevation: 'A-201 Elevation',
+    tileTextareaLabel: 'Review note',
+    tileTextareaPlaceholder: 'Enter a note',
+    tileCheckboxDone: 'Review complete',
+    tileCheckboxPartial: 'Partially selected',
+    tileSwitchLabel: 'Show grid lines',
+    tileRadioLabel: 'Drawing type',
+    tileRadioPlan: 'Floor plan',
+    tileRadioSection: 'Section',
+    tileTabList: 'List',
+    tileTabDetail: 'Detail',
+    tileTabListPanel: 'This is the list panel.',
+    tileTabDetailPanel: 'This is the detail panel.',
+    tileTableItem: 'Item',
+    tileTableDimension: 'Dimension (MM)',
+    tileTableFrame: 'Outer frame',
+    tileTablePartition: 'Inner partition',
+    tileModalOpen: 'Open modal',
+    tileModalTitle: 'Approve drawing',
+    tileModalDesc: 'Approving locks in the current revision.',
+    tileModalCancel: 'Cancel',
+    tileModalApprove: 'Approve',
+    tileModalBody: 'Provides a portal, a focus trap, and Esc to close.',
+    tileToastTitle: 'Saved',
+    tileToastMessage: 'The revision has been locked in.',
+    tileToastButton: 'Show a toast',
+    tileToastNotifyTitle: 'Notification',
+    tileToastNotifyMessage: 'This is a toast message.',
+    tileAlertTitle: 'Dimensions need checking',
+    tileAlertDesc: 'Urgency is expressed by line type.',
+    tileTooltipContent: 'Shown on both hover and focus',
+    tileTooltipButton: 'Hover here',
+    tileModalCloseLabel: 'Close',
+    tileToastCloseLabel: 'Dismiss notification',
+    tilePaginationPrevLabel: 'Previous page',
+    tilePaginationNextLabel: 'Next page',
+    tilePaginationAriaLabel: 'Page navigation',
+    tilePaginationPageLabel: (page) => `Page ${page}`,
+    ctaTitle: 'Start with a single line.',
+    ctaLead:
+      'From installation to your first component, the Getting Started page walks you through it step by step.',
+    ctaTokens: 'Design tokens',
+  },
+};
 
 /** One preview tile: header links to the component page, body is live. */
 function Tile({
@@ -63,22 +335,10 @@ function Tile({
   );
 }
 
-const LINE_TYPES = [
-  { variant: 'default', label: '실선', en: 'SOLID' },
-  { variant: 'dashed', label: '점선', en: 'DASHED' },
-  { variant: 'dotted', label: '점', en: 'DOTTED' },
-  { variant: 'double', label: '이중선', en: 'DOUBLE' },
-  { variant: 'soft', label: '연한 선', en: 'SOFT' },
-] as const;
-
-const PRINCIPLES: [string, string][] = [
-  ['두 컬러만', '화이트와 레드 계열뿐. 검정·회색 텍스트는 없습니다.'],
-  ['선과 각진 박스', '채움·사진·그라데이션 없이 직선, 점선, 이중선으로 위계를 만듭니다.'],
-  ['모서리는 0px', '모든 컴포넌트의 border-radius는 0으로 고정됩니다.'],
-  ['위계는 선의 종류로', '강조는 색이 아니라 선 굵기와 종류로 표현합니다.'],
-];
+const LINE_VARIANTS = ['default', 'dashed', 'dotted', 'double', 'soft'] as const;
 
 export function Home() {
+  const t = useStrings(STRINGS);
   const { toast } = useToast();
   const [modalOpen, setModalOpen] = useState(false);
   const [page, setPage] = useState(3);
@@ -90,29 +350,20 @@ export function Home() {
       {/* ---------------------------------------------------------- Hero */}
       <section className="g-landing-hero">
         <div className="g-landing-hero-top">
-          <p className="g-hero-eyebrow">Two-Color Line Design System</p>
+          <p className="g-hero-eyebrow">{t.heroEyebrow}</p>
           <span className="g-landing-coord" aria-hidden="true">
             X 0.00 / Y 0.00 — SCALE 1:1
           </span>
         </div>
-        <h1>
-          흰 종이 위에,
-          <br />
-          <span className="g-landing-h1-line">붉은 선</span>만으로.
-        </h1>
-        <p className="g-landing-lead">
-          linekit은 화이트 배경 위에 레드 직선·점선·이중선·각진 박스
-          라인만으로 구성하는 엄격한 두 컬러 디자인 시스템이자, 런타임
-          의존성 0개의 React 컴포넌트 라이브러리입니다. 아래 미리보기는 전부
-          실제 컴포넌트로 렌더링됩니다.
-        </p>
+        <h1>{t.heroTitle}</h1>
+        <p className="g-landing-lead">{t.heroLead}</p>
         <div className="g-landing-cta">
           <Link to="/getting-started" className="g-landing-cta-link">
-            <Button size="lg">시작하기 →</Button>
+            <Button size="lg">{t.ctaStart}</Button>
           </Link>
           <Link to="/components/button" className="g-landing-cta-link">
             <Button size="lg" variant="dashed">
-              컴포넌트 18종 보기
+              {t.ctaComponents}
             </Button>
           </Link>
         </div>
@@ -120,18 +371,18 @@ export function Home() {
           <Badge variant="double" marker numeric>
             v0.1.0
           </Badge>
-          <Badge variant="dashed">컴포넌트 18종</Badge>
-          <Badge>의존성 0개</Badge>
+          <Badge variant="dashed">{t.badgeComponents}</Badge>
+          <Badge>{t.badgeDeps}</Badge>
           <Badge>React ≥ 18</Badge>
           <Badge variant="soft">MIT</Badge>
         </div>
 
         {/* Line-type showcase */}
-        <div className="g-landing-lines" aria-label="선의 종류">
-          {LINE_TYPES.map(({ variant, label, en }) => (
+        <div className="g-landing-lines" aria-label={t.linesAria}>
+          {LINE_VARIANTS.map((variant, i) => (
             <div key={variant} className="g-landing-line">
               <span className="g-landing-line-label">
-                {label} <span>{en}</span>
+                {t.lineTypes[i][0]} <span>{t.lineTypes[i][1]}</span>
               </span>
               <Divider variant={variant} spacing="none" />
             </div>
@@ -143,30 +394,26 @@ export function Home() {
       <section className="g-landing-block">
         <div className="g-section-head">
           <span className="g-section-no">INSTALL</span>
-          <h2>설치는 한 줄</h2>
-          <span className="g-section-en">Getting Started</span>
+          <h2>{t.installTitle}</h2>
+          <span className="g-section-en">{t.installSubtitle}</span>
         </div>
         <div className="g-grid-2">
           <Code title="Terminal">npm install linekit</Code>
           <Code title="main.tsx">{`import 'linekit/styles.css';
 import { Button } from 'linekit';`}</Code>
         </div>
-        <p className="g-note">
-          순수 CSS 변수 토큰과 컴포넌트 CSS만으로 동작해 Tailwind 없이 바로
-          쓸 수 있습니다. 자세한 단계는{' '}
-          <Link to="/getting-started">시작하기</Link>에서 확인하세요.
-        </p>
+        <p className="g-note">{t.installNote}</p>
       </section>
 
       {/* ---------------------------------------------------- Principles */}
       <section className="g-landing-block">
         <div className="g-section-head">
           <span className="g-section-no">RULES</span>
-          <h2>네 가지 원칙</h2>
-          <span className="g-section-en">Principles</span>
+          <h2>{t.principlesTitle}</h2>
+          <span className="g-section-en">{t.principlesSubtitle}</span>
         </div>
         <div className="g-grid-2">
-          {PRINCIPLES.map(([title, desc], i) => (
+          {t.principles.map(([title, desc], i) => (
             <Card key={title} variant={i === 0 ? 'double' : 'default'}>
               <CardHeader>
                 <div>
@@ -180,23 +427,17 @@ import { Button } from 'linekit';`}</Code>
             </Card>
           ))}
         </div>
-        <p className="g-note">
-          다섯 번째 규칙까지 전체 설명은{' '}
-          <Link to="/principles">디자인 원칙</Link>에 있습니다.
-        </p>
+        <p className="g-note">{t.principlesNote}</p>
       </section>
 
       {/* ---------------------------------------------------- Components */}
       <section className="g-landing-block">
         <div className="g-section-head">
           <span className="g-section-no">18</span>
-          <h2>컴포넌트 미리보기</h2>
-          <span className="g-section-en">Components</span>
+          <h2>{t.previewTitle}</h2>
+          <span className="g-section-en">{t.previewSubtitle}</span>
         </div>
-        <p className="g-lead">
-          타일 제목을 누르면 각 컴포넌트의 데모·props 표 페이지로 이동합니다.
-          미리보기 자체도 실제로 조작할 수 있습니다.
-        </p>
+        <p className="g-lead">{t.previewLead}</p>
 
         <div className="g-tile-grid">
           <Tile name="Button" path="/components/button" no="06">
@@ -212,11 +453,11 @@ import { Button } from 'linekit';`}</Code>
               <CardHeader>
                 <div>
                   <CardEyebrow>A-101</CardEyebrow>
-                  <CardTitle>평면도</CardTitle>
+                  <CardTitle>{t.tileCardTitle}</CardTitle>
                 </div>
               </CardHeader>
               <CardContent>
-                <CardDescription>이중선 외곽의 각진 박스 카드입니다.</CardDescription>
+                <CardDescription>{t.tileCardDesc}</CardDescription>
               </CardContent>
             </Card>
           </Tile>
@@ -232,61 +473,61 @@ import { Button } from 'linekit';`}</Code>
           </Tile>
 
           <Tile name="Input" path="/components/input" no="09">
-            <Input label="도면명" placeholder="예: A-101 평면도" />
+            <Input label={t.tileInputLabel} placeholder={t.tileInputPlaceholder} />
           </Tile>
 
           <Tile name="Select" path="/components/select" no="10">
             <Select
-              label="도면 선택"
-              placeholder="도면을 고르세요"
+              label={t.tileSelectLabel}
+              placeholder={t.tileSelectPlaceholder}
               options={[
-                { value: 'a101', label: 'A-101 평면도' },
-                { value: 'a201', label: 'A-201 입면도' },
+                { value: 'a101', label: t.tileSelectPlan },
+                { value: 'a201', label: t.tileSelectElevation },
               ]}
             />
           </Tile>
 
           <Tile name="Textarea" path="/components/textarea" no="11">
-            <Textarea label="검수 메모" rows={2} placeholder="메모를 입력하세요" />
+            <Textarea label={t.tileTextareaLabel} rows={2} placeholder={t.tileTextareaPlaceholder} />
           </Tile>
 
           <Tile name="Checkbox" path="/components/checkbox" no="12">
             <div className="g-stack">
               <Checkbox
-                label="검수 완료"
+                label={t.tileCheckboxDone}
                 checked={checked}
                 onCheckedChange={setChecked}
               />
-              <Checkbox label="부분 선택" indeterminate defaultChecked />
+              <Checkbox label={t.tileCheckboxPartial} indeterminate defaultChecked />
             </div>
           </Tile>
 
           <Tile name="Switch" path="/components/switch" no="13">
             <Switch
-              label="그리드 선 표시"
+              label={t.tileSwitchLabel}
               checked={gridOn}
               onCheckedChange={setGridOn}
             />
           </Tile>
 
           <Tile name="RadioGroup" path="/components/radio-group" no="14">
-            <RadioGroup label="도면 종류" defaultValue="plan">
-              <Radio value="plan" label="평면도" />
-              <Radio value="section" label="단면도" />
+            <RadioGroup label={t.tileRadioLabel} defaultValue="plan">
+              <Radio value="plan" label={t.tileRadioPlan} />
+              <Radio value="section" label={t.tileRadioSection} />
             </RadioGroup>
           </Tile>
 
           <Tile name="Tabs" path="/components/tabs" no="15">
             <Tabs defaultValue="list">
               <TabsList>
-                <TabsTrigger value="list">목록</TabsTrigger>
-                <TabsTrigger value="detail">상세</TabsTrigger>
+                <TabsTrigger value="list">{t.tileTabList}</TabsTrigger>
+                <TabsTrigger value="detail">{t.tileTabDetail}</TabsTrigger>
               </TabsList>
               <TabsContent value="list">
-                <p className="g-tile-text">목록 패널입니다.</p>
+                <p className="g-tile-text">{t.tileTabListPanel}</p>
               </TabsContent>
               <TabsContent value="detail">
-                <p className="g-tile-text">상세 패널입니다.</p>
+                <p className="g-tile-text">{t.tileTabDetailPanel}</p>
               </TabsContent>
             </Tabs>
           </Tile>
@@ -295,19 +536,19 @@ import { Button } from 'linekit';`}</Code>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>항목</TableHead>
-                  <TableHead align="right">치수 (MM)</TableHead>
+                  <TableHead>{t.tileTableItem}</TableHead>
+                  <TableHead align="right">{t.tileTableDimension}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 <TableRow>
-                  <TableCell>외곽 프레임</TableCell>
+                  <TableCell>{t.tileTableFrame}</TableCell>
                   <TableCell align="right" numeric>
                     1,200.0
                   </TableCell>
                 </TableRow>
                 <TableRow dashed>
-                  <TableCell>내부 칸막이</TableCell>
+                  <TableCell>{t.tileTablePartition}</TableCell>
                   <TableCell align="right" numeric>
                     840.5
                   </TableCell>
@@ -318,37 +559,38 @@ import { Button } from 'linekit';`}</Code>
 
           <Tile name="Modal" path="/components/modal" no="17">
             <Button variant="secondary" onClick={() => setModalOpen(true)}>
-              모달 열기
+              {t.tileModalOpen}
             </Button>
             <Modal
               open={modalOpen}
               onClose={() => setModalOpen(false)}
               eyebrow="MODAL"
-              title="도면 승인"
-              description="승인하면 현재 리비전이 확정됩니다."
+              title={t.tileModalTitle}
+              description={t.tileModalDesc}
+              closeLabel={t.tileModalCloseLabel}
               footer={
                 <>
                   <Button variant="ghost" onClick={() => setModalOpen(false)}>
-                    취소
+                    {t.tileModalCancel}
                   </Button>
-                  <Button onClick={() => setModalOpen(false)}>승인</Button>
+                  <Button onClick={() => setModalOpen(false)}>{t.tileModalApprove}</Button>
                 </>
               }
             >
-              <p className="g-tile-text">포털·포커스 트랩·Esc 닫기를 제공합니다.</p>
+              <p className="g-tile-text">{t.tileModalBody}</p>
             </Modal>
           </Tile>
 
           <Tile name="Toast" path="/components/toast" no="18">
             <div className="g-stack">
-              <Toast title="저장 완료" message="리비전이 확정되었습니다." />
+              <Toast title={t.tileToastTitle} message={t.tileToastMessage} closeLabel={t.tileToastCloseLabel} />
               <Button
                 variant="dashed"
                 onClick={() =>
-                  toast({ title: '알림', message: '토스트 메시지입니다.' })
+                  toast({ title: t.tileToastNotifyTitle, message: t.tileToastNotifyMessage, closeLabel: t.tileToastCloseLabel })
                 }
               >
-                토스트 띄우기
+                {t.tileToastButton}
               </Button>
             </div>
           </Tile>
@@ -356,21 +598,29 @@ import { Button } from 'linekit';`}</Code>
           <Tile name="Alert" path="/components/alert" no="19">
             <Alert
               variant="double"
-              title="치수 확인 필요"
-              description="긴급도는 선의 종류로 표현합니다."
+              title={t.tileAlertTitle}
+              description={t.tileAlertDesc}
             />
           </Tile>
 
           <Tile name="Tooltip" path="/components/tooltip" no="20">
             <div className="g-tile-tooltip">
-              <Tooltip content="호버와 포커스 모두 표시됩니다" delay={0}>
-                <Button variant="secondary">올려보세요</Button>
+              <Tooltip content={t.tileTooltipContent} delay={0}>
+                <Button variant="secondary">{t.tileTooltipButton}</Button>
               </Tooltip>
             </div>
           </Tile>
 
           <Tile name="Pagination" path="/components/pagination" no="21">
-            <Pagination page={page} totalPages={12} onPageChange={setPage} />
+            <Pagination
+              page={page}
+              totalPages={12}
+              onPageChange={setPage}
+              prevLabel={t.tilePaginationPrevLabel}
+              nextLabel={t.tilePaginationNextLabel}
+              ariaLabel={t.tilePaginationAriaLabel}
+              pageLabel={t.tilePaginationPageLabel}
+            />
           </Tile>
 
           <Tile name="Divider" path="/components/divider" no="22">
@@ -392,17 +642,15 @@ import { Button } from 'linekit';`}</Code>
 
       {/* --------------------------------------------------------- CTA */}
       <section className="g-landing-cta-block">
-        <h2>선 하나로 시작하세요.</h2>
-        <p>
-          설치부터 첫 컴포넌트까지, 시작하기 페이지에서 순서대로 안내합니다.
-        </p>
+        <h2>{t.ctaTitle}</h2>
+        <p>{t.ctaLead}</p>
         <div className="g-landing-cta">
           <Link to="/getting-started" className="g-landing-cta-link">
-            <Button size="lg">시작하기 →</Button>
+            <Button size="lg">{t.ctaStart}</Button>
           </Link>
           <Link to="/tokens" className="g-landing-cta-link">
             <Button size="lg" variant="secondary">
-              디자인 토큰
+              {t.ctaTokens}
             </Button>
           </Link>
         </div>

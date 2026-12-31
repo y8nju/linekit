@@ -9,16 +9,52 @@ import {
   CardHeader,
   CardTitle,
 } from 'linekit';
-import { Code, Demo, PropsTable, Section } from '../../components/Section';
+import { Code, Demo, PropsTable, Section, type PropRow } from '../../components/Section';
+import { useStrings, type Localized } from '../../i18n';
+
+const STRINGS: Localized<{
+  en: string;
+  lead: string;
+  cardDesc: (variant: string) => string;
+  open: string;
+  paddingDesc: string;
+  rows: PropRow[];
+}> = {
+  ko: {
+    en: 'Component',
+    lead: '각진 박스 프레임과 헤더·본문·푸터 슬롯으로 구성합니다. 배경 채움 없이 외곽선의 종류만 바뀝니다.',
+    cardDesc: (variant) => `variant="${variant}" 카드입니다.`,
+    open: '열기',
+    paddingDesc: 'padding="lg" — none / sm / md / lg 단계가 있습니다.',
+    rows: [
+      ['variant', "'default' | 'strong' | 'dashed' | 'double' | 'soft'", "'default'", '외곽선의 종류'],
+      ['padding', "'none' | 'sm' | 'md' | 'lg'", "'md'", '내부 여백'],
+      ['슬롯', 'CardHeader / CardEyebrow / CardTitle / CardDescription / CardContent / CardFooter', '—', '각 슬롯은 div/제목 요소에 클래스만 입힌 얇은 래퍼'],
+    ],
+  },
+  en: {
+    en: '컴포넌트',
+    lead: 'Built from a sharp box frame with header, body, and footer slots. There is no background fill — only the outline style changes.',
+    cardDesc: (variant) => `A card with variant="${variant}".`,
+    open: 'Open',
+    paddingDesc: 'padding="lg" — sizes run none / sm / md / lg.',
+    rows: [
+      ['variant', "'default' | 'strong' | 'dashed' | 'double' | 'soft'", "'default'", 'Outline style'],
+      ['padding', "'none' | 'sm' | 'md' | 'lg'", "'md'", 'Inner padding'],
+      ['Slots', 'CardHeader / CardEyebrow / CardTitle / CardDescription / CardContent / CardFooter', '—', 'Each slot is a thin wrapper that adds classes to a div or heading element'],
+    ],
+  },
+};
 
 export function CardSection() {
+  const t = useStrings(STRINGS);
   return (
     <Section
       id="card"
       no="07"
       title="Card"
-      en="Component"
-      lead="각진 박스 프레임과 헤더·본문·푸터 슬롯으로 구성합니다. 배경 채움 없이 외곽선의 종류만 바뀝니다."
+      en={t.en}
+      lead={t.lead}
     >
       <Demo>
         <div className="g-grid-2">
@@ -34,11 +70,11 @@ export function CardSection() {
                 </CardHeader>
                 <CardContent>
                   <CardDescription>
-                    variant="{variant}" 카드입니다.
+                    {t.cardDesc(variant)}
                   </CardDescription>
                 </CardContent>
                 <CardFooter>
-                  <Button size="sm" variant="secondary">열기</Button>
+                  <Button size="sm" variant="secondary">{t.open}</Button>
                 </CardFooter>
               </Card>
             )
@@ -46,7 +82,7 @@ export function CardSection() {
           <Card padding="lg">
             <CardContent>
               <CardDescription>
-                padding="lg" — none / sm / md / lg 단계가 있습니다.
+                {t.paddingDesc}
               </CardDescription>
             </CardContent>
           </Card>
@@ -69,13 +105,7 @@ export function CardSection() {
   </CardContent>
   <CardFooter>…</CardFooter>
 </Card>`}</Code>
-      <PropsTable
-        rows={[
-          ['variant', "'default' | 'strong' | 'dashed' | 'double' | 'soft'", "'default'", '외곽선의 종류'],
-          ['padding', "'none' | 'sm' | 'md' | 'lg'", "'md'", '내부 여백'],
-          ['슬롯', 'CardHeader / CardEyebrow / CardTitle / CardDescription / CardContent / CardFooter', '—', '각 슬롯은 div/제목 요소에 클래스만 입힌 얇은 래퍼'],
-        ]}
-      />
+      <PropsTable rows={t.rows} />
     </Section>
   );
 }
