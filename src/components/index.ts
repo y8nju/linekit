@@ -49,6 +49,15 @@ export {
 export { Modal, type ModalProps, type ModalSize } from './Modal.js';
 
 export {
+  Radio,
+  RadioGroup,
+  type RadioGroupOrientation,
+  type RadioGroupProps,
+  type RadioProps,
+  type RadioSize,
+} from './RadioGroup.js';
+
+export {
   Select,
   type SelectOption,
   type SelectOptionGroup,
@@ -94,6 +103,13 @@ export {
   type TabsTriggerProps,
   type TabsVariant,
 } from './Tabs.js';
+
+export {
+  Textarea,
+  type TextareaProps,
+  type TextareaSize,
+  type TextareaVariant,
+} from './Textarea.js';
 
 export {
   Toast,

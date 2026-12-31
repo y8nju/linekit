@@ -18,6 +18,8 @@ import {
   Divider,
   Input,
   Modal,
+  Radio,
+  RadioGroup,
   Select,
   Skeleton,
   Switch,
@@ -33,6 +35,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
+  Textarea,
   Toast,
   useToast,
 } from 'linekit';
@@ -59,8 +62,10 @@ const NAV: { title: string; items: { id: string; label: string }[] }[] = [
       { id: 'badge', label: 'Badge' },
       { id: 'input', label: 'Input' },
       { id: 'select', label: 'Select' },
+      { id: 'textarea', label: 'Textarea' },
       { id: 'checkbox', label: 'Checkbox' },
       { id: 'switch', label: 'Switch' },
+      { id: 'radio-group', label: 'RadioGroup' },
       { id: 'tabs', label: 'Tabs' },
       { id: 'table', label: 'Table' },
       { id: 'modal', label: 'Modal' },
@@ -510,6 +515,14 @@ function Accessibility() {
             <TableCell>토글. Switch는 role="switch" + aria-checked를 노출합니다.</TableCell>
           </TableRow>
           <TableRow>
+            <TableCell>RadioGroup</TableCell>
+            <TableCell>
+              <span className="g-kbd">↑</span> <span className="g-kbd">↓</span>{' '}
+              <span className="g-kbd">Home</span> <span className="g-kbd">End</span>
+            </TableCell>
+            <TableCell>이동과 동시에 선택 (roving tabindex, 비활성 항목 건너뜀). 네이티브 radio라 폼 제출도 동작합니다.</TableCell>
+          </TableRow>
+          <TableRow>
             <TableCell>Toast</TableCell>
             <TableCell>호버 / 포커스</TableCell>
             <TableCell>자동 닫힘 타이머가 멈춥니다. 상시 라이브 영역이 스크린리더에 알립니다.</TableCell>
@@ -838,13 +851,75 @@ function SelectSection() {
   );
 }
 
+function TextareaSection() {
+  const [memo, setMemo] = useState('');
+  return (
+    <Section
+      id="textarea"
+      no="10"
+      title="Textarea"
+      en="Component"
+      lead="Input과 같은 label·helperText·error 구성을 가진 여러 줄 입력입니다. autoResize를 켜면 내용에 맞춰 높이가 자라고 maxRows에서 멈춥니다."
+    >
+      <Demo>
+        <div className="g-grid-2">
+          <Textarea
+            label="검수 메모"
+            placeholder="예: A축 치수 재확인 필요"
+            value={memo}
+            onChange={(e) => setMemo(e.target.value)}
+            helperText="입력값은 이 데모 안에서만 유지됩니다."
+            rows={4}
+          />
+          <Textarea
+            label="자동 높이 (autoResize)"
+            placeholder="줄을 늘려 보세요"
+            autoResize
+            maxRows={6}
+            rows={2}
+          />
+          <Textarea label="underline" variant="underline" placeholder="하단 직선만" rows={3} />
+          <Textarea label="dashed" variant="dashed" placeholder="점선 박스" rows={3} />
+          <Textarea
+            label="오류 상태"
+            defaultValue="너무 짧음"
+            error="최소 20자 이상 입력하세요."
+            rows={3}
+          />
+          <Textarea label="비활성" placeholder="disabled" disabled rows={3} />
+        </div>
+      </Demo>
+      <Code>{`import { Textarea } from 'linekit';
+
+<Textarea
+  label="검수 메모"
+  placeholder="예: A축 치수 재확인 필요"
+  helperText="도면 번호를 포함해 입력하세요."
+  rows={4}
+/>
+<Textarea label="설명" autoResize maxRows={6} />`}</Code>
+      <PropsTable
+        rows={[
+          ['variant', "'default' | 'underline' | 'dashed'", "'default'", 'Input과 같은 변형'],
+          ['size', "'sm' | 'md' | 'lg'", "'md'", '글자·패딩 크기'],
+          ['label / helperText / error', 'ReactNode', '—', 'Input과 같은 필드 구성. error 시 aria-invalid 자동'],
+          ['rows', 'number', '4', '초기 표시 줄 수'],
+          ['autoResize / maxRows', 'boolean / number', 'false / 10', '내용에 맞춰 높이 자동 조절, maxRows에서 스크롤'],
+          ['containerClassName', 'string', '—', '필드 래퍼 클래스'],
+          ['...rest', 'TextareaHTMLAttributes', '—', '네이티브 textarea 속성 그대로'],
+        ]}
+      />
+    </Section>
+  );
+}
+
 function CheckboxSection() {
   const [checked, setChecked] = useState(true);
   const [partial, setPartial] = useState(true);
   return (
     <Section
       id="checkbox"
-      no="10"
+      no="11"
       title="Checkbox"
       en="Component"
       lead="빈 사각 박스에 레드 체크 스트로크를 그립니다. Switch와 같은 onCheckedChange(checked) 콜백과 네이티브 onChange를 모두 지원합니다."
@@ -895,7 +970,7 @@ function SwitchSection() {
   return (
     <Section
       id="switch"
-      no="11"
+      no="12"
       title="Switch"
       en="Component"
       lead="점선/직선 사각 트랙 안에서 빈 사각 썸이 이동합니다. role=&quot;switch&quot;와 aria-checked를 노출하는 버튼 기반 컴포넌트입니다."
@@ -932,11 +1007,80 @@ function SwitchSection() {
   );
 }
 
+function RadioGroupSection() {
+  const [drawing, setDrawing] = useState('plan');
+  const [scale, setScale] = useState('100');
+  return (
+    <Section
+      id="radio-group"
+      no="13"
+      title="RadioGroup"
+      en="Component"
+      lead={
+        <>
+          네이티브 radio input 기반이라 폼 제출과 스크린리더가 그대로 동작합니다.
+          방향키(<span className="g-kbd">↑</span>{' '}
+          <span className="g-kbd">↓</span> <span className="g-kbd">Home</span>{' '}
+          <span className="g-kbd">End</span>)로 이동하면 선택이 포커스를 따라갑니다.
+        </>
+      }
+    >
+      <Demo>
+        <div className="g-grid-2">
+          <RadioGroup
+            label="도면 종류"
+            value={drawing}
+            onValueChange={setDrawing}
+            helperText={`선택됨: ${drawing}`}
+          >
+            <Radio value="plan" label="평면도" description="A-101" />
+            <Radio value="section" label="단면도" description="A-201" />
+            <Radio value="detail" label="상세도" disabled description="준비 중" />
+          </RadioGroup>
+          <div className="g-stack">
+            <RadioGroup
+              label="축척 (horizontal)"
+              orientation="horizontal"
+              value={scale}
+              onValueChange={setScale}
+            >
+              <Radio value="50" label="1/50" />
+              <Radio value="100" label="1/100" />
+              <Radio value="200" label="1/200" />
+            </RadioGroup>
+            <RadioGroup label="비활성 그룹" disabled defaultValue="a">
+              <Radio value="a" label="선택됨" />
+              <Radio value="b" label="미선택" />
+            </RadioGroup>
+          </div>
+        </div>
+      </Demo>
+      <Code>{`import { Radio, RadioGroup } from 'linekit';
+
+<RadioGroup label="도면 종류" value={drawing} onValueChange={setDrawing}>
+  <Radio value="plan" label="평면도" description="A-101" />
+  <Radio value="section" label="단면도" description="A-201" />
+</RadioGroup>`}</Code>
+      <PropsTable
+        rows={[
+          ['value / defaultValue', 'string', '—', '제어 / 비제어 선택값'],
+          ['onValueChange', '(value: string) => void', '—', '선택 변경 콜백'],
+          ['name', 'string', '자동 생성', '네이티브 input name (폼 제출용)'],
+          ['orientation', "'vertical' | 'horizontal'", "'vertical'", '배치 방향'],
+          ['label / helperText / error', 'ReactNode', '—', '그룹 라벨·도움말·오류 (radiogroup에 연결)'],
+          ['disabled / size', "boolean / 'sm' | 'md'", "false / 'md'", '그룹 전체 비활성 / 크기'],
+          ['Radio: value / label / description', 'string / ReactNode', '—', '개별 항목. disabled·size 개별 지정 가능'],
+        ]}
+      />
+    </Section>
+  );
+}
+
 function TabsSection() {
   return (
     <Section
       id="tabs"
-      no="12"
+      no="14"
       title="Tabs"
       en="Component"
       lead={
@@ -998,7 +1142,7 @@ function TableSection() {
   return (
     <Section
       id="table"
-      no="13"
+      no="15"
       title="Table"
       en="Component"
       lead="외곽 프레임(framed)과 세로 그리드 선(grid)을 토글할 수 있는 표입니다. 이 가이드의 props 표도 모두 이 컴포넌트로 그려져 있습니다."
@@ -1099,7 +1243,7 @@ function ModalSection() {
   return (
     <Section
       id="modal"
-      no="14"
+      no="16"
       title="Modal"
       en="Component"
       lead="화이트 반투명 베일 위에 이중 외곽선 박스가 뜹니다. document.body로 포털되어 조상의 transform에 영향받지 않고, 포커스 트랩·Esc 닫기·포커스 복원을 제공합니다."
@@ -1179,7 +1323,7 @@ function ToastSection() {
   return (
     <Section
       id="toast"
-      no="15"
+      no="17"
       title="Toast"
       en="Component"
       lead="ToastProvider와 useToast 훅으로 띄우는 알림입니다. 상시 라이브 영역이 스크린리더에 알리고, 호버·포커스 중에는 자동 닫힘 타이머가 멈춥니다. strong/double 변형은 assertive로 공지됩니다."
@@ -1252,7 +1396,7 @@ function DividerSection() {
   return (
     <Section
       id="divider"
-      no="16"
+      no="18"
       title="Divider"
       en="Component"
       lead="섹션을 나누는 선입니다. 인라인 라벨을 얹거나 세로 방향으로 쓸 수 있으며 role=&quot;separator&quot;를 노출합니다."
@@ -1293,7 +1437,7 @@ function SkeletonSection() {
   return (
     <Section
       id="skeleton"
-      no="17"
+      no="19"
       title="Skeleton"
       en="Component"
       lead="로딩 중 자리를 점선 프레임으로 표시합니다. aria-hidden으로 스크린리더에서는 숨겨집니다."
@@ -1330,7 +1474,10 @@ function SkeletonSection() {
 
 export default function App() {
   const [navOpen, setNavOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>('');
+  const [activeId, setActiveId] = useState<string>(() => {
+    const id = window.location.hash.replace('#', '');
+    return ALL_IDS.includes(id) ? id : '';
+  });
 
   // Scrollspy: highlight the section currently crossing the upper viewport.
   useEffect(() => {
@@ -1355,7 +1502,6 @@ export default function App() {
     const id = window.location.hash.replace('#', '');
     if (id && ALL_IDS.includes(id)) {
       document.getElementById(id)?.scrollIntoView();
-      setActiveId(id);
     }
   }, []);
 
@@ -1366,8 +1512,6 @@ export default function App() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
-
-  let counter = 0;
 
   return (
     <div className="g-layout">
@@ -1409,7 +1553,7 @@ export default function App() {
             <div key={group.title} className="g-nav-group">
               <div className="g-nav-group-title">{group.title}</div>
               {group.items.map((item) => {
-                counter += 1;
+                const counter = ALL_IDS.indexOf(item.id) + 1;
                 return (
                   <a
                     key={item.id}
@@ -1446,7 +1590,7 @@ export default function App() {
           </p>
           <div className="g-hero-meta">
             <Badge variant="double" marker numeric>v0.1.0</Badge>
-            <Badge variant="dashed">컴포넌트 13종</Badge>
+            <Badge variant="dashed">컴포넌트 15종</Badge>
             <Badge>의존성 0개</Badge>
             <Badge>React ≥ 18</Badge>
             <Badge variant="soft">MIT</Badge>
@@ -1462,8 +1606,10 @@ export default function App() {
         <BadgeSection />
         <InputSection />
         <SelectSection />
+        <TextareaSection />
         <CheckboxSection />
         <SwitchSection />
+        <RadioGroupSection />
         <TabsSection />
         <TableSection />
         <ModalSection />

@@ -71,13 +71,14 @@ import { LINEKIT_TOKENS, LINEKIT_CSS_VARS } from 'linekit/tokens';
 
 ---
 
-## 컴포넌트 목록 (13종)
+## 컴포넌트 목록 (15종)
 
 | 컴포넌트 | 주요 변형 / 표현 방식 |
 | --- | --- |
 | `Button` | `primary`(2px 직선), `secondary`(1px 직선), `dashed`(점선), `double`(이중선), `ghost`(무테→호버 점선), 사각 라인 스피너 |
 | `Card` | `Card`, `CardHeader`, `CardEyebrow`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter` (`default` / `strong` / `dashed` / `double` / `soft`) |
 | `Input` | `default`(사각 박스), `underline`(하단 직선), `dashed`(점선 박스), `label` / `helperText` / `error` / `leftSlot` / `rightSlot` / `numeric` |
+| `Textarea` | `default` / `underline` / `dashed`, `label` / `helperText` / `error`, `rows`, `autoResize` + `maxRows` |
 | `Select` | `default` / `underline` / `dashed`, `options` 및 `SelectOptionGroup`, 레드 선형 화살표 |
 | `Badge` | `default` / `strong` / `dashed` / `soft` / `double`, `marker`(빈 사각 프레임), `strikethrough`, `numeric` |
 | `Modal` | 화이트 반투명 베일 + 2중 외곽선 직각 박스, 포커스 트랩 / `Esc` 닫기 / 포커스 복원 (`useDialogA11y`) |
@@ -85,6 +86,7 @@ import { LINEKIT_TOKENS, LINEKIT_CSS_VARS } from 'linekit/tokens';
 | `Tabs` | `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`, `default` / `underline` / `dashed`, 방향키 내비게이션 |
 | `Table` | `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`, `TableEmpty`, `framed` / `grid` |
 | `Checkbox` | 빈 사각 박스 + 레드 체크/부분선택 스트로크 (`indeterminate` 지원), `onCheckedChange(checked)`와 네이티브 `onChange` 모두 지원 |
+| `RadioGroup` | `RadioGroup` + `Radio`, 네이티브 radio 기반, `value` / `onValueChange`, `orientation`, 방향키 이동 + roving tabindex |
 | `Switch` | 점선/직선 사각 트랙 + 이동형 빈 사각 썸 & ON 세로 직선 표시, `onCheckedChange(checked)` |
 | `Divider` | `horizontal` / `vertical`, `default` / `dashed` / `dotted` / `double` / `soft`, 인라인 `label` 지원 |
 | `Skeleton` | `default` / `text` / `rule`, 점선 외곽 프레임 펄스 애니메이션 (`lines` 스택 지원) |
@@ -273,11 +275,13 @@ src/
     ├── Divider.tsx
     ├── Input.tsx
     ├── Modal.tsx
+    ├── RadioGroup.tsx
     ├── Select.tsx
     ├── Skeleton.tsx
     ├── Switch.tsx
     ├── Table.tsx
     ├── Tabs.tsx
+    ├── Textarea.tsx
     ├── Toast.tsx
     └── index.ts
 ```
@@ -288,6 +292,9 @@ src/
 
 ```bash
 npm install
+npm run lint
+npm test
 npm run typecheck
 npm run build
+npm run build:docs
 ```

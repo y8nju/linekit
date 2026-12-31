@@ -7,6 +7,8 @@
 /* Shared Focus Frame (pure red dashed outline, zero fill) */
 .lk-btn:focus-visible,
 .lk-input:focus-visible,
+.lk-textarea:focus-visible,
+.lk-radio-input:focus-visible + .lk-radio-box,
 .lk-select:focus-visible,
 .lk-tab-trigger:focus-visible,
 .lk-switch:focus-visible,
@@ -40,6 +42,7 @@
 }
 
 .lk-input:focus,
+.lk-textarea:focus,
 .lk-select:focus {
   outline: var(--lk-line-w) solid var(--lk-line);
   outline-offset: 2px;
@@ -1582,4 +1585,239 @@
   50% {
     opacity: 0.3;
   }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Textarea                                                                   */
+/* -------------------------------------------------------------------------- */
+
+.lk-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  font-family: var(--lk-font-sans);
+  line-height: 1.55;
+  color: var(--lk-text);
+  caret-color: var(--lk-line);
+  background-color: var(--lk-bg);
+  border: var(--lk-line-w) solid var(--lk-line);
+  border-radius: var(--lk-radius);
+  resize: vertical;
+  transition:
+    border-color 120ms ease,
+    border-style 120ms ease;
+}
+
+.lk-textarea::placeholder {
+  color: var(--lk-text-faint);
+  font-weight: 400;
+}
+
+.lk-textarea:disabled {
+  border-style: dotted;
+  border-color: var(--lk-line-soft);
+  color: var(--lk-text-faint);
+  cursor: not-allowed;
+  resize: none;
+}
+
+.lk-textarea--sm {
+  padding: 0.5rem 0.625rem;
+  font-size: 0.75rem;
+}
+
+.lk-textarea--md {
+  padding: 0.625rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.lk-textarea--lg {
+  padding: 0.75rem 0.875rem;
+  font-size: 0.9375rem;
+}
+
+.lk-textarea--underline {
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: var(--lk-line-w) solid var(--lk-line);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.lk-textarea--underline:focus {
+  outline: none;
+  border-bottom-width: var(--lk-line-w-strong);
+}
+
+.lk-textarea--underline:focus-visible {
+  outline: var(--lk-line-w) dashed var(--lk-line);
+  outline-offset: 2px;
+}
+
+.lk-textarea--dashed {
+  border-style: dashed;
+}
+
+.lk-textarea--invalid {
+  border-width: var(--lk-line-w-strong);
+  border-style: dashed;
+  border-color: var(--lk-line);
+}
+
+.lk-textarea--underline.lk-textarea--invalid {
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: var(--lk-line-w-strong) dashed var(--lk-line);
+}
+
+.lk-textarea--underline:disabled {
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: var(--lk-line-w) dotted var(--lk-line-soft);
+}
+
+.lk-textarea--auto-resize {
+  resize: none;
+  overflow-y: hidden;
+}
+
+/* -------------------------------------------------------------------------- */
+/* RadioGroup / Radio (sharp square frame + inner square mark, zero fill)     */
+/* -------------------------------------------------------------------------- */
+
+.lk-radio-group {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.lk-radio-group--vertical {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.lk-radio-group--horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 1.25rem;
+}
+
+.lk-radio {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.lk-radio--disabled {
+  color: var(--lk-text-faint);
+  cursor: not-allowed;
+}
+
+.lk-radio-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.0625rem;
+}
+
+.lk-radio-input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.lk-radio-box {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--lk-line-w) solid var(--lk-line-medium);
+  border-radius: var(--lk-radius);
+  background-color: var(--lk-bg);
+  transition:
+    border-color 120ms ease,
+    border-width 120ms ease;
+}
+
+.lk-radio--sm .lk-radio-box {
+  width: 1.0625rem;
+  height: 1.0625rem;
+}
+
+.lk-radio--md .lk-radio-box {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.lk-radio-dot {
+  box-sizing: border-box;
+  border: var(--lk-line-w-md) solid var(--lk-line);
+  border-radius: var(--lk-radius);
+  background-color: var(--lk-bg);
+  opacity: 0;
+  transition: opacity 100ms ease;
+}
+
+.lk-radio--sm .lk-radio-dot {
+  width: 0.4375rem;
+  height: 0.4375rem;
+}
+
+.lk-radio--md .lk-radio-dot {
+  width: 0.5625rem;
+  height: 0.5625rem;
+}
+
+.lk-radio:hover:not(.lk-radio--disabled) .lk-radio-box {
+  outline: var(--lk-line-w) dashed var(--lk-line-soft);
+  outline-offset: 2px;
+}
+
+.lk-radio-input:checked + .lk-radio-box {
+  border-width: var(--lk-line-w-md);
+  border-color: var(--lk-line);
+}
+
+.lk-radio-input:checked + .lk-radio-box .lk-radio-dot {
+  opacity: 1;
+}
+
+.lk-radio--disabled .lk-radio-box {
+  border-style: dotted;
+  border-color: var(--lk-line-soft);
+}
+
+.lk-radio--disabled .lk-radio-dot {
+  border-color: var(--lk-line-soft);
+}
+
+.lk-radio-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.lk-radio-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--lk-text);
+  line-height: 1.35;
+}
+
+.lk-radio--disabled .lk-radio-label {
+  color: var(--lk-text-faint);
+}
+
+.lk-radio-description {
+  font-size: 0.75rem;
+  color: var(--lk-text-muted);
+  line-height: 1.4;
 }
