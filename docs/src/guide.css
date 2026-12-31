@@ -354,40 +354,26 @@ body {
 }
 
 .g-code {
-  position: relative;
   border: 1px solid var(--lk-line);
   margin: 0 0 14px;
   background: var(--lk-bg);
 }
 
 .g-code-head {
-  position: sticky;
-  top: 57px;
-  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
   border-bottom: 1px dashed var(--lk-line-soft);
   padding: 4px 8px 4px 14px;
-  background: var(--lk-bg);
   font-family: var(--lk-font-mono);
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.g-code-head > :first-child {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .g-code pre {
   margin: 0;
-  /* Reserve a clear lane for the 32px copy button and its surrounding gap. */
-  padding: 16px 56px 16px 16px;
+  padding: 16px;
   overflow-x: auto;
   font-family: var(--lk-font-mono);
   font-size: 13px;
@@ -396,26 +382,23 @@ body {
 
 /* Copy icon button (top-right of every code block) */
 .g-copy-btn {
-  position: relative;
-  z-index: 1;
   display: inline-flex;
-  flex: none;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   margin-left: auto;
   padding: 0;
-  border: 1px solid var(--lk-line);
+  border: 1px dashed var(--lk-line-soft);
   border-radius: 0;
-  background: var(--lk-bg);
+  background: transparent;
   color: var(--lk-text-secondary);
   cursor: pointer;
 }
 
 .g-copy-btn:hover {
-  border-style: double;
-  border-width: 3px;
+  border-style: solid;
+  border-color: var(--lk-line);
   color: var(--lk-text);
 }
 
@@ -451,7 +434,6 @@ body {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 4px;
-  min-width: 0;
 }
 
 .g-pm-chip {
