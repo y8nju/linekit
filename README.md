@@ -340,27 +340,19 @@ src/
 ├── utils/
 │   ├── cn.ts                # className 병합 유틸
 │   ├── accent.ts            # 액센트 컬러 파싱/변환 헬퍼 (hexToRgbChannels 등)
-│   └── useDialogA11y.ts     # 모달 포커스 트랩 / Esc / 포커스 복원 훅
-└── components/
-    ├── Alert.tsx
-    ├── Badge.tsx
-    ├── Button.tsx
-    ├── Card.tsx
-    ├── Checkbox.tsx
-    ├── Divider.tsx
-    ├── Input.tsx
-    ├── Modal.tsx
-    ├── Pagination.tsx
-    ├── RadioGroup.tsx
-    ├── Select.tsx
-    ├── Skeleton.tsx
-    ├── Switch.tsx
-    ├── Table.tsx
-    ├── Tabs.tsx
-    ├── Textarea.tsx
-    ├── Theme.tsx            # LkTheme (액센트 컬러/캔버스 모드 컨테이너)
-    ├── Toast.tsx
-    ├── Tooltip.tsx
+│   ├── useDialogA11y.ts     # 모달 포커스 트랩 / Esc / 포커스 복원 훅
+│   └── usePortalTheme.ts    # 포털 콘텐츠 부분 테마 전달 훅
+└── components/            # 컴포넌트 36종
+    ├── Accordion / Alert / Avatar / Badge
+    ├── Breadcrumb / Button / Card / Checkbox
+    ├── Divider / Drawer / DropdownMenu / Empty
+    ├── Input / InputNumber / Kbd / Modal
+    ├── Pagination / Popover / Progress / RadioGroup
+    ├── Rate / Segmented / Select / Skeleton
+    ├── Slider / Spinner / Statistic / Steps
+    ├── Switch / Table / Tabs / Tag
+    ├── Textarea / Theme(LkTheme) / Timeline / Toast
+    ├── Tooltip
     └── index.ts
 ```
 
