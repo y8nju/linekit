@@ -4,9 +4,17 @@
  * tiers. Dark theme (data-theme="dark"): near-black background (#0a0a0a) and
  * a brightened red (#ff4d54) so the same tiers keep WCAG AA contrast.
  * All custom properties carry the --lk- prefix.
+ *
+ * Custom accent: `--lk-accent-rgb` is the formal entry point for recoloring
+ * the ink. It is unset by default; when set (on :root or a .lk-theme
+ * container) it wins over the legacy `--lk-red-rgb` override, and the
+ * resolved channels are exposed as `--lk-ink-rgb`. The `accentRgb`/`inkRgb`
+ * values below are the resolved defaults (the theme red).
  */
 export const LINEKIT_TOKENS = {
   bg: '#ffffff',
+  accentRgb: '214, 31, 38',
+  inkRgb: '214, 31, 38',
   redRgb: '214, 31, 38',
   line: 'rgb(214, 31, 38)',
   lineStrong: 'rgb(214, 31, 38)',
@@ -26,6 +34,8 @@ export const LINEKIT_TOKENS = {
 
 export const LINEKIT_CSS_VARS = {
   bg: '--lk-bg',
+  accentRgb: '--lk-accent-rgb',
+  inkRgb: '--lk-ink-rgb',
   redRgb: '--lk-red-rgb',
   line: '--lk-line',
   lineStrong: '--lk-line-strong',
@@ -52,6 +62,8 @@ export type LinekitCssVarName = (typeof LINEKIT_CSS_VARS)[keyof typeof LINEKIT_C
 /** Token values under [data-theme="dark"]; geometry/font tokens are shared. */
 export const LINEKIT_DARK_TOKENS = {
   bg: '#0a0a0a',
+  accentRgb: '255, 77, 84',
+  inkRgb: '255, 77, 84',
   redRgb: '255, 77, 84',
   line: 'rgb(255, 77, 84)',
   lineStrong: 'rgb(255, 77, 84)',

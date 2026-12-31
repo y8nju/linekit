@@ -8,6 +8,13 @@ export {
 } from './tokens.js';
 export { cn } from './utils/cn.js';
 export {
+  accentStyle,
+  hexToRgbChannels,
+  parseAccentColor,
+  rgbChannelsToHex,
+  type RgbChannels,
+} from './utils/accent.js';
+export {
   useDialogA11y,
   type UseDialogA11yOptions,
 } from './utils/useDialogA11y.js';

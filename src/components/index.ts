@@ -143,3 +143,5 @@ export {
   type TooltipPlacement,
   type TooltipProps,
 } from './Tooltip.js';
+
+export { LkTheme, type LkThemeMode, type LkThemeProps } from './Theme.js';

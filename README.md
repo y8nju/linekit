@@ -38,27 +38,59 @@ import 'linekit/components.css';  // 컴포넌트 스타일 (.lk-*)
 
 ## 디자인 토큰
 
-모든 컴포넌트는 두 컬러 원칙 안에서 정의된 `--lk-*` CSS 변수만 참조합니다. 레드 계열 톤을 바꾸려면 `:root`에서 `--lk-red-rgb`를 재정의하거나, 특정 컨테이너에 `.lk-theme` 클래스를 붙이고 그곳에서 `--lk-red-rgb`를 재정의합니다. 파생 토큰(`--lk-line`, `--lk-text` 등)은 `:root`와 `.lk-theme` 양쪽에 선언되어 있어 컨테이너 단위 재정의가 실제로 반영됩니다.
+모든 컴포넌트는 두 컬러 원칙 안에서 정의된 `--lk-*` CSS 변수만 참조합니다. 잉크 컬러의 정식 진입점은 `--lk-accent-rgb`입니다. 상위에서 지정하면 레드가 아닌 그 컬러로 전체가 적용되고, 지정하지 않으면 테마 기본 레드로 떨어집니다(해결 순서는 `--lk-accent-rgb` → 구 방식 `--lk-red-rgb` 재정의 → 기본 레드). 파생 토큰(`--lk-line`, `--lk-text` 등)은 `:root`와 `.lk-theme` 양쪽에 선언되어 있어 컨테이너 단위 재정의가 실제로 반영됩니다.
+
+### 사용자 지정 컬러
+
+React에서는 `LkTheme`으로 감싸면 hex를 그대로 지정할 수 있습니다. 앱 최상위를 감싸면 전역 적용, 섹션만 감싸면 부분 적용입니다.
 
 ```tsx
-<section className="lk-theme" style={{ '--lk-red-rgb': '180, 20, 30' } as React.CSSProperties}>
-  {/* 이 안쪽만 다른 레드 톤 */}
+import { LkTheme } from 'linekit';
+
+<LkTheme accent="#1d4ed8">
+  <App />
+</LkTheme>
+
+// 섹션만 + 다크 캔버스 조합
+<LkTheme accent="#1d4ed8" theme="dark">
+  ...
+</LkTheme>
+```
+
+CSS만으로는 RGB 채널로 지정합니다(hex → 채널 변환은 `hexToRgbChannels('#1d4ed8') === '29, 78, 216'`, 스타일 객체는 `accentStyle('#1d4ed8')` 헬퍼 사용).
+
+```css
+/* 전역 적용 */
+:root { --lk-accent-rgb: 29, 78, 216; }
+
+/* 다크에서만 밝힌 변형으로 교체 */
+[data-theme="dark"] { --lk-accent-rgb: 96, 165, 250; }
+```
+
+```tsx
+{/* 컨테이너 부분 적용 (LkTheme 없이 직접) */}
+<section className="lk-theme" style={{ '--lk-accent-rgb': '29, 78, 216' } as React.CSSProperties}>
+  {/* 이 안쪽만 블루 */}
 </section>
 ```
+
+> **대비 주의**: 본문 텍스트는 캔버스 대비 WCAG AA 4.5:1 이상이어야 합니다. 라이트(화이트)에서 통과하는 컬러도 다크(니어블랙)에서는 어두워 보일 수 있으니, 다크용 밝은 변형을 따로 지정하세요. 가이드 Tokens 페이지에서 컬러를 고르면 양 캔버스 대비를 바로 확인할 수 있습니다.
 
 | 토큰 | 라이트 | 다크 | 용도 |
 | --- | --- | --- | --- |
 | `--lk-bg` | `#ffffff` | `#0a0a0a` | 전역 배경 (모든 박스·카드·입력·모달 공통) |
-| `--lk-red-rgb` | `214, 31, 38` | `255, 77, 84` | 기준 레드 RGB 채널 (`#d61f26` / 다크 `#ff4d54`) |
-| `--lk-line` | `rgb(var(--lk-red-rgb))` | `rgb(var(--lk-red-rgb))` | 기본 직선·점선·박스 외곽선 |
-| `--lk-line-strong` | `rgb(var(--lk-red-rgb))` | `rgb(var(--lk-red-rgb))` | 강조 경계선 |
-| `--lk-line-medium` | `rgba(var(--lk-red-rgb), 0.65)` | `rgba(var(--lk-red-rgb), 0.65)` | 비텍스트 경계선 (양 테마 대비 3:1 이상, 예: 꺼진 Switch) |
-| `--lk-line-soft` | `rgba(var(--lk-red-rgb), 0.34)` | `rgba(var(--lk-red-rgb), 0.34)` | 보조 구분선·비활성 경계선 |
-| `--lk-line-faint` | `rgba(var(--lk-red-rgb), 0.18)` | `rgba(var(--lk-red-rgb), 0.18)` | 얇은 그리드 보조선 |
-| `--lk-text` | `rgb(var(--lk-red-rgb))` | `rgb(var(--lk-red-rgb))` | 기본 본문·제목 텍스트 |
-| `--lk-text-secondary` | `rgba(var(--lk-red-rgb), 0.94)` | `rgba(var(--lk-red-rgb), 0.94)` | 보조 설명·레이블 (WCAG AA 4.5:1 이상) |
-| `--lk-text-muted` | `rgba(var(--lk-red-rgb), 0.9)` | `rgba(var(--lk-red-rgb), 0.9)` | 메타 정보·비활성 탭 (WCAG AA 4.5:1 이상) |
-| `--lk-text-faint` | `rgba(var(--lk-red-rgb), 0.7)` | `rgba(var(--lk-red-rgb), 0.7)` | 플레이스홀더·비활성 텍스트 전용 |
+| `--lk-accent-rgb` | — (미설정) | — (미설정) | 사용자 지정 액센트 RGB 채널. 설정 시 전체 잉크 컬러 교체 |
+| `--lk-ink-rgb` | `var(--lk-accent-rgb, var(--lk-red-rgb))` | `var(--lk-accent-rgb, var(--lk-red-rgb))` | 해결된 잉크 채널 (액센트 우선, 없으면 레드) |
+| `--lk-red-rgb` | `214, 31, 38` | `255, 77, 84` | 기본 레드 RGB 채널 (`#d61f26` / 다크 `#ff4d54`), 구 재정의 방식 호환 |
+| `--lk-line` | `rgb(var(--lk-ink-rgb))` | `rgb(var(--lk-ink-rgb))` | 기본 직선·점선·박스 외곽선 |
+| `--lk-line-strong` | `rgb(var(--lk-ink-rgb))` | `rgb(var(--lk-ink-rgb))` | 강조 경계선 |
+| `--lk-line-medium` | `rgba(var(--lk-ink-rgb), 0.65)` | `rgba(var(--lk-ink-rgb), 0.65)` | 비텍스트 경계선 (양 테마 대비 3:1 이상, 예: 꺼진 Switch) |
+| `--lk-line-soft` | `rgba(var(--lk-ink-rgb), 0.34)` | `rgba(var(--lk-ink-rgb), 0.34)` | 보조 구분선·비활성 경계선 |
+| `--lk-line-faint` | `rgba(var(--lk-ink-rgb), 0.18)` | `rgba(var(--lk-ink-rgb), 0.18)` | 얇은 그리드 보조선 |
+| `--lk-text` | `rgb(var(--lk-ink-rgb))` | `rgb(var(--lk-ink-rgb))` | 기본 본문·제목 텍스트 |
+| `--lk-text-secondary` | `rgba(var(--lk-ink-rgb), 0.94)` | `rgba(var(--lk-ink-rgb), 0.94)` | 보조 설명·레이블 (WCAG AA 4.5:1 이상) |
+| `--lk-text-muted` | `rgba(var(--lk-ink-rgb), 0.9)` | `rgba(var(--lk-ink-rgb), 0.9)` | 메타 정보·비활성 탭 (WCAG AA 4.5:1 이상) |
+| `--lk-text-faint` | `rgba(var(--lk-ink-rgb), 0.7)` | `rgba(var(--lk-ink-rgb), 0.7)` | 플레이스홀더·비활성 텍스트 전용 |
 | `--lk-radius` | `0px` | `0px` | 전 컴포넌트 0px 직각 모서리 |
 | `--lk-line-w` / `--lk-line-w-md` / `--lk-line-w-strong` | `1px` / `1.5px` / `2px` | `1px` / `1.5px` / `2px` | 선 굵기 단계 |
 | `--lk-overlay` | `rgba(255, 255, 255, 0.88)` | `rgba(10, 10, 10, 0.88)` | 모달 반투명 베일 (라이트 화이트 / 다크 니어블랙) |
@@ -81,7 +113,7 @@ import { LINEKIT_TOKENS, LINEKIT_DARK_TOKENS, LINEKIT_CSS_VARS } from 'linekit/t
 </script>
 ```
 
-특정 영역만 다크(또는 다크 페이지 안의 라이트)로 만들려면 `.lk-theme` 컨테이너에 속성을 붙입니다. 컨테이너가 자기 캔버스 배경과 텍스트 색을 칠합니다.
+특정 영역만 다크(또는 다크 페이지 안의 라이트)로 만들려면 `.lk-theme` 컨테이너에 속성을 붙입니다. 컨테이너가 자기 캔버스 배경과 텍스트 색을 칠합니다. 전역 액센트(`--lk-accent-rgb`)를 지정했다면 다크에서도 그 컬러가 유지되므로, 대비가 부족하면 `[data-theme="dark"]`에 밝힌 변형을 따로 지정하세요(위 사용자 지정 컬러 참고).
 
 ```tsx
 <section className="lk-theme" data-theme="dark">
@@ -289,6 +321,7 @@ src/
 │   └── index.css            # tokens.css + base.css + components.css 통합 진입점
 ├── utils/
 │   ├── cn.ts                # className 병합 유틸
+│   ├── accent.ts            # 액센트 컬러 파싱/변환 헬퍼 (hexToRgbChannels 등)
 │   └── useDialogA11y.ts     # 모달 포커스 트랩 / Esc / 포커스 복원 훅
 └── components/
     ├── Alert.tsx
@@ -307,6 +340,7 @@ src/
     ├── Table.tsx
     ├── Tabs.tsx
     ├── Textarea.tsx
+    ├── Theme.tsx            # LkTheme (액센트 컬러/캔버스 모드 컨테이너)
     ├── Toast.tsx
     ├── Tooltip.tsx
     └── index.ts

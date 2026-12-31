@@ -1,6 +1,8 @@
 /* -------------------------------------------------------------------------- */
 /* linekit — Strict Two-Color (White + Red) Design Tokens                     */
-/* Rules: White canvas, red straight/dashed/sharp-box lines only.             */
+/* Rules: White canvas, red straight/dashed/sharp-box lines only. The ink     */
+/* color is replaceable: set --lk-accent-rgb (see below) to recolor every     */
+/* line/text token with a custom accent instead of the default red.           */
 /* Dark theme inverts the canvas to near-black and brightens the red so the   */
 /* same opacity tiers keep WCAG AA contrast. No filled blocks, no rounded     */
 /* corners, no gray text, no images.                                          */
@@ -13,6 +15,20 @@
   /* Core Two-Color Palette */
   --lk-bg: #ffffff;
   --lk-red-rgb: 214, 31, 38;
+
+  /*
+   * Custom accent entry point — intentionally NOT defined here.
+   * Set --lk-accent-rgb to comma-separated RGB channels anywhere above the
+   * components (:root for a global recolor, a .lk-theme container for a
+   * local one) and every derived line/text token follows that color:
+   *
+   *   :root { --lk-accent-rgb: 37, 99, 235; }          (global, blue)
+   *   <section class="lk-theme" style="--lk-accent-rgb: 37, 99, 235">
+   *
+   * Resolution order: --lk-accent-rgb, then the legacy --lk-red-rgb
+   * override, then the theme's default red above. In React, the LkTheme
+   * component / accentStyle() helper accept hex colors directly.
+   */
 
   /* Geometry (Strictly sharp 90-degree corners) */
   --lk-radius: 0px;
@@ -74,39 +90,49 @@
 
 /*
  * Derived line/text tokens are declared on :root, .lk-theme and [data-theme]
- * so that overriding --lk-red-rgb (or switching data-theme) on a container
- * actually recomputes every derived token inside that container:
+ * so that setting --lk-accent-rgb (or the legacy --lk-red-rgb, or switching
+ * data-theme) on a container actually recomputes every derived token inside
+ * that container:
  *
- *   <section class="lk-theme" style="--lk-red-rgb: 180, 20, 30">...</section>
+ *   <section class="lk-theme" style="--lk-accent-rgb: 37, 99, 235">...</section>
  *
  * (Custom properties resolve where they are declared, so declaring the
- * derived tokens only on :root would freeze them to the root red.)
+ * derived tokens only on :root would freeze them to the root color. A plain
+ * wrapper without .lk-theme therefore does not recolor its subtree.)
+ *
+ * --lk-ink-rgb is the resolved ink channels: the custom accent when set,
+ * otherwise the (possibly overridden) theme red. A global accent also wins
+ * inside dark containers; give [data-theme="dark"] its own --lk-accent-rgb
+ * when the dark canvas needs a brighter variant for contrast.
  */
 :root,
 .lk-theme,
 [data-theme="light"],
 [data-theme="dark"] {
+  --lk-ink-rgb: var(--lk-accent-rgb, var(--lk-red-rgb));
+
   /* Line Tokens */
-  --lk-line: rgb(var(--lk-red-rgb));
-  --lk-line-strong: rgb(var(--lk-red-rgb));
+  --lk-line: rgb(var(--lk-ink-rgb));
+  --lk-line-strong: rgb(var(--lk-ink-rgb));
   /* Non-text boundary tier: >= 3:1 against the canvas in both themes
      (WCAG 1.4.11). */
-  --lk-line-medium: rgba(var(--lk-red-rgb), 0.65);
-  --lk-line-soft: rgba(var(--lk-red-rgb), 0.34);
-  --lk-line-faint: rgba(var(--lk-red-rgb), 0.18);
+  --lk-line-medium: rgba(var(--lk-ink-rgb), 0.65);
+  --lk-line-soft: rgba(var(--lk-ink-rgb), 0.34);
+  --lk-line-faint: rgba(var(--lk-ink-rgb), 0.18);
 
   /*
-   * Text Tokens (red hue opacity scale only).
-   * secondary (0.94) and muted (0.90) meet WCAG AA 4.5:1 for readable
-   * text on both canvases (~4.8/4.6:1 light, ~5.5/5.1:1 dark); hierarchy
-   * below that is carried by
-   * weight/size, not by fading further. faint (0.70, ~3.4:1) is reserved
-   * for placeholders and disabled text.
+   * Text Tokens (ink hue opacity scale only).
+   * With the default red, secondary (0.94) and muted (0.90) meet WCAG AA
+   * 4.5:1 for readable text on both canvases (~4.8/4.6:1 light,
+   * ~5.5/5.1:1 dark); hierarchy below that is carried by weight/size, not
+   * by fading further. faint (0.70, ~3.4:1) is reserved for placeholders
+   * and disabled text. A custom accent must keep the same contrast
+   * against the canvas — check it before shipping.
    */
-  --lk-text: rgb(var(--lk-red-rgb));
-  --lk-text-secondary: rgba(var(--lk-red-rgb), 0.94);
-  --lk-text-muted: rgba(var(--lk-red-rgb), 0.9);
-  --lk-text-faint: rgba(var(--lk-red-rgb), 0.7);
+  --lk-text: rgb(var(--lk-ink-rgb));
+  --lk-text-secondary: rgba(var(--lk-ink-rgb), 0.94);
+  --lk-text-muted: rgba(var(--lk-ink-rgb), 0.9);
+  --lk-text-faint: rgba(var(--lk-ink-rgb), 0.7);
 }
 
 /* A themed container paints its own canvas so a dark section on a light

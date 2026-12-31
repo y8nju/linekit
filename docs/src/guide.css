@@ -407,6 +407,85 @@ body {
   white-space: nowrap;
 }
 
+/* Custom accent demo (Tokens page) */
+.g-accent-controls {
+  display: grid;
+  grid-template-columns: auto repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.g-accent-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.g-accent-picker input[type='color'] {
+  width: 72px;
+  height: 44px;
+  padding: 3px;
+  border: 1px solid var(--lk-line);
+  border-radius: 0;
+  background: var(--lk-bg);
+  cursor: pointer;
+}
+
+.g-accent-picker input[type='color']::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.g-accent-picker input[type='color']::-webkit-color-swatch,
+.g-accent-picker input[type='color']::-moz-color-swatch {
+  border: none;
+  border-radius: 0;
+}
+
+.g-accent-preset-label {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.g-preset {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px dashed var(--lk-line-soft);
+  border-radius: 0;
+  background: var(--lk-bg);
+  color: var(--lk-text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.g-preset:hover {
+  border-style: solid;
+}
+
+.g-preset--active {
+  border: 2px solid var(--lk-line);
+  font-weight: 700;
+}
+
+.g-preset-swatch {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--lk-line-soft);
+  flex: none;
+}
+
+.g-accent-contrast {
+  margin: 0;
+  font-family: var(--lk-font-mono);
+  font-size: 13px;
+  color: var(--lk-text-secondary);
+}
+
 .g-kbd {
   font-family: var(--lk-font-mono);
   font-size: 12px;

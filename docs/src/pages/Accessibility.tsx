@@ -41,8 +41,7 @@ const STRINGS: Localized<{
       <>
         <strong>규칙</strong> — 읽어야 하는 텍스트는 투명도 0.90 아래로 내리지
         않습니다. 다크 테마는 레드를 <code>#ff4d54</code>로 밝혀 같은
-        투명도 단계에서 AA를 유지합니다. <code>--lk-red-rgb</code>를
-        재정의할 때도 같은 대비를 유지하세요.
+        투명도 단계에서 AA를 유지합니다. <code>--lk-accent-rgb</code>로 사용자 지정 컬러를 쓸 때도 같은 대비를 유지하세요.
       </>
     ),
     keyboardTitle: '키보드 조작',
@@ -82,8 +81,8 @@ const STRINGS: Localized<{
       <>
         <strong>Rule</strong> — never take text that must be read below 0.90
         opacity. The dark theme brightens the red to <code>#ff4d54</code> so
-        the same tiers keep AA. Keep the same contrast when you redefine{' '}
-        <code>--lk-red-rgb</code>.
+        the same tiers keep AA. Keep the same contrast when you set a custom accent with{' '}
+        <code>--lk-accent-rgb</code>.
       </>
     ),
     keyboardTitle: 'Keyboard interaction',
