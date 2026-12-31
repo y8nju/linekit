@@ -55,7 +55,7 @@ import {
   Tooltip,
   useToast,
 } from 'linekit';
-import { Code } from '../components/Section';
+import { Code, CommandBlock } from '../components/Section';
 import { useStrings, type Localized } from '../i18n';
 
 const STRINGS: Localized<{
@@ -504,7 +504,7 @@ export function Home() {
           <span className="g-section-en">{t.installSubtitle}</span>
         </div>
         <div className="g-grid-2">
-          <Code title="Terminal">npm install linekit</Code>
+          <CommandBlock command="npm install linekit" />
           <Code title="main.tsx">{`import 'linekit/styles.css';
 import { Button } from 'linekit';`}</Code>
         </div>

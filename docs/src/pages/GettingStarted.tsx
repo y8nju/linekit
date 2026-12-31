@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react';
 import { Badge, Button } from 'linekit';
-import { Code, Demo, Section } from '../components/Section';
+import { Code, CommandBlock, Demo, Section } from '../components/Section';
 import { useStrings, type Localized } from '../i18n';
 
 const STRINGS: Localized<{
@@ -87,7 +87,7 @@ export function GettingStarted() {
   return (
     <Section id="getting-started" no="02" title={t.title} en={t.subtitle} lead={t.lead}>
       <h3 className="g-h3">{t.install}</h3>
-      <Code title="Terminal">npm install linekit</Code>
+      <CommandBlock command="npm install linekit" />
 
       <h3 className="g-h3">{t.stylesTitle}</h3>
       <p className="g-lead">{t.stylesLead}</p>
