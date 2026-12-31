@@ -1,6 +1,7 @@
 export * from './components/index.js';
 export {
   LINEKIT_CSS_VARS,
+  LINEKIT_DARK_TOKENS,
   LINEKIT_TOKENS,
   type LinekitCssVarName,
   type LinekitTokenKey,

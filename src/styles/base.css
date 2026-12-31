@@ -26,7 +26,7 @@
   text-decoration-color: var(--lk-line);
 }
 
-/* Line-only scrollbar (white track + red outline thumb, zero solid fill) */
+/* Line-only scrollbar (canvas track + red outline thumb, zero solid fill) */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;

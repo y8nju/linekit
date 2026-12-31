@@ -143,7 +143,7 @@ const STRINGS: Localized<{
     principlesTitle: '네 가지 원칙',
     principlesSubtitle: 'Principles',
     principles: [
-      ['두 컬러만', '화이트와 레드 계열뿐. 검정·회색 텍스트는 없습니다.'],
+      ['두 컬러만', '화이트와 레드 계열뿐. 다크에서는 니어블랙 캔버스에 밝은 레드. 회색 텍스트는 없습니다.'],
       ['선과 각진 박스', '채움·사진·그라데이션 없이 직선, 점선, 이중선으로 위계를 만듭니다.'],
       ['모서리는 0px', '모든 컴포넌트의 border-radius는 0으로 고정됩니다.'],
       ['위계는 선의 종류로', '강조는 색이 아니라 선 굵기와 종류로 표현합니다.'],
@@ -242,7 +242,7 @@ const STRINGS: Localized<{
     principlesTitle: 'Four principles',
     principlesSubtitle: '디자인 원칙',
     principles: [
-      ['Two colors only', 'White and the red family, nothing else. There is no black or gray text.'],
+      ['Two colors only', 'White and the red family, nothing else — near-black canvas with a brighter red in dark mode. No gray text.'],
       ['Lines and sharp boxes', 'Hierarchy from solid, dashed, and double lines — no fills, photos, or gradients.'],
       ['Corners are 0px', 'Every component has its border-radius fixed at 0.'],
       ['Hierarchy by line type', 'Emphasis is expressed through line weight and type, not color.'],

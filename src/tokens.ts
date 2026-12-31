@@ -1,6 +1,8 @@
 /**
  * Default CSS custom property values for the linekit two-color design system.
- * Strictly white background (#ffffff) and red ink/line (#d61f26) opacity tiers.
+ * Light theme: white background (#ffffff) and red ink/line (#d61f26) opacity
+ * tiers. Dark theme (data-theme="dark"): near-black background (#0a0a0a) and
+ * a brightened red (#ff4d54) so the same tiers keep WCAG AA contrast.
  * All custom properties carry the --lk- prefix.
  */
 export const LINEKIT_TOKENS = {
@@ -46,3 +48,23 @@ export const LINEKIT_CSS_VARS = {
 
 export type LinekitTokenKey = keyof typeof LINEKIT_TOKENS;
 export type LinekitCssVarName = (typeof LINEKIT_CSS_VARS)[keyof typeof LINEKIT_CSS_VARS];
+
+/** Token values under [data-theme="dark"]; geometry/font tokens are shared. */
+export const LINEKIT_DARK_TOKENS = {
+  bg: '#0a0a0a',
+  redRgb: '255, 77, 84',
+  line: 'rgb(255, 77, 84)',
+  lineStrong: 'rgb(255, 77, 84)',
+  lineMedium: 'rgba(255, 77, 84, 0.65)',
+  lineSoft: 'rgba(255, 77, 84, 0.34)',
+  lineFaint: 'rgba(255, 77, 84, 0.18)',
+  text: 'rgb(255, 77, 84)',
+  textSecondary: 'rgba(255, 77, 84, 0.94)',
+  textMuted: 'rgba(255, 77, 84, 0.9)',
+  textFaint: 'rgba(255, 77, 84, 0.7)',
+  radius: '0px',
+  lineWidth: '1px',
+  lineWidthMd: '1.5px',
+  lineWidthStrong: '2px',
+  overlay: 'rgba(10, 10, 10, 0.88)',
+} as const;

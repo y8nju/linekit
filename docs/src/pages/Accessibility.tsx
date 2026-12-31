@@ -15,8 +15,8 @@ const STRINGS: Localized<{
   subtitle: string;
   lead: string;
   contrastTitle: string;
-  contrastHead: [string, string, string, string];
-  contrastRows: [token: string, opacity: string, ratio: string, scope: string][];
+  contrastHead: [string, string, string, string, string];
+  contrastRows: [token: string, opacity: string, ratio: string, darkRatio: string, scope: string][];
   contrastNote: ReactNode;
   keyboardTitle: string;
   keyboardHead: [string, string, string];
@@ -29,19 +29,20 @@ const STRINGS: Localized<{
     subtitle: 'Accessibility',
     lead: '두 컬러 제약 안에서도 WCAG 기준을 지키는 것이 linekit의 전제입니다. 위계는 색을 옅게 만드는 대신 선의 종류·굵기와 글자 굵기·크기로 만듭니다.',
     contrastTitle: '대비 규칙',
-    contrastHead: ['토큰', '투명도', '흰 배경 대비', '사용 범위'],
+    contrastHead: ['토큰', '투명도', '라이트 대비', '다크 대비', '사용 범위'],
     contrastRows: [
-      ['--lk-text', '1.00', '약 5.1:1', '본문·제목'],
-      ['--lk-text-secondary', '0.94', '약 4.8:1', '보조 설명·레이블 (AA 통과)'],
-      ['--lk-text-muted', '0.90', '약 4.6:1', '메타 정보·비활성 탭 (AA 통과)'],
-      ['--lk-text-faint', '0.70', '약 3.4:1', '플레이스홀더·비활성 텍스트 전용'],
-      ['--lk-line-medium', '0.65', '3:1 이상', '비텍스트 경계선 (WCAG 1.4.11)'],
+      ['--lk-text', '1.00', '약 5.1:1', '약 6.1:1', '본문·제목'],
+      ['--lk-text-secondary', '0.94', '약 4.8:1', '약 5.5:1', '보조 설명·레이블 (AA 통과)'],
+      ['--lk-text-muted', '0.90', '약 4.6:1', '약 5.1:1', '메타 정보·비활성 탭 (AA 통과)'],
+      ['--lk-text-faint', '0.70', '약 3.4:1', '약 3.4:1', '플레이스홀더·비활성 텍스트 전용'],
+      ['--lk-line-medium', '0.65', '3:1 이상', '3:1 이상', '비텍스트 경계선 (WCAG 1.4.11)'],
     ],
     contrastNote: (
       <>
         <strong>규칙</strong> — 읽어야 하는 텍스트는 투명도 0.90 아래로 내리지
-        않습니다. <code>--lk-red-rgb</code>를 재정의할 때도 같은 대비를
-        유지하세요.
+        않습니다. 다크 테마는 레드를 <code>#ff4d54</code>로 밝혀 같은
+        투명도 단계에서 AA를 유지합니다. <code>--lk-red-rgb</code>를
+        재정의할 때도 같은 대비를 유지하세요.
       </>
     ),
     keyboardTitle: '키보드 조작',
@@ -69,18 +70,19 @@ const STRINGS: Localized<{
     subtitle: '접근성',
     lead: 'Meeting WCAG criteria within the two-color constraint is a premise of linekit. Hierarchy is built with line type and weight, and with font weight and size — not by fading the color.',
     contrastTitle: 'Contrast rules',
-    contrastHead: ['Token', 'Opacity', 'Contrast on white', 'Used for'],
+    contrastHead: ['Token', 'Opacity', 'Light contrast', 'Dark contrast', 'Used for'],
     contrastRows: [
-      ['--lk-text', '1.00', '≈ 5.1:1', 'Body text and headings'],
-      ['--lk-text-secondary', '0.94', '≈ 4.8:1', 'Supporting descriptions and labels (passes AA)'],
-      ['--lk-text-muted', '0.90', '≈ 4.6:1', 'Meta information and inactive tabs (passes AA)'],
-      ['--lk-text-faint', '0.70', '≈ 3.4:1', 'Placeholders and disabled text only'],
-      ['--lk-line-medium', '0.65', '≥ 3:1', 'Non-text boundaries (WCAG 1.4.11)'],
+      ['--lk-text', '1.00', '≈ 5.1:1', '≈ 6.1:1', 'Body text and headings'],
+      ['--lk-text-secondary', '0.94', '≈ 4.8:1', '≈ 5.5:1', 'Supporting descriptions and labels (passes AA)'],
+      ['--lk-text-muted', '0.90', '≈ 4.6:1', '≈ 5.1:1', 'Meta information and inactive tabs (passes AA)'],
+      ['--lk-text-faint', '0.70', '≈ 3.4:1', '≈ 3.4:1', 'Placeholders and disabled text only'],
+      ['--lk-line-medium', '0.65', '≥ 3:1', '≥ 3:1', 'Non-text boundaries (WCAG 1.4.11)'],
     ],
     contrastNote: (
       <>
         <strong>Rule</strong> — never take text that must be read below 0.90
-        opacity. Keep the same contrast when you redefine{' '}
+        opacity. The dark theme brightens the red to <code>#ff4d54</code> so
+        the same tiers keep AA. Keep the same contrast when you redefine{' '}
         <code>--lk-red-rgb</code>.
       </>
     ),
@@ -120,13 +122,14 @@ export function Accessibility() {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {t.contrastRows.map(([token, opacity, ratio, scope]) => (
+          {t.contrastRows.map(([token, opacity, ratio, darkRatio, scope]) => (
             <TableRow key={token}>
               <TableCell>
                 <code className="g-token-name">{token}</code>
               </TableCell>
               <TableCell numeric>{opacity}</TableCell>
               <TableCell numeric>{ratio}</TableCell>
+              <TableCell numeric>{darkRatio}</TableCell>
               <TableCell>{scope}</TableCell>
             </TableRow>
           ))}

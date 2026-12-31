@@ -8,6 +8,25 @@
       content="linekit — 화이트 배경 위에 레드 직선·점선·이중선·각진 박스만으로 구성하는 두 컬러 React 컴포넌트 라이브러리 가이드"
     />
     <title>linekit — White + Red Line Design System</title>
+    <script>
+      // Resolve the theme before first paint (stored choice, else system)
+      // so a dark-mode visit never flashes white.
+      (function () {
+        var theme = 'light';
+        try {
+          var stored = window.localStorage.getItem('linekit-guide-theme');
+          if (stored === 'light' || stored === 'dark') theme = stored;
+          else if (window.matchMedia('(prefers-color-scheme: dark)').matches)
+            theme = 'dark';
+        } catch (e) {
+          if (window.matchMedia('(prefers-color-scheme: dark)').matches)
+            theme = 'dark';
+        }
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.background =
+          theme === 'dark' ? '#0a0a0a' : '#ffffff';
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,7 +1,9 @@
 /* -------------------------------------------------------------------------- */
 /* linekit — Strict Two-Color (White + Red) Design Tokens                     */
 /* Rules: White canvas, red straight/dashed/sharp-box lines only.             */
-/* No filled blocks, no rounded corners, no black/gray text, no images.       */
+/* Dark theme inverts the canvas to near-black and brightens the red so the   */
+/* same opacity tiers keep WCAG AA contrast. No filled blocks, no rounded     */
+/* corners, no gray text, no images.                                          */
 /* All custom properties carry the --lk- prefix to avoid host-app collisions. */
 /* -------------------------------------------------------------------------- */
 
@@ -18,7 +20,7 @@
   --lk-line-w-md: 1.5px;
   --lk-line-w-strong: 2px;
 
-  /* Translucent white veil for modal backdrop (no dark/black scrim) */
+  /* Translucent canvas veil for modal backdrop (white in light, near-black in dark) */
   --lk-overlay: rgba(255, 255, 255, 0.88);
 
   /* Typography */
@@ -44,9 +46,36 @@
 }
 
 /*
- * Derived line/text tokens are declared on :root AND .lk-theme so that
- * overriding --lk-red-rgb on a .lk-theme container actually recomputes
- * every derived token inside that container:
+ * Theme cores. Put data-theme="dark" on <html> for a global dark theme, or
+ * on any .lk-theme container for a local one (a light container can likewise
+ * sit inside a dark page with data-theme="light"):
+ *
+ *   <html data-theme="dark">
+ *   <section class="lk-theme" data-theme="dark">...</section>
+ *
+ * The dark red is brightened (#ff4d54 vs #d61f26) because the light red only
+ * reaches ~3.9:1 on near-black; at 255, 77, 84 the same opacity tiers give
+ * text ~6.1:1, secondary ~5.5:1, muted ~5.1:1, faint ~3.4:1 and
+ * line-medium ~3.1:1 on #0a0a0a — mirroring the light theme's tiers.
+ */
+[data-theme="light"] {
+  color-scheme: light;
+  --lk-bg: #ffffff;
+  --lk-red-rgb: 214, 31, 38;
+  --lk-overlay: rgba(255, 255, 255, 0.88);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --lk-bg: #0a0a0a;
+  --lk-red-rgb: 255, 77, 84;
+  --lk-overlay: rgba(10, 10, 10, 0.88);
+}
+
+/*
+ * Derived line/text tokens are declared on :root, .lk-theme and [data-theme]
+ * so that overriding --lk-red-rgb (or switching data-theme) on a container
+ * actually recomputes every derived token inside that container:
  *
  *   <section class="lk-theme" style="--lk-red-rgb: 180, 20, 30">...</section>
  *
@@ -54,19 +83,23 @@
  * derived tokens only on :root would freeze them to the root red.)
  */
 :root,
-.lk-theme {
+.lk-theme,
+[data-theme="light"],
+[data-theme="dark"] {
   /* Line Tokens */
   --lk-line: rgb(var(--lk-red-rgb));
   --lk-line-strong: rgb(var(--lk-red-rgb));
-  /* Non-text boundary tier: >= 3:1 against white (WCAG 1.4.11). */
+  /* Non-text boundary tier: >= 3:1 against the canvas in both themes
+     (WCAG 1.4.11). */
   --lk-line-medium: rgba(var(--lk-red-rgb), 0.65);
   --lk-line-soft: rgba(var(--lk-red-rgb), 0.34);
   --lk-line-faint: rgba(var(--lk-red-rgb), 0.18);
 
   /*
    * Text Tokens (red hue opacity scale only).
-   * secondary (0.94, ~4.8:1) and muted (0.90, ~4.6:1) meet WCAG AA 4.5:1
-   * for readable text on white; hierarchy below that is carried by
+   * secondary (0.94) and muted (0.90) meet WCAG AA 4.5:1 for readable
+   * text on both canvases (~4.8/4.6:1 light, ~5.5/5.1:1 dark); hierarchy
+   * below that is carried by
    * weight/size, not by fading further. faint (0.70, ~3.4:1) is reserved
    * for placeholders and disabled text.
    */
@@ -74,6 +107,13 @@
   --lk-text-secondary: rgba(var(--lk-red-rgb), 0.94);
   --lk-text-muted: rgba(var(--lk-red-rgb), 0.9);
   --lk-text-faint: rgba(var(--lk-red-rgb), 0.7);
+}
+
+/* A themed container paints its own canvas so a dark section on a light
+   page (or the reverse) reads correctly without extra host CSS. */
+.lk-theme {
+  background-color: var(--lk-bg);
+  color: var(--lk-text);
 }
 
 /* -------------------------------------------------------------------------- */

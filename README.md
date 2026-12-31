@@ -2,7 +2,7 @@
 
 화이트 배경(`#FFFFFF`) 위에 레드 직선·점선·이중선·각진 박스 라인만으로 구성하는 **엄격한 두 컬러(White + Red) 디자인 시스템 및 무의존성 React 컴포넌트 라이브러리**입니다.
 
-- **엄격한 두 컬러 원칙**: 화이트 배경 + 레드 계열(`--lk-line`, `--lk-text` 및 투명도 단계)만 사용합니다.
+- **엄격한 두 컬러 원칙**: 화이트 배경 + 레드 계열(`--lk-line`, `--lk-text` 및 투명도 단계)만 사용합니다. 다크 테마에서는 캔버스가 니어블랙으로 반전되고 레드가 밝아집니다.
 - **선과 각진 박스 전용**: 카드 채움, 채움 블록, 라운드 모서리(`border-radius: 0px`), 사진, 검정/회색 텍스트를 일절 사용하지 않습니다.
 - **런타임 의존성 0개**: `react >= 18`, `react-dom >= 18`(Modal 포털)만 `peerDependencies`로 요구합니다.
 - **순수 CSS 변수 토큰 + 컴포넌트 CSS**: Tailwind 없이 바로 사용할 수 있습니다.
@@ -46,27 +46,47 @@ import 'linekit/components.css';  // 컴포넌트 스타일 (.lk-*)
 </section>
 ```
 
-| 토큰 | 기본값 | 용도 |
-| --- | --- | --- |
-| `--lk-bg` | `#ffffff` | 전역 화이트 배경 (모든 박스·카드·입력·모달 공통) |
-| `--lk-red-rgb` | `214, 31, 38` | 기준 레드 RGB 채널 (`#d61f26`) |
-| `--lk-line` | `rgb(var(--lk-red-rgb))` | 기본 직선·점선·박스 외곽선 |
-| `--lk-line-strong` | `rgb(var(--lk-red-rgb))` | 강조 경계선 |
-| `--lk-line-medium` | `rgba(var(--lk-red-rgb), 0.65)` | 비텍스트 경계선 (흰 배경 대비 3:1 이상, 예: 꺼진 Switch) |
-| `--lk-line-soft` | `rgba(var(--lk-red-rgb), 0.34)` | 보조 구분선·비활성 경계선 |
-| `--lk-line-faint` | `rgba(var(--lk-red-rgb), 0.18)` | 얇은 그리드 보조선 |
-| `--lk-text` | `rgb(var(--lk-red-rgb))` | 기본 본문·제목 텍스트 |
-| `--lk-text-secondary` | `rgba(var(--lk-red-rgb), 0.94)` | 보조 설명·레이블 (WCAG AA 4.5:1 이상) |
-| `--lk-text-muted` | `rgba(var(--lk-red-rgb), 0.9)` | 메타 정보·비활성 탭 (WCAG AA 4.5:1 이상) |
-| `--lk-text-faint` | `rgba(var(--lk-red-rgb), 0.7)` | 플레이스홀더·비활성 텍스트 전용 |
-| `--lk-radius` | `0px` | 전 컴포넌트 0px 직각 모서리 |
-| `--lk-line-w` / `--lk-line-w-md` / `--lk-line-w-strong` | `1px` / `1.5px` / `2px` | 선 굵기 단계 |
-| `--lk-overlay` | `rgba(255, 255, 255, 0.88)` | 모달 화이트 반투명 베일 |
+| 토큰 | 라이트 | 다크 | 용도 |
+| --- | --- | --- | --- |
+| `--lk-bg` | `#ffffff` | `#0a0a0a` | 전역 배경 (모든 박스·카드·입력·모달 공통) |
+| `--lk-red-rgb` | `214, 31, 38` | `255, 77, 84` | 기준 레드 RGB 채널 (`#d61f26` / 다크 `#ff4d54`) |
+| `--lk-line` | `rgb(var(--lk-red-rgb))` | `rgb(var(--lk-red-rgb))` | 기본 직선·점선·박스 외곽선 |
+| `--lk-line-strong` | `rgb(var(--lk-red-rgb))` | `rgb(var(--lk-red-rgb))` | 강조 경계선 |
+| `--lk-line-medium` | `rgba(var(--lk-red-rgb), 0.65)` | `rgba(var(--lk-red-rgb), 0.65)` | 비텍스트 경계선 (양 테마 대비 3:1 이상, 예: 꺼진 Switch) |
+| `--lk-line-soft` | `rgba(var(--lk-red-rgb), 0.34)` | `rgba(var(--lk-red-rgb), 0.34)` | 보조 구분선·비활성 경계선 |
+| `--lk-line-faint` | `rgba(var(--lk-red-rgb), 0.18)` | `rgba(var(--lk-red-rgb), 0.18)` | 얇은 그리드 보조선 |
+| `--lk-text` | `rgb(var(--lk-red-rgb))` | `rgb(var(--lk-red-rgb))` | 기본 본문·제목 텍스트 |
+| `--lk-text-secondary` | `rgba(var(--lk-red-rgb), 0.94)` | `rgba(var(--lk-red-rgb), 0.94)` | 보조 설명·레이블 (WCAG AA 4.5:1 이상) |
+| `--lk-text-muted` | `rgba(var(--lk-red-rgb), 0.9)` | `rgba(var(--lk-red-rgb), 0.9)` | 메타 정보·비활성 탭 (WCAG AA 4.5:1 이상) |
+| `--lk-text-faint` | `rgba(var(--lk-red-rgb), 0.7)` | `rgba(var(--lk-red-rgb), 0.7)` | 플레이스홀더·비활성 텍스트 전용 |
+| `--lk-radius` | `0px` | `0px` | 전 컴포넌트 0px 직각 모서리 |
+| `--lk-line-w` / `--lk-line-w-md` / `--lk-line-w-strong` | `1px` / `1.5px` / `2px` | `1px` / `1.5px` / `2px` | 선 굵기 단계 |
+| `--lk-overlay` | `rgba(255, 255, 255, 0.88)` | `rgba(10, 10, 10, 0.88)` | 모달 반투명 베일 (라이트 화이트 / 다크 니어블랙) |
 
 TypeScript에서도 기본 토큰 상수와 CSS 변수 이름을 참조할 수 있습니다.
 
 ```ts
-import { LINEKIT_TOKENS, LINEKIT_CSS_VARS } from 'linekit/tokens';
+import { LINEKIT_TOKENS, LINEKIT_DARK_TOKENS, LINEKIT_CSS_VARS } from 'linekit/tokens';
+```
+
+### 다크 모드
+
+`data-theme="dark"`를 `<html>`에 붙이면 전역 다크 테마가 됩니다. 캔버스는 니어블랙(`#0a0a0a`)으로 반전되고, 레드는 `#ff4d54`로 밝아져 같은 투명도 단계에서 WCAG AA 대비(본문 약 6.1:1, 보조 약 5.5:1, muted 약 5.1:1)를 유지합니다. 시스템 설정을 따르려면 초기 렌더 전에 스크립트로 속성을 정하세요.
+
+```html
+<script>
+  document.documentElement.dataset.theme =
+    localStorage.getItem('theme') ??
+    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+```
+
+특정 영역만 다크(또는 다크 페이지 안의 라이트)로 만들려면 `.lk-theme` 컨테이너에 속성을 붙입니다. 컨테이너가 자기 캔버스 배경과 텍스트 색을 칠합니다.
+
+```tsx
+<section className="lk-theme" data-theme="dark">
+  {/* 이 안쪽만 다크 */}
+</section>
 ```
 
 ---
@@ -81,7 +101,7 @@ import { LINEKIT_TOKENS, LINEKIT_CSS_VARS } from 'linekit/tokens';
 | `Textarea` | `default` / `underline` / `dashed`, `label` / `helperText` / `error`, `rows`, `autoResize` + `maxRows` |
 | `Select` | `default` / `underline` / `dashed`, `options` 및 `SelectOptionGroup`, 레드 선형 화살표 |
 | `Badge` | `default` / `strong` / `dashed` / `soft` / `double`, `marker`(빈 사각 프레임), `strikethrough`, `numeric` |
-| `Modal` | 화이트 반투명 베일 + 2중 외곽선 직각 박스, 포커스 트랩 / `Esc` 닫기 / 포커스 복원 (`useDialogA11y`) |
+| `Modal` | 반투명 베일 + 2중 외곽선 직각 박스, 포커스 트랩 / `Esc` 닫기 / 포커스 복원 (`useDialogA11y`) |
 | `Toast` | `Toast`, `ToastProvider`, `useToast`, `variant`(`default` / `strong` / `dashed` / `soft` / `double`), 호버·포커스 시 자동 닫힘 타이머 정지, `ToastProvider`/`toast()`의 `closeLabel`로 닫기 버튼 라벨 현지화 |
 | `Tabs` | `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`, `default` / `underline` / `dashed`, 방향키 내비게이션 |
 | `Table` | `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`, `TableEmpty`, `framed` / `grid` |

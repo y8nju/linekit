@@ -76,16 +76,46 @@ body {
   color: var(--lk-text-muted);
 }
 
-.g-lang-toggle {
-  display: inline-flex;
+.g-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-top: 14px;
-  border: 1px solid var(--lk-line);
 }
 
-.g-topbar .g-lang-toggle {
+.g-topbar .g-controls {
   margin-top: 0;
   margin-left: auto;
   margin-right: 8px;
+}
+
+.g-lang-toggle {
+  display: inline-flex;
+  border: 1px solid var(--lk-line);
+}
+
+.g-theme-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--lk-line);
+  border-radius: var(--lk-radius);
+  color: var(--lk-text);
+  cursor: pointer;
+}
+
+.g-theme-toggle:hover {
+  border-style: dashed;
+}
+
+.g-theme-toggle:focus-visible {
+  outline: 2px dashed var(--lk-line);
+  outline-offset: 2px;
 }
 
 .g-lang-toggle button {

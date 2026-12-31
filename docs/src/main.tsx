@@ -6,6 +6,7 @@ import 'linekit/styles.css';
 import './guide.css';
 import App from './App';
 import { LanguageProvider, useLanguage } from './i18n';
+import { ThemeProvider } from './theme';
 
 function LocalizedToastProvider({ children }: { children: React.ReactNode }) {
   const { lang } = useLanguage();
@@ -25,11 +26,13 @@ if (!rootEl) throw new Error('#root element not found');
 createRoot(rootEl).render(
   <StrictMode>
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-      <LanguageProvider>
-        <LocalizedToastProvider>
-          <App />
-        </LocalizedToastProvider>
-      </LanguageProvider>
+      <ThemeProvider>
+        <LanguageProvider>
+          <LocalizedToastProvider>
+            <App />
+          </LocalizedToastProvider>
+        </LanguageProvider>
+      </ThemeProvider>
     </BrowserRouter>
   </StrictMode>
 );

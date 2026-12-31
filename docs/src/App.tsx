@@ -11,6 +11,7 @@ import {
 import { Button } from 'linekit';
 import { ALL_ROUTES, NAV, routeByLegacyId, routeByPath } from './routes';
 import { useLanguage, useStrings, type Lang, type Localized } from './i18n';
+import { useTheme } from './theme';
 import { Home } from './pages/Home';
 import { GettingStarted } from './pages/GettingStarted';
 import { Principles } from './pages/Principles';
@@ -67,6 +68,8 @@ const STRINGS: Localized<{
   brandSub: [string, string];
   navLabel: string;
   languageLabel: string;
+  themeToDark: string;
+  themeToLight: string;
 }> = {
   ko: {
     notFoundTitle: '페이지를 찾을 수 없습니다 — linekit',
@@ -78,6 +81,8 @@ const STRINGS: Localized<{
     brandSub: ['White + Red 두 컬러', 'React 컴포넌트 라이브러리'],
     navLabel: '가이드 목차',
     languageLabel: '언어 선택',
+    themeToDark: '다크 모드로 전환',
+    themeToLight: '라이트 모드로 전환',
   },
   en: {
     notFoundTitle: 'Page not found — linekit',
@@ -89,6 +94,8 @@ const STRINGS: Localized<{
     brandSub: ['White + Red, two colors only', 'React component library'],
     navLabel: 'Guide contents',
     languageLabel: 'Language',
+    themeToDark: 'Switch to dark mode',
+    themeToLight: 'Switch to light mode',
   },
 };
 
@@ -112,6 +119,45 @@ function LanguageToggle() {
           {option.label}
         </button>
       ))}
+    </div>
+  );
+}
+
+/** Half-filled circle (contrast) icon, drawn as inline SVG. */
+function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme();
+  const t = useStrings(STRINGS);
+  const label = theme === 'dark' ? t.themeToLight : t.themeToDark;
+  return (
+    <button
+      type="button"
+      className="g-theme-toggle"
+      aria-label={label}
+      title={label}
+      aria-pressed={theme === 'dark'}
+      onClick={toggleTheme}
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+  );
+}
+
+function GuideControls() {
+  return (
+    <div className="g-controls">
+      <LanguageToggle />
+      <ThemeToggle />
     </div>
   );
 }
@@ -203,7 +249,7 @@ export default function App() {
         <Link className="g-topbar-brand" to="/" onClick={() => setNavOpen(false)}>
           linekit
         </Link>
-        <LanguageToggle />
+        <GuideControls />
         <Button
           variant="secondary"
           size="sm"
@@ -233,7 +279,7 @@ export default function App() {
           <br />
           {t.brandSub[1]}
         </p>
-        <LanguageToggle />
+        <GuideControls />
         <nav id="guide-nav" className="g-nav" aria-label={t.navLabel}>
           {NAV.map((group) => (
             <div key={group.title.en} className="g-nav-group">
