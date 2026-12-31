@@ -7,7 +7,7 @@ export function DividerSection() {
   return (
     <Section
       id="divider"
-      no="21"
+      no="22"
       title="Divider"
       en="Component"
       lead="섹션을 나누는 선입니다. 인라인 라벨을 얹거나 세로 방향으로 쓸 수 있으며 role=&quot;separator&quot;를 노출합니다."

@@ -7,7 +7,7 @@ export function SkeletonSection() {
   return (
     <Section
       id="skeleton"
-      no="22"
+      no="23"
       title="Skeleton"
       en="Component"
       lead="로딩 중 자리를 점선 프레임으로 표시합니다. aria-hidden으로 스크린리더에서는 숨겨집니다."

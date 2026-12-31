@@ -8,7 +8,7 @@ export function GettingStarted() {
   return (
     <Section
       id="getting-started"
-      no="01"
+      no="02"
       title="시작하기"
       en="Getting Started"
       lead={

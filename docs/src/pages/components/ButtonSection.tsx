@@ -9,7 +9,7 @@ export function ButtonSection() {
   return (
     <Section
       id="button"
-      no="05"
+      no="06"
       title="Button"
       en="Component"
       lead="채움 없이 선의 굵기와 종류만으로 위계를 표현합니다. primary는 2px 직선, ghost는 무테에서 호버 시 점선이 나타납니다."

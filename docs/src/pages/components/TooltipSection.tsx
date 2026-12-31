@@ -8,7 +8,7 @@ export function TooltipSection() {
   return (
     <Section
       id="tooltip"
-      no="19"
+      no="20"
       title="Tooltip"
       en="Component"
       lead="호버와 키보드 포커스 모두에서 열리는 선 박스 툴팁입니다. Esc로 닫히고, 열려 있는 동안 트리거의 aria-describedby로 연결됩니다. 포털 없이 absolute로 배치됩니다."

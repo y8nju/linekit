@@ -10,7 +10,7 @@ export function TabsSection() {
   return (
     <Section
       id="tabs"
-      no="14"
+      no="15"
       title="Tabs"
       en="Component"
       lead={

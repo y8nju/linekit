@@ -17,7 +17,7 @@ export function AlertSection() {
   return (
     <Section
       id="alert"
-      no="18"
+      no="19"
       title="Alert"
       en="Component"
       lead="페이지 안에 고정되는 인라인 알림입니다. 긴급도는 색이 아니라 선의 종류로 표현합니다. strong/double은 role=&quot;alert&quot;, 나머지는 role=&quot;status&quot;로 공지되며 role=&quot;note&quot;로 정적 주석으로도 쓸 수 있습니다."

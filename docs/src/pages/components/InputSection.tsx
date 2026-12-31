@@ -10,7 +10,7 @@ export function InputSection() {
   return (
     <Section
       id="input"
-      no="08"
+      no="09"
       title="Input"
       en="Component"
       lead="label·helperText·error를 내장한 텍스트 입력입니다. error는 role=&quot;alert&quot;와 aria-describedby로 자동 연결됩니다."

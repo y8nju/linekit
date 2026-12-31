@@ -11,7 +11,7 @@ export function ModalSection() {
   return (
     <Section
       id="modal"
-      no="16"
+      no="17"
       title="Modal"
       en="Component"
       lead="화이트 반투명 베일 위에 이중 외곽선 박스가 뜹니다. document.body로 포털되어 조상의 transform에 영향받지 않고, 포커스 트랩·Esc 닫기·포커스 복원을 제공합니다."

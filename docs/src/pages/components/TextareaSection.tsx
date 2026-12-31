@@ -9,7 +9,7 @@ export function TextareaSection() {
   return (
     <Section
       id="textarea"
-      no="10"
+      no="11"
       title="Textarea"
       en="Component"
       lead="Input과 같은 label·helperText·error 구성을 가진 여러 줄 입력입니다. autoResize를 켜면 내용에 맞춰 높이가 자라고 maxRows에서 멈춥니다."

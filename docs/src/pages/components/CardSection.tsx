@@ -15,7 +15,7 @@ export function CardSection() {
   return (
     <Section
       id="card"
-      no="06"
+      no="07"
       title="Card"
       en="Component"
       lead="각진 박스 프레임과 헤더·본문·푸터 슬롯으로 구성합니다. 배경 채움 없이 외곽선의 종류만 바뀝니다."

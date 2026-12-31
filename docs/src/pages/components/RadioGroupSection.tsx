@@ -11,7 +11,7 @@ export function RadioGroupSection() {
   return (
     <Section
       id="radio-group"
-      no="13"
+      no="14"
       title="RadioGroup"
       en="Component"
       lead={

@@ -12,7 +12,7 @@ export function ToastSection() {
   return (
     <Section
       id="toast"
-      no="17"
+      no="18"
       title="Toast"
       en="Component"
       lead="ToastProvider와 useToast 훅으로 띄우는 알림입니다. 상시 라이브 영역이 스크린리더에 알리고, 호버·포커스 중에는 자동 닫힘 타이머가 멈춥니다. strong/double 변형은 assertive로 공지됩니다."

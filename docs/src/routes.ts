@@ -23,7 +23,8 @@ export const NAV: GuideGroup[] = [
   {
     title: 'Guide',
     items: [
-      { path: '/', id: 'getting-started', label: '시작하기', title: 'linekit — White + Red Line Design System' },
+      { path: '/', id: 'home', label: '홈', title: 'linekit — White + Red Line Design System' },
+      { path: '/getting-started', id: 'getting-started', label: '시작하기', title: '시작하기 — linekit' },
       { path: '/principles', id: 'principles', label: '디자인 원칙', title: '디자인 원칙 — linekit' },
       { path: '/tokens', id: 'tokens', label: '디자인 토큰', title: '디자인 토큰 — linekit' },
       { path: '/accessibility', id: 'accessibility', label: '접근성', title: '접근성 — linekit' },

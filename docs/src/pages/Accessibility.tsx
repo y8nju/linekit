@@ -12,7 +12,7 @@ export function Accessibility() {
   return (
     <Section
       id="accessibility"
-      no="04"
+      no="05"
       title="접근성"
       en="Accessibility"
       lead="두 컬러 제약 안에서도 WCAG 기준을 지키는 것이 linekit의 전제입니다. 위계는 색을 옅게 만드는 대신 선의 종류·굵기와 글자 굵기·크기로 만듭니다."

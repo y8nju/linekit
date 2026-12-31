@@ -10,7 +10,7 @@ export function PaginationSection() {
   return (
     <Section
       id="pagination"
-      no="20"
+      no="21"
       title="Pagination"
       en="Component"
       lead="페이지 탐색입니다. 현재 페이지는 채움이 아니라 이중선과 굵은 숫자로 표시하고 aria-current=&quot;page&quot;를 노출합니다. 먼 페이지는 점선 줄임표로 접힙니다."

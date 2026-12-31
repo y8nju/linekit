@@ -7,7 +7,7 @@ export function BadgeSection() {
   return (
     <Section
       id="badge"
-      no="07"
+      no="08"
       title="Badge"
       en="Component"
       lead="작은 각진 태그입니다. marker는 빈 사각 프레임 마커를, numeric은 tabular 숫자를 적용합니다."

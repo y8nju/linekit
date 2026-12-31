@@ -9,7 +9,7 @@ export function SelectSection() {
   return (
     <Section
       id="select"
-      no="09"
+      no="10"
       title="Select"
       en="Component"
       lead="네이티브 select에 레드 선형 화살표를 입힌 컴포넌트입니다. options 배열과 그룹(optgroup)을 모두 지원합니다."

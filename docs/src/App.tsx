@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import {
   Link,
   NavLink,
-  Navigate,
   Route,
   Routes,
   useLocation,
@@ -12,6 +11,7 @@ import {
 import { Button } from 'linekit';
 import { ALL_ROUTES, NAV, routeByLegacyId, routeByPath } from './routes';
 import { Home } from './pages/Home';
+import { GettingStarted } from './pages/GettingStarted';
 import { Principles } from './pages/Principles';
 import { Tokens } from './pages/Tokens';
 import { Accessibility } from './pages/Accessibility';
@@ -83,7 +83,7 @@ function LegacyHashRedirect() {
   useEffect(() => {
     const id = window.location.hash.replace('#', '');
     const route = id ? routeByLegacyId(id) : undefined;
-    if (route && route.path !== '/') {
+    if (route) {
       navigate(route.path, { replace: true });
     }
   }, [navigate]);
@@ -198,7 +198,7 @@ export default function App() {
           <Route path="/tokens" element={<Tokens />} />
           <Route path="/accessibility" element={<Accessibility />} />
           <Route path="/components/:name" element={<ComponentPage />} />
-          <Route path="/getting-started" element={<Navigate to="/" replace />} />
+          <Route path="/getting-started" element={<GettingStarted />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
 

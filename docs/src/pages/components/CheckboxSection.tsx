@@ -10,7 +10,7 @@ export function CheckboxSection() {
   return (
     <Section
       id="checkbox"
-      no="11"
+      no="12"
       title="Checkbox"
       en="Component"
       lead="빈 사각 박스에 레드 체크 스트로크를 그립니다. Switch와 같은 onCheckedChange(checked) 콜백과 네이티브 onChange를 모두 지원합니다."

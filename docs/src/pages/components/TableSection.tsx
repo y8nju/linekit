@@ -20,7 +20,7 @@ export function TableSection() {
   return (
     <Section
       id="table"
-      no="15"
+      no="16"
       title="Table"
       en="Component"
       lead="외곽 프레임(framed)과 세로 그리드 선(grid)을 토글할 수 있는 표입니다. 이 가이드의 props 표도 모두 이 컴포넌트로 그려져 있습니다."

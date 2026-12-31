@@ -42,7 +42,7 @@ export function Tokens() {
   return (
     <Section
       id="tokens"
-      no="03"
+      no="04"
       title="디자인 토큰"
       en="Tokens"
       lead={

@@ -20,7 +20,7 @@ export function Principles() {
   return (
     <Section
       id="principles"
-      no="02"
+      no="03"
       title="디자인 원칙"
       en="Principles"
       lead="건축 도면의 선 언어에서 가져온 엄격한 두 컬러 시스템입니다. 아래 다섯 가지 규칙이 모든 컴포넌트와 이 가이드 자체를 지배합니다."
