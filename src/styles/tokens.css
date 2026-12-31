@@ -1,0 +1,153 @@
+/* -------------------------------------------------------------------------- */
+/* linekit — Strict Two-Color (White + Red) Design Tokens                     */
+/* Rules: White canvas, red straight/dashed/sharp-box lines only.             */
+/* No filled blocks, no rounded corners, no black/gray text, no images.       */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  /* Core Two-Color Palette */
+  --bg: #ffffff;
+  --red-rgb: 214, 31, 38;
+
+  /* Line Tokens */
+  --line: rgb(var(--red-rgb));
+  --line-strong: rgb(var(--red-rgb));
+  --line-soft: rgba(var(--red-rgb), 0.34);
+  --line-faint: rgba(var(--red-rgb), 0.18);
+
+  /* Text Tokens (Red hue opacity scale only) */
+  --text: rgb(var(--red-rgb));
+  --text-secondary: rgba(var(--red-rgb), 0.78);
+  --text-muted: rgba(var(--red-rgb), 0.56);
+  --text-faint: rgba(var(--red-rgb), 0.36);
+
+  /* Geometry (Strictly sharp 90-degree corners) */
+  --radius: 0px;
+  --line-w: 1px;
+  --line-w-md: 1.5px;
+  --line-w-strong: 2px;
+
+  /* Translucent white veil for modal backdrop (no dark/black scrim) */
+  --overlay: rgba(255, 255, 255, 0.88);
+
+  /* Typography */
+  --font-sans:
+    "Pretendard Variable",
+    Pretendard,
+    "Space Grotesk",
+    "Apple SD Gothic Neo",
+    "Noto Sans KR",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Malgun Gothic",
+    sans-serif;
+  --font-mono:
+    "JetBrains Mono",
+    "IBM Plex Mono",
+    "SFMono-Regular",
+    ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  --font-num: var(--font-mono);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Base Document Defaults                                                     */
+/* -------------------------------------------------------------------------- */
+
+:where(body) {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+:where(a) {
+  color: var(--text);
+  text-decoration-color: var(--line-soft);
+}
+
+:where(a:hover) {
+  text-decoration-color: var(--line);
+}
+
+.lk-num,
+.font-num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Architectural Line & Box Utilities                                         */
+/* -------------------------------------------------------------------------- */
+
+.lk-box {
+  background-color: var(--bg);
+  border: var(--line-w) solid var(--line);
+  border-radius: var(--radius);
+}
+
+.lk-box-strong {
+  background-color: var(--bg);
+  border: var(--line-w-strong) solid var(--line);
+  border-radius: var(--radius);
+}
+
+.lk-box-dashed {
+  background-color: var(--bg);
+  border: var(--line-w) dashed var(--line);
+  border-radius: var(--radius);
+}
+
+.lk-box-double {
+  background-color: var(--bg);
+  border: 3px double var(--line);
+  border-radius: var(--radius);
+}
+
+.lk-rule {
+  border: none;
+  border-top: var(--line-w) solid var(--line);
+}
+
+.lk-rule-dashed {
+  border: none;
+  border-top: var(--line-w) dashed var(--line-soft);
+}
+
+/* Line-only scrollbar (white track + red outline thumb, zero solid fill) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+  border-left: var(--line-w) solid var(--line-faint);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg);
+  border: var(--line-w) solid var(--line);
+  border-radius: var(--radius);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

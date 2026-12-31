@@ -1,0 +1,58 @@
+{
+  "name": "linekit",
+  "version": "0.1.0",
+  "description": "Strict two-color (white + red) architectural line & sharp-box design system and zero-dependency React UI component library.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "import": "./dist/tokens.js"
+    },
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./dist/components/index.js"
+    },
+    "./styles.css": "./dist/styles/index.css",
+    "./tokens.css": "./dist/styles/tokens.css",
+    "./components.css": "./dist/styles/components.css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build:css": "mkdir -p dist/styles && cp src/styles/*.css dist/styles/",
+    "build": "npm run clean && tsc -p tsconfig.json && npm run build:css",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [
+    "linekit",
+    "design-system",
+    "wireframe",
+    "architectural",
+    "two-color",
+    "ui",
+    "react",
+    "css-variables"
+  ],
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.3"
+  }
+}
