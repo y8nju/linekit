@@ -10,7 +10,7 @@ import {
 } from 'react-router-dom';
 import { Button } from 'linekit';
 import { ALL_ROUTES, NAV, routeByLegacyId, routeByPath } from './routes';
-import { useLanguage, useStrings, type Lang, type Localized } from './i18n';
+import { useLanguage, useStrings, type Localized } from './i18n';
 import { useTheme } from './theme';
 import { Home } from './pages/Home';
 import { GettingStarted } from './pages/GettingStarted';
@@ -67,7 +67,6 @@ const STRINGS: Localized<{
   closeMenu: string;
   brandSub: [string, string];
   navLabel: string;
-  languageLabel: string;
   themeToDark: string;
   themeToLight: string;
 }> = {
@@ -80,7 +79,6 @@ const STRINGS: Localized<{
     closeMenu: '메뉴 닫기',
     brandSub: ['White + Red 두 컬러', 'React 컴포넌트 라이브러리'],
     navLabel: '가이드 목차',
-    languageLabel: '언어 선택',
     themeToDark: '다크 모드로 전환',
     themeToLight: '라이트 모드로 전환',
   },
@@ -93,7 +91,6 @@ const STRINGS: Localized<{
     closeMenu: 'Close menu',
     brandSub: ['White + Red, two colors only', 'React component library'],
     navLabel: 'Guide contents',
-    languageLabel: 'Language',
     themeToDark: 'Switch to dark mode',
     themeToLight: 'Switch to light mode',
   },
@@ -101,25 +98,15 @@ const STRINGS: Localized<{
 
 function LanguageToggle() {
   const { lang, setLang } = useLanguage();
-  const t = useStrings(STRINGS);
-  const options: { value: Lang; label: string }[] = [
-    { value: 'ko', label: 'KO' },
-    { value: 'en', label: 'EN' },
-  ];
   return (
-    <div className="g-lang-toggle" role="group" aria-label={t.languageLabel}>
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          className={lang === option.value ? 'is-active' : undefined}
-          aria-pressed={lang === option.value}
-          onClick={() => setLang(option.value)}
-        >
-          {option.label}
-        </button>
-      ))}
-    </div>
+    <button
+      type="button"
+      className="g-lang-btn"
+      onClick={() => setLang(lang === 'ko' ? 'en' : 'ko')}
+      aria-label="Switch language"
+    >
+      {lang === 'ko' ? 'EN' : 'KO'}
+    </button>
   );
 }
 
@@ -251,6 +238,7 @@ export default function App() {
         </Link>
         <GuideControls />
         <Button
+          className="g-menu-btn"
           variant="secondary"
           size="sm"
           aria-expanded={navOpen}
@@ -279,7 +267,7 @@ export default function App() {
           <br />
           {t.brandSub[1]}
         </p>
-        <GuideControls />
+        
         <nav id="guide-nav" className="g-nav" aria-label={t.navLabel}>
           {NAV.map((group) => (
             <div key={group.title.en} className="g-nav-group">
