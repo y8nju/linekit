@@ -2121,3 +2121,2676 @@
   padding-bottom: 0.3125rem;
   font-size: 0.75rem;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Accordion                                                                  */
+/* -------------------------------------------------------------------------- */
+
+.lk-accordion {
+  box-sizing: border-box;
+  border: var(--lk-line-w) solid var(--lk-line);
+  border-radius: var(--lk-radius);
+  background-color: var(--lk-bg);
+  color: var(--lk-text);
+}
+
+.lk-accordion--dashed {
+  border-style: dashed;
+}
+
+.lk-accordion--double {
+  border-width: 3px;
+  border-style: double;
+}
+
+.lk-accordion-item + .lk-accordion-item {
+  border-top: var(--lk-line-w) solid var(--lk-line-soft);
+}
+
+.lk-accordion--dashed .lk-accordion-item + .lk-accordion-item {
+  border-top-style: dashed;
+}
+
+.lk-accordion-heading {
+  margin: 0;
+  font-size: inherit;
+}
+
+.lk-accordion-trigger {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border: 0;
+  border-radius: var(--lk-radius);
+  background-color: transparent;
+  color: var(--lk-text);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lk-accordion-trigger:hover:not(:disabled) {
+  text-decoration: underline dashed;
+  text-underline-offset: 3px;
+}
+
+.lk-accordion-trigger:disabled {
+  color: var(--lk-text-faint);
+  cursor: not-allowed;
+}
+
+.lk-accordion-trigger:focus-visible {
+  outline: var(--lk-line-w) dashed var(--lk-line);
+  outline-offset: -2px;
+}
+
+.lk-accordion-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  transition: transform 160ms ease;
+}
+
+.lk-accordion-item--open .lk-accordion-icon,
+.lk-accordion-trigger[aria-expanded="true"] .lk-accordion-icon {
+  transform: rotate(45deg);
+}
+
+.lk-accordion-panel {
+  padding: 0 1rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--lk-text-secondary);
+}
+
+.lk-accordion-panel[hidden] {
+  display: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Breadcrumb                                                                 */
+/* -------------------------------------------------------------------------- */
+
+.lk-breadcrumb {
+  color: var(--lk-text);
+  font-size: 0.8125rem;
+}
+
+.lk-breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lk-breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.lk-breadcrumb-link {
+  color: var(--lk-text-muted);
+  text-decoration: none;
+  border-bottom: var(--lk-line-w) dashed var(--lk-line-soft);
+  padding-bottom: 1px;
+}
+
+.lk-breadcrumb-link:hover {
+  color: var(--lk-text);
+  border-bottom-style: solid;
+  border-bottom-color: var(--lk-line);
+}
+
+.lk-breadcrumb-link:focus-visible {
+  outline: var(--lk-line-w) dashed var(--lk-line);
+  outline-offset: 2px;
+}
+
+.lk-breadcrumb-current {
+  color: var(--lk-text);
+  font-weight: 700;
+  border-bottom: var(--lk-line-w-strong) double var(--lk-line);
+  padding-bottom: 1px;
+}
+
+.lk-breadcrumb-separator {
+  color: var(--lk-text-faint);
+  font-family: var(--lk-font-mono);
+  user-select: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Progress                                                                   */
+/* -------------------------------------------------------------------------- */
+
+.lk-progress {
+  box-sizing: border-box;
+  color: var(--lk-text);
+}
+
+.lk-progress-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.375rem;
+}
+
+.lk-progress-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.lk-progress-value {
+  font-family: var(--lk-font-num);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  color: var(--lk-text-muted);
+}
+
+.lk-progress-track {
+  box-sizing: border-box;
+  position: relative;
+  height: 0.75rem;
+  border: var(--lk-line-w) solid var(--lk-line);
+  border-radius: var(--lk-radius);
+  background-color: var(--lk-bg);
+  overflow: hidden;
+}
+
+.lk-progress--sm .lk-progress-track {
+  height: 0.5rem;
+}
+
+.lk-progress--lg .lk-progress-track {
+  height: 1rem;
+}
+
+.lk-progress--dashed .lk-progress-track {
+  border-style: dashed;
+}
+
+.lk-progress--double .lk-progress-track {
+  border-width: 3px;
+  border-style: double;
+}
+
+/* Progress is drawn as diagonal hatching, never a filled block. */
+.lk-progress-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--lk-line) 0,
+    var(--lk-line) 1.5px,
+    transparent 1.5px,
+    transparent 6px
+  );
+  border-right: var(--lk-line-w-strong) solid var(--lk-line);
+  transition: width 240ms ease;
+}
+
+.lk-progress--indeterminate .lk-progress-bar {
+  width: 33.333%;
+  animation: lk-progress-slide 1.2s ease-in-out infinite;
+}
+
+@keyframes lk-progress-slide {
+  0% {
+    left: -33.333%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Spinner                                                                    */
+/* -------------------------------------------------------------------------- */
+
+.lk-spinner-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--lk-text);
+}
+
+.lk-spinner--sm {
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+.lk-spinner--md {
+  width: 1rem;
+  height: 1rem;
+}
+
+.lk-spinner--lg {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-width: var(--lk-line-w-strong);
+}
+
+.lk-spinner--dashed {
+  border-style: dashed;
+}
+
+.lk-spinner--double {
+  border-width: 3px;
+  border-style: double;
+}
+
+.lk-spinner-label {
+  font-size: 0.8125rem;
+  color: var(--lk-text-muted);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Drawer                                                                     */
+/* -------------------------------------------------------------------------- */
+
+.lk-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: var(--lk-overlay);
+}
+
+.lk-drawer-panel {
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 51;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--lk-bg);
+  color: var(--lk-text);
+  border: var(--lk-line-w-strong) solid var(--lk-line);
+  border-radius: var(--lk-radius);
+}
+
+.lk-drawer-panel:focus {
+  outline: var(--lk-line-w) dashed var(--lk-line);
+  outline-offset: -4px;
+}
+
+.lk-drawer-panel--right {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(24rem, 100vw);
+  border-right: 0;
+  animation: lk-drawer-in-right 200ms ease;
+}
+
+.lk-drawer-panel--left {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(24rem, 100vw);
+  border-left: 0;
+  animation: lk-drawer-in-left 200ms ease;
+}
+
+.lk-drawer-panel--top {
+  top: 0;
+  left: 0;
+  right: 0;
+  max-height: min(24rem, 100dvh);
+  border-top: 0;
+  animation: lk-drawer-in-top 200ms ease;
+}
+
+.lk-drawer-panel--bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: min(24rem, 100dvh);
+  border-bottom: 0;
+  animation: lk-drawer-in-bottom 200ms ease;
+}
+
+.lk-drawer-panel--sm.lk-drawer-panel--left,
+.lk-drawer-panel--sm.lk-drawer-panel--right {
+  width: min(18rem, 100vw);
+}
+
+.lk-drawer-panel--lg.lk-drawer-panel--left,
+.lk-drawer-panel--lg.lk-drawer-panel--right {
+  width: min(32rem, 100vw);
+}
+
+.lk-drawer-panel--sm.lk-drawer-panel--top,
+.lk-drawer-panel--sm.lk-drawer-panel--bottom {
+  max-height: min(16rem, 100dvh);
+}
+
+.lk-drawer-panel--lg.lk-drawer-panel--top,
+.lk-drawer-panel--lg.lk-drawer-panel--bottom {
+  max-height: min(32rem, 100dvh);
+}
+
+@keyframes lk-drawer-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes lk-drawer-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes lk-drawer-in-top {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes lk-drawer-in-bottom {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.lk-drawer-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.25rem 1.25rem 0.875rem;
+  border-bottom: var(--lk-line-w) solid var(--lk-line);
+}
+
+.lk-drawer-eyebrow {
+  font-family: var(--lk-font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--lk-text-muted);
+  margin-bottom: 0.1875rem;
+}
+
+.lk-drawer-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.lk-drawer-description {
+  margin: 0.375rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--lk-text-secondary);
+  line-height: 1.45;
+}
+
+.lk-drawer-close {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: var(--lk-line-w) solid var(--lk-line);
+  border-radius: var(--lk-radius);
+  background-color: var(--lk-bg);
+  color: var(--lk-text);
+  cursor: pointer;
+}
+
+.lk-drawer-close:hover:not(:disabled) {
+  border-style: dashed;
+  outline: var(--lk-line-w) solid var(--lk-line);
+  outline-offset: 2px;
+}
+
+.lk-drawer-close:focus-visible {
+  outline: var(--lk-line-w) dashed var(--lk-line);
+  outline-offset: 2px;
+}
+
+.lk-drawer-close:disabled {
+  border-style: dotted;
+  border-color: var(--lk-line-soft);
+  color: var(--lk-text-faint);
+  cursor: not-allowed;
+}
+
+.lk-drawer-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.lk-drawer-footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.875rem 1.25rem 1.125rem;
+  border-top: var(--lk-line-w) dashed var(--lk-line-soft);
+}
+
+/* -------------------------------------------------------------------------- */
+/* DropdownMenu                                                               */
+/* -------------------------------------------------------------------------- */
+
+.lk-dropdown-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.lk-dropdown-menu {
+  box-sizing: border-box;
+  z-index: 70;
+  min-width: 12rem;
+  max-width: calc(100vw - 1rem);
+  max-height: min(20rem, calc(100dvh - 1rem));
+  overflow-y: auto;
+  padding: 0.25rem;
+  background-color: var(--lk-bg);
+  color: var(--lk-text);
+  border: var(--lk-line-w-strong) solid var(--lk-line);
+  border-radius: var(--lk-radius);
+  outline: var(--lk-line-w) solid var(--lk-line-soft);
+  outline-offset: 2px;
+}
+
+.lk-dropdown-item {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.5rem 0.625rem;
+  border: var(--lk-line-w) solid transparent;
+  border-radius: var(--lk-radius);
+  background-color: transparent;
+  color: var(--lk-text);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lk-dropdown-item:hover:not(:disabled),
+.lk-dropdown-item:focus-visible,
+.lk-dropdown-item--active {
+  border-style: dashed;
+  border-color: var(--lk-line);
+  outline: none;
+}
+
+.lk-dropdown-item:disabled,
+.lk-dropdown-item--disabled {
+  color: var(--lk-text-faint);
+  cursor: not-allowed;
+}
+
+.lk-dropdown-shortcut {
+  font-family: var(--lk-font-mono);
+  font-size: 0.6875rem;
+  color: var(--lk-text-muted);
+}
+
+.lk-dropdown-separator {
+  margin: 0.25rem 0;
+  border: 0;
+  border-top: var(--lk-line-w) dashed var(--lk-line-soft);
+}
+
+.lk-dropdown-label {
+  padding: 0.375rem 0.625rem 0.25rem;
+  font-family: var(--lk-font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--lk-text-muted);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Popover                                                                    */
+/* -------------------------------------------------------------------------- */
+
+.lk-popover-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.lk-popover-panel {
+  box-sizing: border-box;
+  z-index: 70;
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 1rem));
+  padding: 1rem;
+  background-color: var(--lk-bg);
+  color: var(--lk-text);
+  border: var(--lk-line-w-strong) solid var(--lk-line);
+  border-radius: var(--lk-radius);
+  outline: var(--lk-line-w) solid var(--lk-line-soft);
+  outline-offset: 2px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.lk-popover-panel:focus {
+  outline: var(--lk-line-w) dashed var(--lk-line);
+  outline-offset: 2px;
+}
+
+.lk-popover-title {
+  margin: 0 0 0.375rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.lk-popover-body {
+  color: var(--lk-text-secondary);
+}
+
+.lk-popover-arrow {
+  position: absolute;
+  width: 0.625rem;
+  height: 0.625rem;
+  background-color: var(--lk-bg);
+  border-right: var(--lk-line-w-strong) solid var(--lk-line);
+  border-bottom: var(--lk-line-w-strong) solid var(--lk-line);
+  transform: rotate(45deg);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Slider                                                                     */
+/* -------------------------------------------------------------------------- */
+
+.lk-slider {
+  box-sizing: border-box;
+  color: var(--lk-text);
+}
+
+.lk-slider-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.375rem;
+}
+
+.lk-slider-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.lk-slider-value {
+  font-family: var(--lk-font-num);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  color: var(--lk-text-muted);
+}
+
+.lk-slider-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 1.5rem;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.lk-slider-input::-webkit-slider-runnable-track {
+  height: 0.625rem;
+  border: var(--lk-line-w) solid var(--lk-line);
+  border-radius: var(--lk-radius);
+  background-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent var(--lk-slider-fill, 0%),
+    var(--lk-bg) var(--lk-slider-fill, 0%)
+  ), repeating-linear-gradient(
+    -45deg,
+    var(--lk-line) 0,
+    var(--lk-line) 1.5px,
+    transparent 1.5px,
+    transparent 6px
+  );
+}
+
+.lk-slider-input::-moz-range-track {
+  height: 0.625rem;
+  border: var(--lk-line-w) solid var(--lk-line);
+  border-radius: var(--lk-radius);
+  background-color: var(--lk-bg);
+}
+
+.lk-slider-input::-moz-range-progress {
+  height: 0.625rem;
+  border-radius: var(--lk-radius);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--lk-line) 0,
+    var(--lk-line) 1.5px,
+    transparent 1.5px,
+    transparent 6px
+  );
+}
+
+.lk-slider--dashed .lk-slider-input::-webkit-slider-runnable-track,
+.lk-slider--dashed .lk-slider-input::-moz-range-track {
+  border-style: dashed;
+}
+
+.lk-slider--double .lk-slider-input::-webkit-slider-runnable-track,
+.lk-slider--double .lk-slider-input::-moz-range-track {
+  border-width: 3px;
+  border-style: double;
+}
+
+.lk-slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: 1rem;
+  height: 1.25rem;
+  margin-top: -0.375rem;
+  border: var(--lk-line-w-strong) solid var(--lk-line);
+  border-radius: var(--lk-radius);
+  background-color: var(--lk-bg);
+  cursor: grab;
+}
+
+.lk-slider-input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 1rem;
+  height: 1.25rem;
+  border: var(--lk-line-w-strong) solid var(--lk-line);
+  border-radius: var(--lk-radius);
+  background-color: var(--lk-bg);
+  cursor: grab;
+}
+
+.lk-slider-input:focus-visible {
+  outline: var(--lk-line-w) dashed var(--lk-line);
+  outline-offset: 2px;
+}
+
+.lk-slider-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.lk-slider--sm .lk-slider-input {
+  height: 1.25rem;
+}
+
+.lk-slider--lg .lk-slider-input {
+  height: 1.75rem;
+}
+
+.lk-slider-helper {
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--lk-text-muted);
+}
+
+.lk-slider-error {
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--lk-text);
+  border-left: var(--lk-line-w-strong) double var(--lk-line);
+  padding-left: 0.5rem;
+}
+
+/* Integration adjustments for Accordion/Breadcrumb/Progress/Spinner/Popover/Slider */
+.lk-progress-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.375rem;
+}
+
+.lk-accordion-item--disabled .lk-accordion-trigger {
+  color: var(--lk-text-faint);
+}
+
+button.lk-breadcrumb-link {
+  border: 0;
+  border-bottom: var(--lk-line-w) dashed var(--lk-line-soft);
+  background: transparent;
+  font: inherit;
+  padding: 0 0 1px;
+  cursor: pointer;
+}
+
+span.lk-breadcrumb-link:hover {
+  color: var(--lk-text-muted);
+  border-bottom-style: dashed;
+  border-bottom-color: var(--lk-line-soft);
+}
+
+.lk-popover-arrow--bottom {
+  top: -0.375rem;
+  transform: translateX(-50%) rotate(225deg);
+}
+
+.lk-popover-arrow--top {
+  bottom: -0.375rem;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.lk-popover-arrow--right {
+  left: -0.375rem;
+  transform: translateY(-50%) rotate(135deg);
+}
+
+.lk-popover-arrow--left {
+  right: -0.375rem;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.lk-slider {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.75rem;
+}
+
+.lk-slider-label {
+  flex: 1 1 auto;
+}
+
+.lk-slider-input,
+.lk-slider-helper,
+.lk-slider-error {
+  flex-basis: 100%;
+}
+
+.lk-slider-input::-webkit-slider-runnable-track {
+  background-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent var(--lk-slider-percent, 0%),
+    var(--lk-bg) var(--lk-slider-percent, 0%)
+  ), repeating-linear-gradient(
+    -45deg,
+    var(--lk-line) 0,
+    var(--lk-line) 1.5px,
+    transparent 1.5px,
+    transparent 6px
+  );
+}
+
+.lk-accordion-title {
+  flex: 1 1 auto;
+}
+
+.lk-slider--invalid .lk-slider-input::-webkit-slider-runnable-track,
+.lk-slider--invalid .lk-slider-input::-moz-range-track {
+  border-width: var(--lk-line-w-strong);
+}
+
+.lk-slider--disabled .lk-slider-label,
+.lk-slider--disabled .lk-slider-value {
+  color: var(--lk-text-faint);
+}
+/* -------------------------------------------------------------------------- */
+/* Avatar                                                                     */
+/* -------------------------------------------------------------------------- */
+
+.lk-avatar {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  background-color: var(--lk-bg);
+  color: var(--lk-text);
+  border: var(--lk-line-w) solid var(--lk-line);
+  border-radius: var(--lk-radius);
+  font-family: var(--lk-font-mono);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  vertical-align: middle;
+  user-select: none;
+}
+
+.lk-avatar-face {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.lk-avatar-face svg {
+  display: block;
+  max-width: 70%;
+  max-height: 70%;
+}
+
+/* Hollow square placeholder when there is no name, initials, or icon. */
+.lk-avatar-fallback {
+  box-sizing: border-box;
+  width: 38%;
+  height: 38%;
+  border: var(--lk-line-w) dashed var(--lk-line-soft);
+  border-radius: var(--lk-radius);
+  background-color: transparent;
+}
+
+.lk-avatar--sm {
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 0.625rem;
+}
+
+.lk-avatar--md {
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.75rem;
+}
+
+.lk-avatar--lg {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 0.875rem;
+}
+
+.lk-avatar--xl {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.125rem;
+}
+
+.lk-avatar--default {
+  border-style: solid;
+  border-color: var(--lk-line);
+  color: var(--lk-text);
+}
+
+.lk-avatar--dashed {
+  border-style: dashed;
+  border-color: var(--lk-line);
+  color: var(--lk-text-secondary);
+}
+
+.lk-avatar--double {
+  border-width: 3px;
+  border-style: double;
+  border-color: var(--lk-line);
+  color: var(--lk-text);
+  font-weight: 700;
+}
+
+.lk-avatar--soft {
+  border-style: solid;
+  border-color: var(--lk-line-soft);
+  color: var(--lk-text-muted);
+}
+
+/* Presence marker: a small square on the corner, told apart by line style
+   only (online = inner square, busy = double, away = dotted,
+   offline = dashed). The canvas background keeps it readable where it
+   overlaps the frame or a neighbouring avatar in a group. */
+.lk-avatar-status {
+  box-sizing: border-box;
+  position: absolute;
+  right: -0.25rem;
+  bottom: -0.25rem;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  background-color: var(--lk-bg);
+  border: var(--lk-line-w) solid var(--lk-line);
+  border-radius: var(--lk-radius);
+}
+
+.lk-avatar--sm .lk-avatar-status {
+  right: -0.1875rem;
+  bottom: -0.1875rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+}
+
+.lk-avatar--lg .lk-avatar-status {
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+.lk-avatar--xl .lk-avatar-status {
+  right: -0.3125rem;
+  bottom: -0.3125rem;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.lk-avatar-status--online::after {
+  content: '';
+  position: absolute;
+  inset: 0.125rem;
+  border: var(--lk-line-w) solid var(--lk-line);
+  border-radius: var(--lk-radius);
+}
+
+.lk-avatar--sm .lk-avatar-status--online::after {
+  inset: 0.0625rem;
+}
+
+.lk-avatar-status--busy {
+  border-width: 3px;
+  border-style: double;
+  border-color: var(--lk-line);
+}
+
+.lk-avatar-status--away {
+  border-style: dotted;
+  border-color: var(--lk-line-medium);
+}
+
+.lk-avatar-status--offline {
+  border-style: dashed;
+  border-color: var(--lk-line-soft);
+}
+
+/* Overlapping row; the canvas background on each avatar masks the frame
+   of the one beneath it. */
+.lk-avatar-group {
+  --lk-avatar-overlap: -0.5rem;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.lk-avatar-group--sm {
+  --lk-avatar-overlap: -0.375rem;
+}
+
+.lk-avatar-group--md {
+  --lk-avatar-overlap: -0.5rem;
+}
+
+.lk-avatar-group--lg {
+  --lk-avatar-overlap: -0.625rem;
+}
+
+.lk-avatar-group--xl {
+  --lk-avatar-overlap: -0.875rem;
+}
+
+.lk-avatar-group > .lk-avatar {
+  margin-left: var(--lk-avatar-overlap);
+}
+
+.lk-avatar-group > .lk-avatar:first-child {
+  margin-left: 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Empty                                                                      */
+/* -------------------------------------------------------------------------- */
+
+.lk-empty {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: var(--lk-bg);
+  color: var(--lk-text);
+  border: var(--lk-line-w) solid var(--lk-line);
+  border-radius: var(--lk-radius);
+  font-family: var(--lk-font-sans);
+}
+
+.lk-empty--default {
+  border-style: solid;
+  border-color: var(--lk-line-soft);
+}
+
+.lk-empty--dashed {
+  border-style: dashed;
+  border-color: var(--lk-line-medium);
+}
+
+.lk-empty--sm {
+  padding: 1.25rem 1rem;
+  gap: 0.375rem;
+}
+
+.lk-empty--md {
+  padding: 2.5rem 1.5rem;
+  gap: 0.5rem;
+}
+
+.lk-empty--lg {
+  padding: 4rem 2rem;
+  gap: 0.625rem;
+}
+
+.lk-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lk-text-muted);
+  margin-bottom: 0.375rem;
+}
+
+.lk-empty-icon svg {
+  display: block;
+}
+
+/* Default placeholder: dashed square frame with a smaller solid square
+   drawn inside it — an empty frame waiting for content. */
+.lk-empty-icon-frame {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: var(--lk-line-w) dashed var(--lk-line-medium);
+  border-radius: var(--lk-radius);
+  background-color: transparent;
+}
+
+.lk-empty-icon-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0.6875rem;
+  border: var(--lk-line-w) solid var(--lk-line-faint);
+  border-radius: var(--lk-radius);
+}
+
+.lk-empty--sm .lk-empty-icon-frame {
+  width: 2rem;
+  height: 2rem;
+}
+
+.lk-empty--sm .lk-empty-icon-frame::after {
+  inset: 0.5rem;
+}
+
+.lk-empty--lg .lk-empty-icon-frame {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.lk-empty--lg .lk-empty-icon-frame::after {
+  inset: 0.875rem;
+}
+
+.lk-empty-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--lk-text);
+}
+
+.lk-empty--sm .lk-empty-title {
+  font-size: 0.8125rem;
+}
+
+.lk-empty--lg .lk-empty-title {
+  font-size: 1.0625rem;
+}
+
+.lk-empty-description {
+  margin: 0;
+  max-width: 24rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--lk-text-muted);
+}
+
+.lk-empty--sm .lk-empty-description {
+  font-size: 0.75rem;
+}
+
+.lk-empty-action {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.625rem;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Kbd                                                                        */
+/* -------------------------------------------------------------------------- */
+
+.lk-kbd-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  vertical-align: middle;
+}
+
+.lk-kbd-separator {
+  font-family: var(--lk-font-mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+  color: var(--lk-text-faint);
+  user-select: none;
+}
+
+/* Key cap: mono type in a line frame whose bottom edge is drawn heavier,
+   like the front face of a physical key. No fill, no shadow. */
+.lk-kbd {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--lk-bg);
+  color: var(--lk-text);
+  border: var(--lk-line-w) solid var(--lk-line);
+  border-bottom-width: var(--lk-line-w-strong);
+  border-radius: var(--lk-radius);
+  font-family: var(--lk-font-mono);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.lk-kbd--sm {
+  min-width: 1.125rem;
+  padding: 0.0625rem 0.25rem;
+  font-size: 0.625rem;
+}
+
+.lk-kbd--md {
+  min-width: 1.375rem;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.75rem;
+}
+
+.lk-kbd--default {
+  border-style: solid;
+  border-color: var(--lk-line);
+  color: var(--lk-text);
+}
+
+.lk-kbd--dashed {
+  border-style: dashed;
+  border-color: var(--lk-line);
+  color: var(--lk-text-secondary);
+}
+
+.lk-kbd--soft {
+  border-style: solid;
+  border-color: var(--lk-line-soft);
+  color: var(--lk-text-muted);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Tag                                                                        */
+/* -------------------------------------------------------------------------- */
+
+/* Unlike the mono, static Badge, a Tag is sans type and interactive:
+   it can close and can toggle. The frame lives on the wrapper so the
+   label button and close button share one outline. */
+.lk-tag {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: stretch;
+  background-color: var(--lk-bg);
+  color: var(--lk-text);
+  border: var(--lk-line-w) solid var(--lk-line);
+  border-radius: var(--lk-radius);
+  font-family: var(--lk-font-sans);
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.lk-tag--sm {
+  font-size: 0.6875rem;
+}
+
+.lk-tag--md {
+  font-size: 0.8125rem;
+}
+
+.lk-tag--lg {
+  font-size: 0.9375rem;
+}
+
+.lk-tag--default {
+  border-style: solid;
+  border-color: var(--lk-line);
+  color: var(--lk-text);
+}
+
+.lk-tag--strong {
+  border-width: var(--lk-line-w-md);
+  border-style: solid;
+  border-color: var(--lk-line);
+  color: var(--lk-text);
+  font-weight: 700;
+}
+
+.lk-tag--dashed {
+  border-style: dashed;
+  border-color: var(--lk-line);
+  color: var(--lk-text-secondary);
+}
+
+.lk-tag--soft {
+  border-style: solid;
+  border-color: var(--lk-line-soft);
+  color: var(--lk-text-muted);
+}
+
+.lk-tag--double {
+  border-width: 3px;
+  border-style: double;
+  border-color: var(--lk-line);
+  color: var(--lk-text);
+  font-weight: 700;
+}
+
+/* Checked state is a heavier frame plus the marker's inner square —
+   never a filled block. */
+.lk-tag--checked {
+  border-width: var(--lk-line-w-strong);
+  border-style: solid;
+  border-color: var(--lk-line);
+  color: var(--lk-text);
+  font-weight: 700;
+}
+
+.lk-tag--disabled {
+  border-style: dotted;
+  border-color: var(--lk-line-soft);
+  color: var(--lk-text-faint);
+}
+
+.lk-tag-label {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  border: 0;
+  border-radius: var(--lk-radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+}
+
+button.lk-tag-label {
+  cursor: pointer;
+  user-select: none;
+}
+
+button.lk-tag-label:hover:not(:disabled) {
+  outline: var(--lk-line-w) solid var(--lk-line-soft);
+  outline-offset: -3px;
+}
+
+button.lk-tag-label:disabled {
+  cursor: not-allowed;
+  color: inherit;
+}
+
+.lk-tag--sm .lk-tag-label {
+  padding: 0.125rem 0.375rem;
+}
+
+.lk-tag--md .lk-tag-label {
+  padding: 0.25rem 0.5rem;
+}
+
+.lk-tag--lg .lk-tag-label {
+  padding: 0.375rem 0.625rem;
+}
+
+/* Hollow square check marker; the inner square appears while checked. */
+.lk-tag-marker {
+  box-sizing: border-box;
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+  border: var(--lk-line-w) solid currentColor;
+  border-radius: var(--lk-radius);
+  background-color: transparent;
+}
+
+.lk-tag--checked .lk-tag-marker::after {
+  content: '';
+  position: absolute;
+  inset: 0.125rem;
+  border: var(--lk-line-w) solid currentColor;
+  border-radius: var(--lk-radius);
+}
+
+.lk-tag-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.lk-tag-icon svg {
+  display: block;
+}
+
+.lk-tag-close {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 0.3125rem 0 0.0625rem;
+  border: 0;
+  border-radius: var(--lk-radius);
+  background: transparent;
+  color: var(--lk-text-muted);
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+}
+
+.lk-tag-close:hover:not(:disabled) {
+  color: var(--lk-text);
+  outline: var(--lk-line-w) solid var(--lk-line-soft);
+  outline-offset: -3px;
+}
+
+.lk-tag-close:disabled {
+  cursor: not-allowed;
+  color: inherit;
+}
+
+/* Focus Frame (pure dashed outline, zero fill) — same pattern as the
+   shared focus frame at the top of components.css, kept with the Tag
+   rules so this block can be appended as-is. The offset is tighter
+   because the buttons sit inside the tag frame. */
+.lk-tag-label:focus-visible,
+.lk-tag-close:focus-visible {
+  outline: var(--lk-line-w) dashed var(--lk-line);
+  outline-offset: 1px;
+}
+
+.lk-tag-label:hover:focus-visible,
+.lk-tag-close:hover:focus-visible {
+  outline: var(--lk-line-w) dashed var(--lk-line);
+  outline-offset: 1px;
+}
+/* -------------------------------------------------------------------------- */
+/* InputNumber                                                                */
+/* -------------------------------------------------------------------------- */
+
+.lk-input-number {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  width: 100%;
+  color: var(--lk-text);
+}
+
+.lk-input-number-label {
+  display: block;
+  font-family: var(--lk-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--lk-text-secondary);
+}
+
+.lk-input-number-helper {
+  margin: 0;
+  font-size: 0.6875rem;
+  color: var(--lk-text-muted);
+  line-height: 1.4;
+}
+
+.lk-input-number-error {
+  margin: 0;
+  padding-left: 0.5rem;
+  border-left: var(--lk-line-w-strong) solid var(--lk-line);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--lk-text);
+  line-height: 1.4;
+}
+
+/* The frame lives on the control so input + steppers share one border. */
+.lk-input-number-control {
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  background-color: var(--lk-bg);
+  border: var(--lk-line-w) solid var(--lk-line);
+  border-radius: var(--lk-radius);
+  transition:
+    border-color 120ms ease,
+    border-style 120ms ease;
+}
+
+.lk-input-number-control--dashed {
+  border-style: dashed;
+}
+
+.lk-input-number-control--underline {
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: var(--lk-line-w) solid var(--lk-line);
+}
+
+.lk-input-number-control--invalid {
+  border-width: var(--lk-line-w-strong);
+  border-style: dashed;
+}
+
+.lk-input-number-control--underline.lk-input-number-control--invalid {
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: var(--lk-line-w-strong) dashed var(--lk-line);
+}
+
+.lk-input-number-control--disabled {
+  border-style: dotted;
+  border-color: var(--lk-line-soft);
+}
+
+.lk-input-number-control--underline.lk-input-number-control--disabled {
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: var(--lk-line-w) dotted var(--lk-line-soft);
+}
+
+.lk-input-number-control:focus-within {
+  outline: var(--lk-line-w) solid var(--lk-line);
+  outline-offset: 2px;
+}
+
+.lk-input-number-control--underline:focus-within {
+  outline: none;
+  border-bottom-width: var(--lk-line-w-strong);
+}
+
+.lk-input-number-control:has(.lk-input-number-input:focus-visible),
+.lk-input-number-control--underline:has(.lk-input-number-input:focus-visible) {
+  outline: var(--lk-line-w) dashed var(--lk-line);
+  outline-offset: 2px;
+}
+
+.lk-input-number-input {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--lk-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  color: var(--lk-text);
+  caret-color: var(--lk-line);
+  background-color: transparent;
+  border: none;
+  border-radius: var(--lk-radius);
+}
+
+.lk-input-number-input:focus {
+  outline: none;
+}
+
+.lk-input-number-input::placeholder {
+  color: var(--lk-text-faint);
+  font-weight: 400;
+}
+
+.lk-input-number-input:disabled {
+  color: var(--lk-text-faint);
+  cursor: not-allowed;
+}
+
+.lk-input-number-input--sm {
+  height: 2rem;
+  padding: 0 0.625rem;
+  font-size: 0.75rem;
+}
+
+.lk-input-number-input--md {
+  height: 2.375rem;
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+}
+
+.lk-input-number-input--lg {
+  height: 2.75rem;
+  padding: 0 0.875rem;
+  font-size: 0.9375rem;
+}
+
+.lk-input-number-input--underline {
+  padding-left: 0;
+}
+
+/* Steppers: two square line buttons split by hairlines, + / − drawn as
+   straight line segments (no glyphs, no fill). */
+.lk-input-number-steppers {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+
+.lk-input-number-step {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background-color: var(--lk-bg);
+  color: var(--lk-text);
+  border: none;
+  border-left: var(--lk-line-w) solid var(--lk-line-soft);
+  border-radius: var(--lk-radius);
+  cursor: pointer;
+  user-select: none;
+  transition: color 120ms ease;
+}
+
+.lk-input-number-control--underline .lk-input-number-step {
+  border-left-color: var(--lk-line-faint);
+}
+
+.lk-input-number--sm .lk-input-number-step {
+  width: 1.75rem;
+}
+
+.lk-input-number--md .lk-input-number-step {
+  width: 2rem;
+}
+
+.lk-input-number--lg .lk-input-number-step {
+  width: 2.25rem;
+}
+
+.lk-input-number-step:hover:not(:disabled) {
+  outline: var(--lk-line-w) solid var(--lk-line);
+  outline-offset: -3px;
+}
+
+.lk-input-number-step:active:not(:disabled) {
+  outline-style: dashed;
+}
+
+.lk-input-number-step:focus-visible {
+  outline: var(--lk-line-w) dashed var(--lk-line);
+  outline-offset: 2px;
+}
+
+.lk-input-number-step:disabled {
+  color: var(--lk-text-faint);
+  cursor: not-allowed;
+}
+
+.lk-input-number-step-icon {
+  position: relative;
+  display: block;
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+.lk-input-number-step-icon::before,
+.lk-input-number-step-icon--plus::after {
+  content: "";
+  position: absolute;
+  background-color: currentColor;
+}
+
+.lk-input-number-step-icon::before {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--lk-line-w-md);
+  transform: translateY(-50%);
+}
+
+.lk-input-number-step-icon--plus::after {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--lk-line-w-md);
+  transform: translateX(-50%);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Rate                                                                       */
+/* -------------------------------------------------------------------------- */
+
+.lk-rate {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  color: var(--lk-text);
+}
+
+.lk-rate-label {
+  display: block;
+  font-family: var(--lk-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--lk-text-secondary);
+}
+
+.lk-rate-helper {
+  margin: 0;
+  font-size: 0.6875rem;
+  color: var(--lk-text-muted);
+  line-height: 1.4;
+}
+
+.lk-rate-error {
+  margin: 0;
+  padding-left: 0.5rem;
+  border-left: var(--lk-line-w-strong) solid var(--lk-line);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--lk-text);
+  line-height: 1.4;
+}
+
+.lk-rate-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  width: fit-content;
+  border-radius: var(--lk-radius);
+}
+
+.lk-rate-control:focus-visible {
+  outline: var(--lk-line-w) dashed var(--lk-line);
+  outline-offset: 3px;
+}
+
+.lk-rate:not(.lk-rate--disabled):not(.lk-rate--readonly) .lk-rate-mark {
+  cursor: pointer;
+}
+
+/* Square marks instead of stars: empty frame, hatched when chosen. */
+.lk-rate-mark {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  background-color: var(--lk-bg);
+  border: var(--lk-line-w) solid var(--lk-line-medium);
+  border-radius: var(--lk-radius);
+  transition: border-color 120ms ease;
+}
+
+.lk-rate--sm .lk-rate-mark {
+  width: 1rem;
+  height: 1rem;
+}
+
+.lk-rate--md .lk-rate-mark {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.lk-rate--lg .lk-rate-mark {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.lk-rate--dashed .lk-rate-mark--empty {
+  border-style: dashed;
+}
+
+.lk-rate--double .lk-rate-mark--empty {
+  border-width: 3px;
+  border-style: double;
+}
+
+.lk-rate-mark-fill {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--lk-line) 0,
+    var(--lk-line) 1.5px,
+    transparent 1.5px,
+    transparent 5px
+  );
+  transition: opacity 120ms ease;
+}
+
+/* Full mark: strong frame + full hatching. */
+.lk-rate-mark--full {
+  border-width: var(--lk-line-w-strong);
+  border-style: solid;
+  border-color: var(--lk-line);
+}
+
+.lk-rate-mark--full .lk-rate-mark-fill {
+  opacity: 1;
+}
+
+/* Half mark: solid frame, left half hatched up to a strong divider. */
+.lk-rate-mark--half {
+  border-style: solid;
+  border-color: var(--lk-line);
+}
+
+.lk-rate-mark--half .lk-rate-mark-fill {
+  right: auto;
+  width: 50%;
+  opacity: 1;
+  border-right: var(--lk-line-w-strong) solid var(--lk-line);
+}
+
+.lk-rate-mark--hovering {
+  border-color: var(--lk-line);
+}
+
+.lk-rate--invalid .lk-rate-mark--empty {
+  border-style: dashed;
+  border-color: var(--lk-line);
+}
+
+.lk-rate--disabled .lk-rate-mark {
+  border-style: dotted;
+  border-color: var(--lk-line-soft);
+  cursor: not-allowed;
+}
+
+.lk-rate--disabled .lk-rate-mark-fill {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--lk-line-soft) 0,
+    var(--lk-line-soft) 1.5px,
+    transparent 1.5px,
+    transparent 5px
+  );
+}
+
+.lk-rate--disabled .lk-rate-mark--half .lk-rate-mark-fill {
+  border-right-color: var(--lk-line-soft);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Segmented                                                                  */
+/* -------------------------------------------------------------------------- */
+
+.lk-segmented {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  color: var(--lk-text);
+}
+
+.lk-segmented--block {
+  width: 100%;
+}
+
+.lk-segmented-label {
+  display: block;
+  font-family: var(--lk-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--lk-text-secondary);
+}
+
+.lk-segmented-helper {
+  margin: 0;
+  font-size: 0.6875rem;
+  color: var(--lk-text-muted);
+  line-height: 1.4;
+}
+
+.lk-segmented-error {
+  margin: 0;
+  padding-left: 0.5rem;
+  border-left: var(--lk-line-w-strong) solid var(--lk-line);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--lk-text);
+  line-height: 1.4;
+}
+
+.lk-segmented-track {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  background-color: var(--lk-bg);
+  border-radius: var(--lk-radius);
+}
+
+.lk-segmented-track--block {
+  display: flex;
+  width: 100%;
+}
+
+.lk-segmented-track--block .lk-segmented-item {
+  flex: 1 1 0;
+}
+
+/* joined: one shared frame, hairline dividers between segments. */
+.lk-segmented-track--joined {
+  border: var(--lk-line-w) solid var(--lk-line);
+}
+
+.lk-segmented-track--joined .lk-segmented-item + .lk-segmented-item {
+  border-left: var(--lk-line-w) solid var(--lk-line-soft);
+}
+
+/* inset: outer track frame; the selected segment is a chip frame inside. */
+.lk-segmented-track--inset {
+  gap: 3px;
+  padding: 3px;
+  border: var(--lk-line-w) solid var(--lk-line-soft);
+}
+
+.lk-segmented-item {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  background-color: transparent;
+  color: var(--lk-text-muted);
+  font-family: var(--lk-font-sans);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  border: var(--lk-line-w) solid transparent;
+  border-radius: var(--lk-radius);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color 120ms ease,
+    border-color 120ms ease;
+}
+
+.lk-segmented-track--joined .lk-segmented-item {
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+}
+
+.lk-segmented-item--sm {
+  height: 2rem;
+  padding: 0 0.75rem;
+  font-size: 0.75rem;
+}
+
+.lk-segmented-item--md {
+  height: 2.375rem;
+  padding: 0 1rem;
+  font-size: 0.8125rem;
+}
+
+.lk-segmented-item--lg {
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  font-size: 0.875rem;
+}
+
+.lk-segmented-track--inset .lk-segmented-item--sm {
+  height: calc(2rem - 8px);
+}
+
+.lk-segmented-track--inset .lk-segmented-item--md {
+  height: calc(2.375rem - 8px);
+}
+
+.lk-segmented-track--inset .lk-segmented-item--lg {
+  height: calc(2.75rem - 8px);
+}
+
+.lk-segmented-item:hover:not(:disabled):not(.lk-segmented-item--selected) {
+  color: var(--lk-text);
+}
+
+/* Hover previews the frame as a dashed inner line. */
+.lk-segmented-item:hover:not(:disabled):not(.lk-segmented-item--selected)::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: var(--lk-line-w) dashed var(--lk-line-soft);
+  pointer-events: none;
+}
+
+.lk-segmented-item:focus-visible {
+  outline: var(--lk-line-w) dashed var(--lk-line);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+.lk-segmented-item--selected {
+  color: var(--lk-text);
+  font-weight: 700;
+}
+
+/* joined selection: double-line inner frame inside the shared border. */
+.lk-segmented-track--joined .lk-segmented-item--selected::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: var(--lk-line-w) solid var(--lk-line);
+  pointer-events: none;
+}
+
+/* inset selection: solid chip frame. */
+.lk-segmented-track--inset .lk-segmented-item--selected {
+  border-color: var(--lk-line);
+  background-color: var(--lk-bg);
+}
+
+.lk-segmented-item:disabled {
+  color: var(--lk-text-faint);
+  cursor: not-allowed;
+}
+
+.lk-segmented-track--joined .lk-segmented-item--selected:disabled::after {
+  border-style: dotted;
+  border-color: var(--lk-line-soft);
+}
+
+.lk-segmented-track--inset .lk-segmented-item--selected:disabled {
+  border-style: dotted;
+  border-color: var(--lk-line-soft);
+}
+
+.lk-segmented--invalid .lk-segmented-track {
+  border-width: var(--lk-line-w-strong);
+  border-style: dashed;
+  border-color: var(--lk-line);
+}
+
+.lk-segmented--disabled .lk-segmented-track {
+  border-style: dotted;
+  border-color: var(--lk-line-soft);
+}
+
+.lk-segmented-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lk-segmented-text {
+  display: inline-flex;
+  align-items: center;
+}
+/* -------------------------------------------------------------------------- */
+/* Statistic                                                                  */
+/* -------------------------------------------------------------------------- */
+
+.lk-statistic {
+  box-sizing: border-box;
+  color: var(--lk-text);
+  font-family: var(--lk-font-sans);
+  border-radius: var(--lk-radius);
+}
+
+/* Default frame is a single strong top rule, like a drawing title block. */
+.lk-statistic--default {
+  border-top: var(--lk-line-w-strong) solid var(--lk-line);
+  padding-top: 0.75rem;
+}
+
+.lk-statistic--boxed,
+.lk-statistic--dashed,
+.lk-statistic--double {
+  background-color: var(--lk-bg);
+  border: var(--lk-line-w) solid var(--lk-line);
+  padding: 1rem;
+}
+
+.lk-statistic--dashed {
+  border-style: dashed;
+}
+
+.lk-statistic--double {
+  border-width: 3px;
+  border-style: double;
+}
+
+.lk-statistic--align-center {
+  text-align: center;
+}
+
+.lk-statistic--align-right {
+  text-align: right;
+}
+
+.lk-statistic-label {
+  font-family: var(--lk-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lk-text-muted);
+}
+
+.lk-statistic-value {
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
+  margin-top: 0.25rem;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.lk-statistic--sm .lk-statistic-value {
+  font-size: 1.375rem;
+}
+
+.lk-statistic--lg .lk-statistic-value {
+  font-size: 2.75rem;
+}
+
+.lk-statistic--align-center .lk-statistic-value,
+.lk-statistic--align-center .lk-statistic-delta-row {
+  justify-content: center;
+}
+
+.lk-statistic--align-right .lk-statistic-value,
+.lk-statistic--align-right .lk-statistic-delta-row {
+  justify-content: flex-end;
+}
+
+.lk-statistic-number {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.lk-statistic-prefix,
+.lk-statistic-suffix {
+  font-size: 0.45em;
+  font-weight: 600;
+  color: var(--lk-text-muted);
+}
+
+.lk-statistic-delta-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.lk-statistic-delta {
+  display: inline-flex;
+}
+
+.lk-statistic-delta-visual {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-bottom: 2px;
+  font-family: var(--lk-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Direction is carried by the underline style, never by fill or color:
+   solid for up, dashed for down, dotted for flat. */
+.lk-statistic-delta--up .lk-statistic-delta-visual {
+  color: var(--lk-text);
+  border-bottom: var(--lk-line-w-strong) solid var(--lk-line);
+}
+
+.lk-statistic-delta--down .lk-statistic-delta-visual {
+  color: var(--lk-text-secondary);
+  border-bottom: var(--lk-line-w-strong) dashed var(--lk-line);
+}
+
+.lk-statistic-delta--flat .lk-statistic-delta-visual {
+  color: var(--lk-text-muted);
+  border-bottom: var(--lk-line-w-strong) dotted var(--lk-line-soft);
+}
+
+.lk-statistic-delta-arrow {
+  flex-shrink: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.lk-statistic-delta-label {
+  font-size: 0.75rem;
+  color: var(--lk-text-muted);
+}
+
+.lk-statistic-description {
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--lk-text-muted);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Steps                                                                      */
+/* -------------------------------------------------------------------------- */
+
+.lk-steps {
+  --lk-steps-marker: 1.75rem;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--lk-text);
+  font-family: var(--lk-font-sans);
+}
+
+.lk-steps--sm {
+  --lk-steps-marker: 1.375rem;
+}
+
+.lk-steps--horizontal {
+  display: flex;
+  align-items: flex-start;
+}
+
+.lk-steps--vertical {
+  display: flex;
+  flex-direction: column;
+}
+
+.lk-steps--boxed {
+  gap: 0.75rem;
+}
+
+.lk-steps-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+.lk-steps--horizontal .lk-steps-item {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* The last step needs no connector room, so it hugs its content. */
+.lk-steps--horizontal.lk-steps--default .lk-steps-item:last-child {
+  flex: 0 1 auto;
+}
+
+.lk-steps--vertical .lk-steps-item {
+  padding-bottom: 1.25rem;
+}
+
+.lk-steps--vertical.lk-steps--sm .lk-steps-item {
+  padding-bottom: 1rem;
+}
+
+.lk-steps--vertical .lk-steps-item:last-child {
+  padding-bottom: 0;
+}
+
+.lk-steps--boxed .lk-steps-item {
+  background-color: var(--lk-bg);
+  border: var(--lk-line-w) solid var(--lk-line-medium);
+  border-radius: var(--lk-radius);
+  padding: 0.75rem;
+}
+
+.lk-steps--boxed .lk-steps-item--process {
+  border-width: var(--lk-line-w-strong);
+  border-color: var(--lk-line);
+}
+
+.lk-steps--boxed .lk-steps-item--wait {
+  border-style: dashed;
+  border-color: var(--lk-line-soft);
+}
+
+.lk-steps--boxed .lk-steps-item--error {
+  border-width: 3px;
+  border-style: double;
+  border-color: var(--lk-line);
+}
+
+.lk-steps-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  min-width: 0;
+  text-align: left;
+}
+
+button.lk-steps-head {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+
+button.lk-steps-head:hover:not(:disabled) .lk-steps-marker {
+  border-style: solid;
+  border-color: var(--lk-line);
+}
+
+button.lk-steps-head:focus-visible {
+  outline: var(--lk-line-w) dashed var(--lk-line);
+  outline-offset: 3px;
+}
+
+button.lk-steps-head:disabled {
+  cursor: not-allowed;
+}
+
+/* Sharp square marker; status lives in its line style and glyph. */
+.lk-steps-marker {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--lk-steps-marker);
+  height: var(--lk-steps-marker);
+  background-color: var(--lk-bg);
+  border-radius: var(--lk-radius);
+  font-family: var(--lk-font-mono);
+}
+
+.lk-steps-item--finish .lk-steps-marker {
+  border: var(--lk-line-w) solid var(--lk-line-medium);
+  color: var(--lk-text-secondary);
+}
+
+.lk-steps-item--process .lk-steps-marker {
+  border: var(--lk-line-w-strong) solid var(--lk-line);
+  color: var(--lk-text);
+}
+
+.lk-steps-item--wait .lk-steps-marker {
+  border: var(--lk-line-w) dashed var(--lk-line-soft);
+  color: var(--lk-text-faint);
+}
+
+.lk-steps-item--error .lk-steps-marker {
+  border: 3px double var(--lk-line);
+  color: var(--lk-text);
+}
+
+.lk-steps-item--disabled .lk-steps-marker {
+  border-style: dashed;
+  border-color: var(--lk-line-faint);
+  color: var(--lk-text-faint);
+}
+
+.lk-steps-glyph {
+  width: calc(var(--lk-steps-marker) * 0.5);
+  height: calc(var(--lk-steps-marker) * 0.5);
+}
+
+.lk-steps-number {
+  font-size: 0.8125rem;
+  line-height: 1;
+}
+
+.lk-steps--sm .lk-steps-number {
+  font-size: 0.75rem;
+}
+
+.lk-steps-item--process .lk-steps-number {
+  font-weight: 700;
+}
+
+.lk-steps-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.lk-steps-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+  /* Optically center the title line on the marker. */
+  padding-top: calc((var(--lk-steps-marker) - 1.25rem) / 2);
+}
+
+.lk-steps-title {
+  align-self: flex-start;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--lk-text-secondary);
+}
+
+.lk-steps--sm .lk-steps-title {
+  font-size: 0.8125rem;
+}
+
+.lk-steps-item--process .lk-steps-title,
+.lk-steps-item--error .lk-steps-title {
+  font-weight: 700;
+  color: var(--lk-text);
+}
+
+/* The current step is underlined with a double line, never filled. */
+.lk-steps-item--process .lk-steps-title {
+  border-bottom: var(--lk-line-w-strong) double var(--lk-line);
+  padding-bottom: 1px;
+}
+
+.lk-steps-item--wait .lk-steps-title {
+  color: var(--lk-text-muted);
+}
+
+.lk-steps-item--disabled .lk-steps-title {
+  color: var(--lk-text-faint);
+}
+
+.lk-steps-description {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--lk-text-muted);
+}
+
+.lk-steps-item--disabled .lk-steps-description {
+  color: var(--lk-text-faint);
+}
+
+/* Connector: solid once the step before it is finished, dashed while
+   the way ahead is still pending. */
+.lk-steps-connector {
+  box-sizing: border-box;
+}
+
+.lk-steps--horizontal .lk-steps-connector {
+  flex: 1 1 1.5rem;
+  min-width: 1rem;
+  height: 0;
+  margin: calc(var(--lk-steps-marker) / 2) 0.75rem 0;
+}
+
+.lk-steps--horizontal .lk-steps-connector--solid {
+  border-top: var(--lk-line-w) solid var(--lk-line-medium);
+}
+
+.lk-steps--horizontal .lk-steps-connector--dashed {
+  border-top: var(--lk-line-w) dashed var(--lk-line-soft);
+}
+
+.lk-steps--vertical .lk-steps-connector {
+  position: absolute;
+  left: calc(var(--lk-steps-marker) / 2);
+  top: calc(var(--lk-steps-marker) + 0.375rem);
+  bottom: 0.375rem;
+  width: 0;
+}
+
+.lk-steps--vertical .lk-steps-connector--solid {
+  border-left: var(--lk-line-w) solid var(--lk-line-medium);
+}
+
+.lk-steps--vertical .lk-steps-connector--dashed {
+  border-left: var(--lk-line-w) dashed var(--lk-line-soft);
+}
+
+/* Boxed steps are separated by the gap; the frame replaces the connector. */
+.lk-steps--boxed .lk-steps-connector {
+  display: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Timeline                                                                   */
+/* -------------------------------------------------------------------------- */
+
+.lk-timeline {
+  --lk-timeline-marker: 1.125rem;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--lk-text);
+  font-family: var(--lk-font-sans);
+}
+
+.lk-timeline--sm {
+  --lk-timeline-marker: 0.875rem;
+}
+
+.lk-timeline-item {
+  display: grid;
+  grid-template-columns: var(--lk-timeline-marker) 1fr;
+  column-gap: 0.875rem;
+  padding-bottom: 1.25rem;
+  box-sizing: border-box;
+}
+
+.lk-timeline--sm .lk-timeline-item {
+  padding-bottom: 1rem;
+}
+
+.lk-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.lk-timeline--alternate .lk-timeline-item {
+  grid-template-columns: 1fr var(--lk-timeline-marker) 1fr;
+  column-gap: 1rem;
+}
+
+.lk-timeline-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lk-timeline--alternate .lk-timeline-rail {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.lk-timeline-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.lk-timeline--alternate .lk-timeline-item--left .lk-timeline-content {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: right;
+}
+
+.lk-timeline--alternate .lk-timeline-item--right .lk-timeline-content {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.lk-timeline--boxed .lk-timeline-content {
+  background-color: var(--lk-bg);
+  border: var(--lk-line-w) solid var(--lk-line-medium);
+  border-radius: var(--lk-radius);
+  padding: 0.75rem 1rem;
+}
+
+.lk-timeline--boxed .lk-timeline-item--process .lk-timeline-content {
+  border-width: var(--lk-line-w-strong);
+  border-color: var(--lk-line);
+}
+
+.lk-timeline--boxed .lk-timeline-item--wait .lk-timeline-content {
+  border-style: dashed;
+  border-color: var(--lk-line-soft);
+}
+
+.lk-timeline--boxed .lk-timeline-item--error .lk-timeline-content {
+  border-width: 3px;
+  border-style: double;
+  border-color: var(--lk-line);
+}
+
+/* Sharp square marker instead of a dot; status lives in its line style. */
+.lk-timeline-marker {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--lk-timeline-marker);
+  height: var(--lk-timeline-marker);
+  margin-top: 0.1875rem;
+  background-color: var(--lk-bg);
+  border-radius: var(--lk-radius);
+}
+
+.lk-timeline-item--finish .lk-timeline-marker {
+  border: 3px double var(--lk-line);
+  color: var(--lk-text-secondary);
+}
+
+.lk-timeline-item--process .lk-timeline-marker {
+  border: var(--lk-line-w-strong) solid var(--lk-line);
+  color: var(--lk-text);
+}
+
+.lk-timeline-item--wait .lk-timeline-marker {
+  border: var(--lk-line-w) dashed var(--lk-line-soft);
+  color: var(--lk-text-faint);
+}
+
+.lk-timeline-item--error .lk-timeline-marker {
+  border: var(--lk-line-w-strong) solid var(--lk-line);
+  color: var(--lk-text);
+}
+
+/* Hollow inner square marks the current entry — an outline, not a fill. */
+.lk-timeline-marker-inner {
+  box-sizing: border-box;
+  width: calc(var(--lk-timeline-marker) * 0.38);
+  height: calc(var(--lk-timeline-marker) * 0.38);
+  border: var(--lk-line-w) solid var(--lk-line);
+  border-radius: var(--lk-radius);
+}
+
+.lk-timeline-glyph {
+  width: calc(var(--lk-timeline-marker) * 0.55);
+  height: calc(var(--lk-timeline-marker) * 0.55);
+}
+
+.lk-timeline-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--lk-timeline-marker) * 0.6);
+  line-height: 1;
+}
+
+/* Connector: solid once the entry above it is finished, dashed while
+   the way ahead is still pending. */
+.lk-timeline-connector {
+  flex: 1 1 auto;
+  width: 0;
+  min-height: 1.25rem;
+  margin-top: 0.375rem;
+  box-sizing: border-box;
+}
+
+.lk-timeline-connector--solid {
+  border-left: var(--lk-line-w) solid var(--lk-line-medium);
+}
+
+.lk-timeline-connector--dashed {
+  border-left: var(--lk-line-w) dashed var(--lk-line-soft);
+}
+
+.lk-timeline-time {
+  align-self: flex-start;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lk-text-muted);
+}
+
+.lk-timeline-title {
+  align-self: flex-start;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--lk-text-secondary);
+}
+
+.lk-timeline--sm .lk-timeline-title {
+  font-size: 0.8125rem;
+}
+
+.lk-timeline-item--process .lk-timeline-title,
+.lk-timeline-item--error .lk-timeline-title {
+  font-weight: 700;
+  color: var(--lk-text);
+}
+
+/* The current entry is underlined with a double line, never filled. */
+.lk-timeline-item--process .lk-timeline-title {
+  border-bottom: var(--lk-line-w-strong) double var(--lk-line);
+  padding-bottom: 1px;
+}
+
+.lk-timeline-item--wait .lk-timeline-title {
+  color: var(--lk-text-muted);
+}
+
+.lk-timeline-description {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--lk-text-muted);
+}
+
+/* Alternate entries on the left hug the center rail. */
+.lk-timeline--alternate .lk-timeline-item--left .lk-timeline-time,
+.lk-timeline--alternate .lk-timeline-item--left .lk-timeline-title,
+.lk-timeline--alternate .lk-timeline-item--left .lk-timeline-description {
+  align-self: flex-end;
+}

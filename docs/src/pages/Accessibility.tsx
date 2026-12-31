@@ -20,7 +20,7 @@ const STRINGS: Localized<{
   contrastNote: ReactNode;
   keyboardTitle: string;
   keyboardHead: [string, string, string];
-  keyboardDesc: [string, string, string, string, string, string, string];
+  keyboardDesc: string[];
   hoverFocus: string;
   focusNote: ReactNode;
 }> = {
@@ -54,6 +54,9 @@ const STRINGS: Localized<{
       '호버와 키보드 포커스 모두에서 열리고 Esc로 닫힙니다. aria-describedby로 트리거와 연결됩니다.',
       'Alert는 role="status"/"alert"로 공지되고, Pagination 현재 페이지는 aria-current="page"와 이중선으로 표시됩니다.',
       '자동 닫힘 타이머가 멈춥니다. 상시 라이브 영역이 스크린리더에 알립니다.',
+      '↑↓로 step만큼, Shift+↑↓·PageUp/Down으로 10배, Home/End로 min/max로 이동합니다. role="spinbutton"입니다.',
+      '방향키로 평점을 바꾸고 Home/End로 0/최대값으로 이동합니다. role="slider"입니다.',
+      '이동과 동시에 선택합니다 (roving tabindex, 비활성 항목 건너뜀).',
     ],
     hoverFocus: '호버 / 포커스',
     focusNote: (
@@ -95,6 +98,9 @@ const STRINGS: Localized<{
       'Opens on both hover and keyboard focus, and closes with Esc. It is linked to the trigger via aria-describedby.',
       'Alert is announced with role="status"/"alert", and the current Pagination page is marked with aria-current="page" and a double line.',
       'The auto-dismiss timer pauses. A persistent live region announces it to screen readers.',
+      '↑↓ steps by step, Shift+↑↓ and PageUp/Down by 10×, Home/End jump to min/max. Exposes role="spinbutton".',
+      'Arrow keys change the rating; Home/End jump to 0 and the maximum. Exposes role="slider".',
+      'Moves and selects at the same time (roving tabindex, skipping disabled items).',
     ],
     hoverFocus: 'Hover / focus',
     focusNote: (
@@ -194,6 +200,30 @@ export function Accessibility() {
             <TableCell>Toast</TableCell>
             <TableCell>{t.hoverFocus}</TableCell>
             <TableCell>{t.keyboardDesc[6]}</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>InputNumber</TableCell>
+            <TableCell>
+              <span className="g-kbd">↑</span> <span className="g-kbd">↓</span>{' '}
+              <span className="g-kbd">Home</span> <span className="g-kbd">End</span>
+            </TableCell>
+            <TableCell>{t.keyboardDesc[7]}</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>Rate</TableCell>
+            <TableCell>
+              <span className="g-kbd">←</span> <span className="g-kbd">→</span>{' '}
+              <span className="g-kbd">Home</span> <span className="g-kbd">End</span>
+            </TableCell>
+            <TableCell>{t.keyboardDesc[8]}</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>Segmented</TableCell>
+            <TableCell>
+              <span className="g-kbd">←</span> <span className="g-kbd">→</span>{' '}
+              <span className="g-kbd">Home</span> <span className="g-kbd">End</span>
+            </TableCell>
+            <TableCell>{t.keyboardDesc[9]}</TableCell>
           </TableRow>
         </TableBody>
       </Table>

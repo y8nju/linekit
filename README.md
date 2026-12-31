@@ -123,7 +123,7 @@ import { LINEKIT_TOKENS, LINEKIT_DARK_TOKENS, LINEKIT_CSS_VARS } from 'linekit/t
 
 ---
 
-## 컴포넌트 목록 (18종)
+## 컴포넌트 목록 (36종)
 
 | 컴포넌트 | 주요 변형 / 표현 방식 |
 | --- | --- |
@@ -145,6 +145,24 @@ import { LINEKIT_TOKENS, LINEKIT_DARK_TOKENS, LINEKIT_CSS_VARS } from 'linekit/t
 | `Pagination` | `page` / `totalPages` / `onPageChange`, `siblingCount` / `boundaryCount`, 현재 페이지는 이중선 + `aria-current`, `prevLabel`/`nextLabel`/`ariaLabel`/`pageLabel`(함수 또는 `{page}` 템플릿)로 라벨 현지화 |
 | `Divider` | `horizontal` / `vertical`, `default` / `dashed` / `dotted` / `double` / `soft`, 인라인 `label` 지원 |
 | `Skeleton` | `default` / `text` / `rule`, 점선 외곽 프레임 펄스 애니메이션 (`lines` 스택 지원) |
+| `Accordion` | `Accordion` + `AccordionItem`, `type`(`single` / `multiple`), `collapsible`, 방향키 헤더 이동, `default` / `dashed` / `double` |
+| `Breadcrumb` | `items`(label/href/onClick/current), `separator`, 마지막 항목 `aria-current="page"` |
+| `Progress` | `value` / `max`, `indeterminate`, 해칭 패턴 진행 표시, `label` / `showValue`, `default` / `dashed` / `double` |
+| `Spinner` | 사각 라인 회전, `size`(`sm` / `md` / `lg` / 숫자 px), `label`(`role="status"`), `default` / `dashed` / `double` |
+| `Drawer` | `side`(`left` / `right` / `top` / `bottom`), 포털 + 포커스 트랩 / `Esc` / 오버레이 닫기 (Modal 계약) |
+| `DropdownMenu` | `items`(label/onSelect/disabled/shortcut/separator), 포털 포지셔닝 + 뷰포트 flip/clamp, 방향키·typeahead·`Esc` |
+| `Popover` | `placement` / `align`, 포털 포지셔닝 + flip/clamp, `Esc`·바깥 클릭 닫기, 트리거 포커스 복귀 |
+| `Slider` | 네이티브 range 기반, `value` / `onValueChange`, `label` / `helperText` / `error`, `showValue`, 해칭 트랙 |
+| `Avatar` | `Avatar` + `AvatarGroup`, 사진 없이 이니셜/아이콘, 각진 사각, `status`(선 종류로 구분), `max` + `+N` 오버플로 |
+| `Empty` | 빈 상태, 점선 사각 프레임 아이콘, `title` / `description` / `action`, `default` / `dashed` |
+| `InputNumber` | `value` / `onValueChange(number|null)`, `min` / `max` / `step` / `precision`, 스테퍼 버튼, `role="spinbutton"`, 방향키·PageUp/Down·Home/End |
+| `Kbd` | 키캡 표시, `keys` 조합키 나열, `default` / `dashed` / `soft` |
+| `Rate` | 별 대신 각진 사각 마크(해칭), `allowHalf` / `allowClear`, `role="slider"`, 방향키·Home/End |
+| `Segmented` | `options`, `joined`(공유 테두리) / `inset`(트랙+칩), `block`, 방향키 이동 + roving tabindex |
+| `Statistic` | 천단위 포맷, `prefix` / `suffix`, `delta` 증감(선 화살표 + 밑줄 종류), `default` / `boxed` / `dashed` / `double` |
+| `Steps` | `items` / `current`, 상태 자동 판정(체크/이중 밑줄/점선), 가로·세로, `onChange` 시 버튼 시맨틱, `aria-current="step"` |
+| `Tag` | `closable` / `onClose`, `checkable`(`aria-pressed`), `icon`, `default` / `strong` / `dashed` / `soft` / `double` |
+| `Timeline` | 사각 마커(완료 이중선/현재 굵은 선/대기 점선), `mode`(`left` / `alternate`), `reverse`, `boxed` |
 
 모든 컴포넌트의 기본 변형 이름은 `default`로 통일되어 있습니다(Button의 `primary`/`secondary`만 의미 기반 이름 유지).
 

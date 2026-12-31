@@ -36,6 +36,24 @@ import { TooltipSection } from './pages/components/TooltipSection';
 import { PaginationSection } from './pages/components/PaginationSection';
 import { DividerSection } from './pages/components/DividerSection';
 import { SkeletonSection } from './pages/components/SkeletonSection';
+import { AccordionSection } from './pages/components/AccordionSection';
+import { BreadcrumbSection } from './pages/components/BreadcrumbSection';
+import { ProgressSection } from './pages/components/ProgressSection';
+import { SpinnerSection } from './pages/components/SpinnerSection';
+import { DrawerSection } from './pages/components/DrawerSection';
+import { DropdownMenuSection } from './pages/components/DropdownMenuSection';
+import { PopoverSection } from './pages/components/PopoverSection';
+import { SliderSection } from './pages/components/SliderSection';
+import { AvatarSection } from './pages/components/AvatarSection';
+import { EmptySection } from './pages/components/EmptySection';
+import { InputNumberSection } from './pages/components/InputNumberSection';
+import { KbdSection } from './pages/components/KbdSection';
+import { RateSection } from './pages/components/RateSection';
+import { SegmentedSection } from './pages/components/SegmentedSection';
+import { StatisticSection } from './pages/components/StatisticSection';
+import { StepsSection } from './pages/components/StepsSection';
+import { TagSection } from './pages/components/TagSection';
+import { TimelineSection } from './pages/components/TimelineSection';
 
 const COMPONENT_PAGES: Record<string, () => React.JSX.Element> = {
   button: ButtonSection,
@@ -56,6 +74,24 @@ const COMPONENT_PAGES: Record<string, () => React.JSX.Element> = {
   pagination: PaginationSection,
   divider: DividerSection,
   skeleton: SkeletonSection,
+  accordion: AccordionSection,
+  breadcrumb: BreadcrumbSection,
+  progress: ProgressSection,
+  spinner: SpinnerSection,
+  drawer: DrawerSection,
+  'dropdown-menu': DropdownMenuSection,
+  popover: PopoverSection,
+  slider: SliderSection,
+  avatar: AvatarSection,
+  empty: EmptySection,
+  'input-number': InputNumberSection,
+  kbd: KbdSection,
+  rate: RateSection,
+  segmented: SegmentedSection,
+  statistic: StatisticSection,
+  steps: StepsSection,
+  tag: TagSection,
+  timeline: TimelineSection,
 };
 
 const STRINGS: Localized<{

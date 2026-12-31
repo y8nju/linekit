@@ -1,6 +1,19 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  Accordion,
+  Avatar,
+  AvatarGroup,
+  Empty,
+  InputNumber,
+  Kbd,
+  Rate,
+  Segmented,
+  Statistic,
+  Steps,
+  Tag,
+  Timeline,
+  AccordionItem,
   Alert,
   Badge,
   Button,
@@ -10,15 +23,22 @@ import {
   CardEyebrow,
   CardHeader,
   CardTitle,
+  Breadcrumb,
   Checkbox,
   Divider,
+  Drawer,
+  DropdownMenu,
   Input,
   Modal,
   Pagination,
+  Popover,
+  Progress,
   Radio,
   RadioGroup,
   Select,
   Skeleton,
+  Slider,
+  Spinner,
   Switch,
   Table,
   TableBody,
@@ -104,6 +124,34 @@ const STRINGS: Localized<{
   tilePaginationNextLabel: string;
   tilePaginationAriaLabel: string;
   tilePaginationPageLabel: (page: number) => string;
+  tileAccordionTitle: string;
+  tileAccordionBody: string;
+  tileBreadcrumbHome: string;
+  tileBreadcrumbCurrent: string;
+  tileProgressLabel: string;
+  tileSpinnerLabel: string;
+  tileDrawerOpen: string;
+  tileDrawerTitle: string;
+  tileDrawerBody: string;
+  tileDrawerCloseLabel: string;
+  tileDropdownButton: string;
+  tileDropdownEdit: string;
+  tileDropdownDuplicate: string;
+  tileDropdownDelete: string;
+  tilePopoverButton: string;
+  tilePopoverTitle: string;
+  tilePopoverBody: string;
+  tileSliderLabel: string;
+  tileAvatarName: string;
+  tileEmptyTitle: string;
+  tileInputNumberLabel: string;
+  tileRateLabel: string;
+  tileSegmentedPlan: string;
+  tileSegmentedSection: string;
+  tileStatisticLabel: string;
+  tileSteps: [string, string, string];
+  tileTagLabel: string;
+  tileTimeline: [string, string];
   ctaTitle: string;
   ctaLead: string;
   ctaTokens: string;
@@ -120,8 +168,8 @@ const STRINGS: Localized<{
     heroLead:
       'linekit은 화이트 배경 위에 레드 직선·점선·이중선·각진 박스 라인만으로 구성하는 엄격한 두 컬러 디자인 시스템이자, 런타임 의존성 0개의 React 컴포넌트 라이브러리입니다. 아래 미리보기는 전부 실제 컴포넌트로 렌더링됩니다.',
     ctaStart: '시작하기 →',
-    ctaComponents: '컴포넌트 18종 보기',
-    badgeComponents: '컴포넌트 18종',
+    ctaComponents: '컴포넌트 36종 보기',
+    badgeComponents: '컴포넌트 36종',
     badgeDeps: '의존성 0개',
     linesAria: '선의 종류',
     lineTypes: [
@@ -203,6 +251,34 @@ const STRINGS: Localized<{
     tilePaginationNextLabel: '다음 페이지',
     tilePaginationAriaLabel: '페이지 탐색',
     tilePaginationPageLabel: (page) => `${page} 페이지`,
+    tileAccordionTitle: '치수 기준',
+    tileAccordionBody: '모든 치수는 밀리미터 단위입니다.',
+    tileBreadcrumbHome: '도면',
+    tileBreadcrumbCurrent: 'A-101 평면도',
+    tileProgressLabel: '검수 진행률',
+    tileSpinnerLabel: '불러오는 중',
+    tileDrawerOpen: '드로어 열기',
+    tileDrawerTitle: '도면 정보',
+    tileDrawerBody: '측면에서 열리는 패널입니다.',
+    tileDrawerCloseLabel: '닫기',
+    tileDropdownButton: '작업',
+    tileDropdownEdit: '수정',
+    tileDropdownDuplicate: '복제',
+    tileDropdownDelete: '삭제',
+    tilePopoverButton: '정보 보기',
+    tilePopoverTitle: '리비전 정보',
+    tilePopoverBody: '현재 리비전은 R3입니다.',
+    tileSliderLabel: '선 굵기',
+    tileAvatarName: '최윤주',
+    tileEmptyTitle: '도면이 없습니다',
+    tileInputNumberLabel: '수량',
+    tileRateLabel: '검수 평점',
+    tileSegmentedPlan: '평면도',
+    tileSegmentedSection: '단면도',
+    tileStatisticLabel: '검수 완료',
+    tileSteps: ['작성', '검수', '승인'],
+    tileTagLabel: '구조',
+    tileTimeline: ['리비전 확정', '검수 요청'],
     ctaTitle: '선 하나로 시작하세요.',
     ctaLead: '설치부터 첫 컴포넌트까지, 시작하기 페이지에서 순서대로 안내합니다.',
     ctaTokens: '디자인 토큰',
@@ -219,8 +295,8 @@ const STRINGS: Localized<{
     heroLead:
       'linekit is a strict two-color design system built only from red solid, dashed, and double lines and sharp box outlines on a white background — and a React component library with zero runtime dependencies. Every preview below is rendered with the real components.',
     ctaStart: 'Get started →',
-    ctaComponents: 'Browse 18 components',
-    badgeComponents: '18 components',
+    ctaComponents: 'Browse 36 components',
+    badgeComponents: '36 components',
     badgeDeps: 'Zero dependencies',
     linesAria: 'Line types',
     lineTypes: [
@@ -302,6 +378,34 @@ const STRINGS: Localized<{
     tilePaginationNextLabel: 'Next page',
     tilePaginationAriaLabel: 'Page navigation',
     tilePaginationPageLabel: (page) => `Page ${page}`,
+    tileAccordionTitle: 'Dimension standard',
+    tileAccordionBody: 'All dimensions are in millimeters.',
+    tileBreadcrumbHome: 'Drawings',
+    tileBreadcrumbCurrent: 'A-101 Floor plan',
+    tileProgressLabel: 'Review progress',
+    tileSpinnerLabel: 'Loading',
+    tileDrawerOpen: 'Open drawer',
+    tileDrawerTitle: 'Drawing info',
+    tileDrawerBody: 'A panel that slides in from the side.',
+    tileDrawerCloseLabel: 'Close',
+    tileDropdownButton: 'Actions',
+    tileDropdownEdit: 'Edit',
+    tileDropdownDuplicate: 'Duplicate',
+    tileDropdownDelete: 'Delete',
+    tilePopoverButton: 'View info',
+    tilePopoverTitle: 'Revision info',
+    tilePopoverBody: 'The current revision is R3.',
+    tileSliderLabel: 'Line weight',
+    tileAvatarName: 'Ada Lovelace',
+    tileEmptyTitle: 'No drawings yet',
+    tileInputNumberLabel: 'Quantity',
+    tileRateLabel: 'Review rating',
+    tileSegmentedPlan: 'Plan',
+    tileSegmentedSection: 'Section',
+    tileStatisticLabel: 'Reviews done',
+    tileSteps: ['Draft', 'Review', 'Approve'],
+    tileTagLabel: 'Structure',
+    tileTimeline: ['Revision locked', 'Review requested'],
     ctaTitle: 'Start with a single line.',
     ctaLead:
       'From installation to your first component, the Getting Started page walks you through it step by step.',
@@ -341,6 +445,8 @@ export function Home() {
   const t = useStrings(STRINGS);
   const { toast } = useToast();
   const [modalOpen, setModalOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [sliderValue, setSliderValue] = useState(40);
   const [page, setPage] = useState(3);
   const [checked, setChecked] = useState(true);
   const [gridOn, setGridOn] = useState(true);
@@ -637,6 +743,130 @@ import { Button } from 'linekit';`}</Code>
               <Skeleton variant="text" lines={2} />
             </div>
           </Tile>
+          <Tile name="Accordion" path="/components/accordion" no="24">
+            <Accordion defaultValue="a">
+              <AccordionItem value="a" title={t.tileAccordionTitle}>
+                {t.tileAccordionBody}
+              </AccordionItem>
+            </Accordion>
+          </Tile>
+
+          <Tile name="Breadcrumb" path="/components/breadcrumb" no="25">
+            <Breadcrumb
+              items={[
+                { label: t.tileBreadcrumbHome, href: '#/' },
+                { label: t.tileBreadcrumbCurrent },
+              ]}
+            />
+          </Tile>
+
+          <Tile name="Progress" path="/components/progress" no="26">
+            <Progress value={65} label={t.tileProgressLabel} showValue />
+          </Tile>
+
+          <Tile name="Spinner" path="/components/spinner" no="27">
+            <Spinner label={t.tileSpinnerLabel} showLabel />
+          </Tile>
+
+          <Tile name="Drawer" path="/components/drawer" no="28">
+            <Button variant="secondary" onClick={() => setDrawerOpen(true)}>
+              {t.tileDrawerOpen}
+            </Button>
+            <Drawer
+              open={drawerOpen}
+              onClose={() => setDrawerOpen(false)}
+              title={t.tileDrawerTitle}
+              closeLabel={t.tileDrawerCloseLabel}
+            >
+              {t.tileDrawerBody}
+            </Drawer>
+          </Tile>
+
+          <Tile name="DropdownMenu" path="/components/dropdown-menu" no="29">
+            <DropdownMenu
+              items={[
+                { label: t.tileDropdownEdit, onSelect: () => {} },
+                { label: t.tileDropdownDuplicate, onSelect: () => {} },
+                { label: t.tileDropdownDelete, onSelect: () => {} },
+              ]}
+            >
+              <Button variant="secondary">{t.tileDropdownButton}</Button>
+            </DropdownMenu>
+          </Tile>
+
+          <Tile name="Popover" path="/components/popover" no="30">
+            <Popover title={t.tilePopoverTitle} content={t.tilePopoverBody}>
+              <Button variant="secondary">{t.tilePopoverButton}</Button>
+            </Popover>
+          </Tile>
+
+          <Tile name="Slider" path="/components/slider" no="31">
+            <Slider
+              label={t.tileSliderLabel}
+              value={sliderValue}
+              onValueChange={setSliderValue}
+              showValue
+            />
+          </Tile>
+
+          <Tile name="Avatar" path="/components/avatar" no="32">
+            <AvatarGroup max={3}>
+              <Avatar name={t.tileAvatarName} status="online" />
+              <Avatar name="Kim Minjun" />
+              <Avatar name="Lee Sara" variant="dashed" />
+              <Avatar name="Park Jun" />
+            </AvatarGroup>
+          </Tile>
+
+          <Tile name="Empty" path="/components/empty" no="33">
+            <Empty size="sm" title={t.tileEmptyTitle} />
+          </Tile>
+
+          <Tile name="InputNumber" path="/components/input-number" no="34">
+            <InputNumber label={t.tileInputNumberLabel} defaultValue={3} min={0} max={99} />
+          </Tile>
+
+          <Tile name="Kbd" path="/components/kbd" no="35">
+            <Kbd keys={['Ctrl', 'K']} />
+          </Tile>
+
+          <Tile name="Rate" path="/components/rate" no="36">
+            <Rate label={t.tileRateLabel} defaultValue={3.5} allowHalf />
+          </Tile>
+
+          <Tile name="Segmented" path="/components/segmented" no="37">
+            <Segmented
+              options={[
+                { label: t.tileSegmentedPlan, value: 'plan' },
+                { label: t.tileSegmentedSection, value: 'section' },
+              ]}
+            />
+          </Tile>
+
+          <Tile name="Statistic" path="/components/statistic" no="38">
+            <Statistic label={t.tileStatisticLabel} value={1284} delta={12.4} deltaSuffix="%" />
+          </Tile>
+
+          <Tile name="Steps" path="/components/steps" no="39">
+            <Steps
+              current={1}
+              items={t.tileSteps.map((title) => ({ title }))}
+            />
+          </Tile>
+
+          <Tile name="Tag" path="/components/tag" no="40">
+            <Tag checkable defaultChecked>{t.tileTagLabel}</Tag>
+          </Tile>
+
+          <Tile name="Timeline" path="/components/timeline" no="41">
+            <Timeline
+              items={[
+                { title: t.tileTimeline[0], status: 'finish' },
+                { title: t.tileTimeline[1], status: 'process' },
+              ]}
+            />
+          </Tile>
+
         </div>
       </section>
 
