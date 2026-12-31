@@ -87,7 +87,7 @@ export function GettingStarted() {
   return (
     <Section id="getting-started" no="02" title={t.title} en={t.subtitle} lead={t.lead}>
       <h3 className="g-h3">{t.install}</h3>
-      <CommandBlock command="npm install linekit" />
+      <CommandBlock command="npm install github:y8nju/linekit" />
 
       <h3 className="g-h3">{t.stylesTitle}</h3>
       <p className="g-lead">{t.stylesLead}</p>

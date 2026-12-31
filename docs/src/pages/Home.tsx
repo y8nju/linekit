@@ -504,7 +504,7 @@ export function Home() {
           <span className="g-section-en">{t.installSubtitle}</span>
         </div>
         <div className="g-grid-2">
-          <CommandBlock command="npm install linekit" />
+          <CommandBlock command="npm install github:y8nju/linekit" />
           <Code title="main.tsx">{`import 'linekit/styles.css';
 import { Button } from 'linekit';`}</Code>
         </div>

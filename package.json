@@ -52,7 +52,8 @@
     "dev:docs": "vite --config docs/vite.config.ts",
     "build:docs": "vite build --config docs/vite.config.ts && cp docs-dist/index.html docs-dist/404.html",
     "test": "vitest run",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "prepare": "npm run build"
   },
   "keywords": [
     "linekit",
