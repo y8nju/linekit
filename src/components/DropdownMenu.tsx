@@ -16,6 +16,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../utils/cn.js';
+import { usePortalTheme } from '../utils/usePortalTheme.js';
 
 export type DropdownMenuPlacement =
   | 'bottom-start'
@@ -118,6 +119,9 @@ export function DropdownMenu({
 
   const wrapRef = useRef<HTMLSpanElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
+  // The menu portals to <body>; carry the trigger section's LkTheme
+  // accent / data-theme across so it does not fall back to the page theme.
+  const portalTheme = usePortalTheme(wrapRef, open);
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [position, setPosition] = useState<MenuPosition | null>(null);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -423,8 +427,10 @@ export function DropdownMenu({
       role="menu"
       aria-label={menuLabel}
       aria-labelledby={menuLabel ? undefined : triggerId}
-      className={cn('lk-dropdown-menu', className)}
+      data-theme={portalTheme.theme}
+      className={cn('lk-dropdown-menu', 'lk-theme', className)}
       style={{
+        ...portalTheme.style,
         position: 'fixed',
         top: position?.top ?? 0,
         left: position?.left ?? 0,

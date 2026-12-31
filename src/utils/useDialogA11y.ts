@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { createContext, useEffect, useRef } from 'react';
 
 const FOCUSABLE_SELECTOR = [
   'a[href]',
@@ -22,11 +22,58 @@ function getFocusableElements(container: HTMLElement): HTMLElement[] {
   });
 }
 
+/**
+ * Logical nesting depth of the enclosing dialog (Modal/Drawer provide
+ * depth + 1 to their subtree). Portals break DOM containment and child
+ * effects run before parent effects, so nesting is tracked through this
+ * context rather than mount order alone.
+ */
+export const DialogDepthContext = createContext(0);
+
+// Stack of currently open dialogs. Only the topmost dialog responds to
+// Escape / Tab trapping, so nested dialogs close one at a time instead of
+// all at once. Deeper dialogs win; ties (siblings opened in sequence) go
+// to the most recently opened dialog.
+interface DialogStackEntry {
+  depth: number;
+}
+const dialogStack: DialogStackEntry[] = [];
+
+function topmostDialog(): DialogStackEntry | undefined {
+  let top: DialogStackEntry | undefined;
+  for (const entry of dialogStack) {
+    if (!top || entry.depth >= top.depth) top = entry;
+  }
+  return top;
+}
+
+// Body scroll lock is reference-counted so closing a nested dialog does
+// not unlock scrolling while an outer dialog is still open.
+let scrollLockCount = 0;
+let savedBodyOverflow = '';
+
+function lockBodyScroll(): void {
+  if (scrollLockCount === 0) {
+    savedBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+  }
+  scrollLockCount += 1;
+}
+
+function unlockBodyScroll(): void {
+  scrollLockCount = Math.max(0, scrollLockCount - 1);
+  if (scrollLockCount === 0) {
+    document.body.style.overflow = savedBodyOverflow;
+  }
+}
+
 export interface UseDialogA11yOptions {
   isOpen?: boolean;
   canClose?: boolean;
   closeOnEscape?: boolean;
   onClose: () => void;
+  /** Logical nesting depth; deeper dialogs are treated as on top. */
+  depth?: number;
 }
 
 /**
@@ -38,6 +85,7 @@ export function useDialogA11y({
   canClose = true,
   closeOnEscape = true,
   onClose,
+  depth = 0,
 }: UseDialogA11yOptions) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const onCloseRef = useRef(onClose);
@@ -64,11 +112,17 @@ export function useDialogA11y({
         ? document.activeElement
         : null;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const stackEntry: DialogStackEntry = { depth };
+    dialogStack.push(stackEntry);
+    const isTopmost = () => topmostDialog() === stackEntry;
+    lockBodyScroll();
 
     const dialogEl = dialogRef.current;
-    if (dialogEl && !dialogEl.contains(document.activeElement)) {
+    if (
+      isTopmost() &&
+      dialogEl &&
+      !dialogEl.contains(document.activeElement)
+    ) {
       const focusables = getFocusableElements(dialogEl);
       const firstFocusable = focusables[0];
       if (firstFocusable) {
@@ -79,6 +133,7 @@ export function useDialogA11y({
     }
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (!isTopmost()) return;
       if (e.key === 'Escape') {
         if (canCloseRef.current && closeOnEscapeRef.current) {
           e.preventDefault();
@@ -115,12 +170,15 @@ export function useDialogA11y({
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = previousOverflow;
-      if (previouslyFocused && previouslyFocused.isConnected) {
+      const wasTopmost = isTopmost();
+      const idx = dialogStack.indexOf(stackEntry);
+      if (idx !== -1) dialogStack.splice(idx, 1);
+      unlockBodyScroll();
+      if (wasTopmost && previouslyFocused && previouslyFocused.isConnected) {
         previouslyFocused.focus();
       }
     };
-  }, [isOpen]);
+  }, [isOpen, depth]);
 
   return dialogRef;
 }

@@ -1,9 +1,13 @@
 'use client';
 
-import { useId, type ReactNode } from 'react';
+import { useContext, useId, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../utils/cn.js';
-import { useDialogA11y } from '../utils/useDialogA11y.js';
+import {
+  DialogDepthContext,
+  useDialogA11y,
+} from '../utils/useDialogA11y.js';
+import { usePortalTheme } from '../utils/usePortalTheme.js';
 
 export type DrawerSide = 'left' | 'right' | 'top' | 'bottom';
 export type DrawerSize = 'sm' | 'md' | 'lg';
@@ -54,12 +58,18 @@ export function Drawer({
 }: DrawerProps) {
   const titleId = useId();
   const descriptionId = useId();
+  const depth = useContext(DialogDepthContext);
   const dialogRef = useDialogA11y({
     isOpen: open,
     canClose: !disableClose,
     closeOnEscape,
     onClose,
+    depth,
   });
+  // Hidden marker left in place so the portaled overlay can inherit the
+  // nearest LkTheme section's accent color and data-theme canvas.
+  const markerRef = useRef<HTMLSpanElement | null>(null);
+  const portalTheme = usePortalTheme(markerRef, open);
 
   if (!open) return null;
 
@@ -67,7 +77,9 @@ export function Drawer({
 
   const drawer = (
     <div
-      className="lk-drawer-overlay"
+      className="lk-drawer-overlay lk-theme"
+      data-theme={portalTheme.theme}
+      style={portalTheme.style}
       onClick={(e) => {
         if (
           e.target === e.currentTarget &&
@@ -144,8 +156,15 @@ export function Drawer({
   );
 
   // Portal to <body> so transformed/filtered ancestors cannot break the
-  // fixed overlay positioning.
-  return typeof document === 'undefined'
-    ? drawer
-    : createPortal(drawer, document.body);
+  // fixed overlay positioning. The depth provider wraps the portal so a
+  // dialog declared inside this one stacks above it (Escape closes only
+  // the topmost dialog).
+  return (
+    <DialogDepthContext.Provider value={depth + 1}>
+      <span ref={markerRef} hidden aria-hidden="true" />
+      {typeof document === 'undefined'
+        ? drawer
+        : createPortal(drawer, document.body)}
+    </DialogDepthContext.Provider>
+  );
 }

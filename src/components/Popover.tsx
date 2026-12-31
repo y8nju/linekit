@@ -16,6 +16,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../utils/cn.js';
+import { usePortalTheme } from '../utils/usePortalTheme.js';
 
 export type PopoverPlacement = 'top' | 'bottom' | 'left' | 'right';
 export type PopoverAlign = 'start' | 'center' | 'end';
@@ -201,6 +202,9 @@ export function Popover({
   const open = openProp ?? uncontrolledOpen;
   const wrapRef = useRef<HTMLSpanElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
+  // The panel portals to <body>; carry the trigger section's LkTheme
+  // accent / data-theme across so it does not fall back to the page theme.
+  const portalTheme = usePortalTheme(wrapRef, open);
   const [position, setPosition] = useState<PanelPosition | null>(null);
   // Set when a close should hand focus back to the trigger; consumed by the
   // effect below once the panel actually unmounts (controlled parents may
@@ -382,12 +386,15 @@ export function Popover({
       tabIndex={-1}
       data-placement={actualPlacement}
       data-align={align}
+      data-theme={portalTheme.theme}
       className={cn(
         'lk-popover-panel',
+        'lk-theme',
         `lk-popover-panel--${actualPlacement}`,
         className
       )}
       style={{
+        ...portalTheme.style,
         position: 'fixed',
         top: position?.top ?? 0,
         left: position?.left ?? 0,
