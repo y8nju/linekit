@@ -2,38 +2,27 @@
 /* linekit — Strict Two-Color (White + Red) Design Tokens                     */
 /* Rules: White canvas, red straight/dashed/sharp-box lines only.             */
 /* No filled blocks, no rounded corners, no black/gray text, no images.       */
+/* All custom properties carry the --lk- prefix to avoid host-app collisions. */
 /* -------------------------------------------------------------------------- */
 
 :root {
   color-scheme: light;
 
   /* Core Two-Color Palette */
-  --bg: #ffffff;
-  --red-rgb: 214, 31, 38;
-
-  /* Line Tokens */
-  --line: rgb(var(--red-rgb));
-  --line-strong: rgb(var(--red-rgb));
-  --line-soft: rgba(var(--red-rgb), 0.34);
-  --line-faint: rgba(var(--red-rgb), 0.18);
-
-  /* Text Tokens (Red hue opacity scale only) */
-  --text: rgb(var(--red-rgb));
-  --text-secondary: rgba(var(--red-rgb), 0.78);
-  --text-muted: rgba(var(--red-rgb), 0.56);
-  --text-faint: rgba(var(--red-rgb), 0.36);
+  --lk-bg: #ffffff;
+  --lk-red-rgb: 214, 31, 38;
 
   /* Geometry (Strictly sharp 90-degree corners) */
-  --radius: 0px;
-  --line-w: 1px;
-  --line-w-md: 1.5px;
-  --line-w-strong: 2px;
+  --lk-radius: 0px;
+  --lk-line-w: 1px;
+  --lk-line-w-md: 1.5px;
+  --lk-line-w-strong: 2px;
 
   /* Translucent white veil for modal backdrop (no dark/black scrim) */
-  --overlay: rgba(255, 255, 255, 0.88);
+  --lk-overlay: rgba(255, 255, 255, 0.88);
 
   /* Typography */
-  --font-sans:
+  --lk-font-sans:
     "Pretendard Variable",
     Pretendard,
     "Space Grotesk",
@@ -43,7 +32,7 @@
     BlinkMacSystemFont,
     "Malgun Gothic",
     sans-serif;
-  --font-mono:
+  --lk-font-mono:
     "JetBrains Mono",
     "IBM Plex Mono",
     "SFMono-Regular",
@@ -51,103 +40,83 @@
     Menlo,
     Consolas,
     monospace;
-  --font-num: var(--font-mono);
+  --lk-font-num: var(--lk-font-mono);
 }
 
-/* -------------------------------------------------------------------------- */
-/* Base Document Defaults                                                     */
-/* -------------------------------------------------------------------------- */
+/*
+ * Derived line/text tokens are declared on :root AND .lk-theme so that
+ * overriding --lk-red-rgb on a .lk-theme container actually recomputes
+ * every derived token inside that container:
+ *
+ *   <section class="lk-theme" style="--lk-red-rgb: 180, 20, 30">...</section>
+ *
+ * (Custom properties resolve where they are declared, so declaring the
+ * derived tokens only on :root would freeze them to the root red.)
+ */
+:root,
+.lk-theme {
+  /* Line Tokens */
+  --lk-line: rgb(var(--lk-red-rgb));
+  --lk-line-strong: rgb(var(--lk-red-rgb));
+  /* Non-text boundary tier: >= 3:1 against white (WCAG 1.4.11). */
+  --lk-line-medium: rgba(var(--lk-red-rgb), 0.65);
+  --lk-line-soft: rgba(var(--lk-red-rgb), 0.34);
+  --lk-line-faint: rgba(var(--lk-red-rgb), 0.18);
 
-:where(body) {
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-}
-
-:where(h1, h2, h3, h4, h5, h6) {
-  color: var(--text);
-  font-family: var(--font-sans);
-}
-
-:where(a) {
-  color: var(--text);
-  text-decoration-color: var(--line-soft);
-}
-
-:where(a:hover) {
-  text-decoration-color: var(--line);
-}
-
-.lk-num,
-.font-num {
-  font-family: var(--font-num);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1;
+  /*
+   * Text Tokens (red hue opacity scale only).
+   * secondary (0.94, ~4.8:1) and muted (0.90, ~4.6:1) meet WCAG AA 4.5:1
+   * for readable text on white; hierarchy below that is carried by
+   * weight/size, not by fading further. faint (0.70, ~3.4:1) is reserved
+   * for placeholders and disabled text.
+   */
+  --lk-text: rgb(var(--lk-red-rgb));
+  --lk-text-secondary: rgba(var(--lk-red-rgb), 0.94);
+  --lk-text-muted: rgba(var(--lk-red-rgb), 0.9);
+  --lk-text-faint: rgba(var(--lk-red-rgb), 0.7);
 }
 
 /* -------------------------------------------------------------------------- */
 /* Architectural Line & Box Utilities                                         */
 /* -------------------------------------------------------------------------- */
 
+.lk-num,
+.font-num {
+  font-family: var(--lk-font-num);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
 .lk-box {
-  background-color: var(--bg);
-  border: var(--line-w) solid var(--line);
-  border-radius: var(--radius);
+  background-color: var(--lk-bg);
+  border: var(--lk-line-w) solid var(--lk-line);
+  border-radius: var(--lk-radius);
 }
 
 .lk-box-strong {
-  background-color: var(--bg);
-  border: var(--line-w-strong) solid var(--line);
-  border-radius: var(--radius);
+  background-color: var(--lk-bg);
+  border: var(--lk-line-w-strong) solid var(--lk-line);
+  border-radius: var(--lk-radius);
 }
 
 .lk-box-dashed {
-  background-color: var(--bg);
-  border: var(--line-w) dashed var(--line);
-  border-radius: var(--radius);
+  background-color: var(--lk-bg);
+  border: var(--lk-line-w) dashed var(--lk-line);
+  border-radius: var(--lk-radius);
 }
 
 .lk-box-double {
-  background-color: var(--bg);
-  border: 3px double var(--line);
-  border-radius: var(--radius);
+  background-color: var(--lk-bg);
+  border: 3px double var(--lk-line);
+  border-radius: var(--lk-radius);
 }
 
 .lk-rule {
   border: none;
-  border-top: var(--line-w) solid var(--line);
+  border-top: var(--lk-line-w) solid var(--lk-line);
 }
 
 .lk-rule-dashed {
   border: none;
-  border-top: var(--line-w) dashed var(--line-soft);
-}
-
-/* Line-only scrollbar (white track + red outline thumb, zero solid fill) */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg);
-  border-left: var(--line-w) solid var(--line-faint);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--bg);
-  border: var(--line-w) solid var(--line);
-  border-radius: var(--radius);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+  border-top: var(--lk-line-w) dashed var(--lk-line-soft);
 }

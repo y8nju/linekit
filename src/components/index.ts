@@ -105,5 +105,5 @@ export {
   type ToastPosition,
   type ToastProps,
   type ToastProviderProps,
-  type ToastTone,
+  type ToastVariant,
 } from './Toast.js';

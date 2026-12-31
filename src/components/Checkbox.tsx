@@ -14,6 +14,9 @@ export type CheckboxSize = 'sm' | 'md';
 
 export interface CheckboxProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
+  /** Same callback shape as Switch: receives the next checked boolean.
+   *  The native onChange event handler keeps working alongside it. */
+  onCheckedChange?: (checked: boolean) => void;
   label?: ReactNode;
   description?: ReactNode;
   size?: CheckboxSize;
@@ -30,6 +33,8 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       size = 'md',
       indeterminate = false,
       disabled,
+      onChange,
+      onCheckedChange,
       className,
       containerClassName,
       ...rest
@@ -73,6 +78,10 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             id={inputId}
             type="checkbox"
             disabled={disabled}
+            onChange={(e) => {
+              onChange?.(e);
+              onCheckedChange?.(e.target.checked);
+            }}
             className={cn('lk-checkbox-input', className)}
             {...rest}
           />

@@ -2,7 +2,7 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cn } from '../utils/cn.js';
 
 export type DividerOrientation = 'horizontal' | 'vertical';
-export type DividerVariant = 'solid' | 'dashed' | 'dotted' | 'double' | 'soft';
+export type DividerVariant = 'default' | 'dashed' | 'dotted' | 'double' | 'soft';
 export type DividerSpacing = 'none' | 'sm' | 'md' | 'lg';
 
 export interface DividerProps extends HTMLAttributes<HTMLDivElement> {
@@ -17,7 +17,7 @@ export const Divider = forwardRef<HTMLDivElement, DividerProps>(
   function Divider(
     {
       orientation = 'horizontal',
-      variant = 'solid',
+      variant = 'default',
       spacing = 'md',
       label,
       className,

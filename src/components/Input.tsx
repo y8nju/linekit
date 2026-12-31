@@ -9,7 +9,7 @@ import {
 import { cn } from '../utils/cn.js';
 
 export type InputSize = 'sm' | 'md' | 'lg';
-export type InputVariant = 'box' | 'underline' | 'dashed';
+export type InputVariant = 'default' | 'underline' | 'dashed';
 
 export interface InputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
@@ -32,7 +32,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     helperText,
     error,
     size = 'md',
-    variant = 'box',
+    variant = 'default',
     numeric = false,
     leftSlot,
     rightSlot,
@@ -72,7 +72,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         className={cn(
           'lk-input',
           `lk-input--${size}`,
-          variant !== 'box' && `lk-input--${variant}`,
+          variant !== 'default' && `lk-input--${variant}`,
           numeric && 'lk-input--numeric',
           isInvalid && 'lk-input--invalid',
           Boolean(leftSlot) && 'lk-input--has-left',

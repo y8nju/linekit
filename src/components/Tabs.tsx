@@ -7,6 +7,7 @@ import {
   useContext,
   useId,
   useMemo,
+  useEffect,
   useState,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
@@ -14,13 +15,17 @@ import {
 } from 'react';
 import { cn } from '../utils/cn.js';
 
-export type TabsVariant = 'boxed' | 'underline' | 'dashed';
+export type TabsVariant = 'default' | 'underline' | 'dashed';
 
 interface TabsContextValue {
   value: string;
   setValue: (next: string) => void;
   variant: TabsVariant;
   baseId: string;
+  /** First enabled trigger value, so the tablist stays keyboard-reachable
+   *  even when neither value nor defaultValue is provided. */
+  firstValue: string;
+  registerTrigger: (value: string) => void;
 }
 
 const TabsContext = createContext<TabsContextValue | null>(null);
@@ -44,12 +49,13 @@ export function Tabs({
   value,
   defaultValue = '',
   onValueChange,
-  variant = 'boxed',
+  variant = 'default',
   className,
   children,
   ...rest
 }: TabsProps) {
   const [internalValue, setInternalValue] = useState(defaultValue);
+  const [firstValue, setFirstValue] = useState('');
   const baseId = useId();
   const isControlled = value !== undefined;
   const currentValue = isControlled ? value : internalValue;
@@ -64,9 +70,20 @@ export function Tabs({
     [isControlled, onValueChange]
   );
 
+  const registerTrigger = useCallback((triggerValue: string) => {
+    setFirstValue((prev) => (prev === '' ? triggerValue : prev));
+  }, []);
+
   const ctx = useMemo<TabsContextValue>(
-    () => ({ value: currentValue, setValue, variant, baseId }),
-    [currentValue, setValue, variant, baseId]
+    () => ({
+      value: currentValue,
+      setValue,
+      variant,
+      baseId,
+      firstValue,
+      registerTrigger,
+    }),
+    [currentValue, setValue, variant, baseId, firstValue, registerTrigger]
   );
 
   return (
@@ -146,9 +163,24 @@ export interface TabsTriggerProps
 }
 
 export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(
-  function TabsTrigger({ value, className, onClick, ...rest }, ref) {
+  function TabsTrigger(
+    { value, disabled, className, onClick, ...rest },
+    ref
+  ) {
     const ctx = useTabsContext('TabsTrigger');
     const isSelected = ctx.value === value;
+    const { registerTrigger } = ctx;
+
+    useEffect(() => {
+      if (!disabled) {
+        registerTrigger(value);
+      }
+    }, [disabled, registerTrigger, value]);
+
+    // Roving tabindex: the selected tab is tabbable; with no selection the
+    // first enabled tab takes that role so keyboard users can enter.
+    const isTabbable =
+      isSelected || (ctx.value === '' && ctx.firstValue === value);
     const triggerId = `${ctx.baseId}-tab-${value}`;
     const panelId = `${ctx.baseId}-panel-${value}`;
 
@@ -160,7 +192,8 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(
         role="tab"
         aria-selected={isSelected}
         aria-controls={panelId}
-        tabIndex={isSelected ? 0 : -1}
+        disabled={disabled}
+        tabIndex={isTabbable ? 0 : -1}
         onClick={(e) => {
           onClick?.(e);
           if (!e.defaultPrevented) {

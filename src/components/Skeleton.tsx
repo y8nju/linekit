@@ -1,7 +1,7 @@
 import { forwardRef, type CSSProperties, type HTMLAttributes } from 'react';
 import { cn } from '../utils/cn.js';
 
-export type SkeletonVariant = 'box' | 'text' | 'rule';
+export type SkeletonVariant = 'default' | 'text' | 'rule';
 
 export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {
   variant?: SkeletonVariant;
@@ -13,7 +13,7 @@ export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {
 
 export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
   function Skeleton(
-    { variant = 'box', width, height, lines, style, className, ...rest },
+    { variant = 'default', width, height, lines, style, className, ...rest },
     ref
   ) {
     if (lines && lines > 1) {
@@ -24,6 +24,7 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
           aria-busy="true"
           aria-hidden="true"
           className={cn('lk-skeleton-stack', className)}
+          style={{ width, ...style }}
           {...rest}
         >
           {Array.from({ length: lines }, (_, index) => (
@@ -31,7 +32,7 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
               key={index}
               className={cn('lk-skeleton', `lk-skeleton--${lineVariant}`)}
               style={{
-                width: index === lines - 1 ? '72%' : width ?? '100%',
+                width: index === lines - 1 ? '72%' : '100%',
                 height,
               }}
             />

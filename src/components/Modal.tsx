@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { cn } from '../utils/cn.js';
 import { useDialogA11y } from '../utils/useDialogA11y.js';
 
@@ -10,6 +11,8 @@ export interface ModalProps {
   open: boolean;
   onClose: () => void;
   title?: ReactNode;
+  /** Accessible name for the dialog when no title is rendered. */
+  'aria-label'?: string;
   eyebrow?: ReactNode;
   description?: ReactNode;
   footer?: ReactNode;
@@ -37,6 +40,7 @@ export function Modal({
   closeOnEscape = true,
   disableClose = false,
   closeLabel = '닫기',
+  'aria-label': ariaLabel,
   className,
   children,
 }: ModalProps) {
@@ -53,7 +57,7 @@ export function Modal({
 
   const hasHeader = Boolean(title || eyebrow || description || showCloseButton);
 
-  return (
+  const dialog = (
     <div
       className="lk-modal-overlay"
       onClick={(e) => {
@@ -70,6 +74,7 @@ export function Modal({
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
+        aria-label={title ? undefined : ariaLabel}
         aria-labelledby={title ? titleId : undefined}
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
@@ -125,4 +130,10 @@ export function Modal({
       </div>
     </div>
   );
+
+  // Portal to <body> so transformed/filtered ancestors cannot break the
+  // fixed overlay positioning.
+  return typeof document === 'undefined'
+    ? dialog
+    : createPortal(dialog, document.body);
 }

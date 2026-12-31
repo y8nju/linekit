@@ -1,7 +1,7 @@
 import { forwardRef, type HTMLAttributes } from 'react';
 import { cn } from '../utils/cn.js';
 
-export type BadgeVariant = 'solid' | 'strong' | 'dashed' | 'soft' | 'double';
+export type BadgeVariant = 'default' | 'strong' | 'dashed' | 'soft' | 'double';
 export type BadgeSize = 'sm' | 'md';
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
@@ -16,7 +16,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   {
-    variant = 'solid',
+    variant = 'default',
     size = 'md',
     numeric = false,
     strikethrough = false,

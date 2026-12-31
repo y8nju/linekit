@@ -9,7 +9,7 @@ import {
 import { cn } from '../utils/cn.js';
 
 export type SelectSize = 'sm' | 'md' | 'lg';
-export type SelectVariant = 'box' | 'underline' | 'dashed';
+export type SelectVariant = 'default' | 'underline' | 'dashed';
 
 export interface SelectOption {
   value: string;
@@ -49,7 +49,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
       error,
       placeholder,
       size = 'md',
-      variant = 'box',
+      variant = 'default',
       options,
       className,
       containerClassName,
@@ -80,7 +80,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           className={cn(
             'lk-select',
             `lk-select--${size}`,
-            variant !== 'box' && `lk-select--${variant}`,
+            variant !== 'default' && `lk-select--${variant}`,
             isInvalid && 'lk-select--invalid',
             className
           )}
