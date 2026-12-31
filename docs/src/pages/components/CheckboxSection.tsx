@@ -83,7 +83,8 @@ export function CheckboxSection() {
           <Checkbox label={t.disabledCheckedLabel} disabled defaultChecked />
         </div>
       </Demo>
-      <Code>{`import { Checkbox } from 'linekit';
+      <Code>{{
+        ko: `import { Checkbox } from 'linekit';
 
 <Checkbox
   label="검수 완료"
@@ -91,7 +92,17 @@ export function CheckboxSection() {
   checked={checked}
   onCheckedChange={setChecked}
 />
-<Checkbox label="전체 선택" indeterminate />`}</Code>
+<Checkbox label="전체 선택" indeterminate />`,
+        en: `import { Checkbox } from 'linekit';
+
+<Checkbox
+  label="Inspection complete"
+  description="Checked the outer frame dimensions."
+  checked={checked}
+  onCheckedChange={setChecked}
+/>
+<Checkbox label="Select all" indeterminate />`,
+      }}</Code>
       <PropsTable rows={t.rows} />
     </Section>
   );

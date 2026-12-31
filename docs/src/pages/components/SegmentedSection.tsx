@@ -8,6 +8,7 @@ import { useStrings, type Localized } from '../../i18n';
 
 const STRINGS: Localized<{
   subtitle: string;
+  sizesLabel: string;
   lead: string;
   viewLabel: string;
   viewOptions: { plan: string; section: string; detail: string };
@@ -22,6 +23,7 @@ const STRINGS: Localized<{
 }> = {
   ko: {
     subtitle: 'Component',
+    sizesLabel: '크기',
     lead: '단일 선택 세그먼트 컨트롤입니다. role="radiogroup"/"radio" 패턴으로 roving tabindex와 방향키 이동·선택(비활성 건너뜀, Home/End)을 지원합니다. 선택 표시는 채움이 아니라 선입니다: joined는 공유 테두리 안 이중선 프레임, inset은 트랙 안 칩 프레임으로 표시됩니다.',
     viewLabel: '보기 방식',
     viewOptions: { plan: '평면도', section: '단면도', detail: '상세도' },
@@ -45,6 +47,7 @@ const STRINGS: Localized<{
   },
   en: {
     subtitle: '컴포넌트',
+    sizesLabel: 'Sizes',
     lead: 'A single-choice segmented control on the radiogroup/radio pattern, with roving tabindex and arrow-key move-and-select (skipping disabled options, Home/End jump to the ends). Selection is line work, never a fill: joined draws a double-line frame inside the shared border, inset draws a chip frame inside the track.',
     viewLabel: 'View mode',
     viewOptions: { plan: 'Plan', section: 'Section', detail: 'Detail' },
@@ -122,7 +125,7 @@ export function SegmentedSection() {
             disabled
           />
         </div>
-        <Divider variant="dashed" label="SIZES" />
+        <Divider variant="dashed" label={t.sizesLabel} />
         <div className="g-stack">
           {sizes.map((size) => (
             <Segmented
@@ -145,7 +148,8 @@ export function SegmentedSection() {
           ))}
         </div>
       </Demo>
-      <Code>{`import { Segmented } from 'linekit';
+      <Code>{{
+        ko: `import { Segmented } from 'linekit';
 
 const [view, setView] = useState('plan');
 
@@ -160,7 +164,24 @@ const [view, setView] = useState('plan');
   ]}
 />
 <Segmented variant="inset" options={['일간', '주간', '월간']} />
-<Segmented block options={['목록', '격자', '표']} />`}</Code>
+<Segmented block options={['목록', '격자', '표']} />`,
+        en: `import { Segmented } from 'linekit';
+
+const [view, setView] = useState('plan');
+
+<Segmented
+  label="View mode"
+  value={view}
+  onValueChange={setView}
+  options={[
+    { label: 'Plan', value: 'plan' },
+    { label: 'Section', value: 'section' },
+    { label: 'Detail', value: 'detail', disabled: true },
+  ]}
+/>
+<Segmented variant="inset" options={['Day', 'Week', 'Month']} />
+<Segmented block options={['List', 'Grid', 'Table']} />`,
+      }}</Code>
       <PropsTable rows={t.props} note={t.note} />
     </Section>
   );

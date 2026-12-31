@@ -27,7 +27,7 @@ const STRINGS: Localized<{
     loadingLabel: 'Loading',
     props: [
       ['size', "'sm' | 'md' | 'lg' | number", "'md'", 'Named size or a pixel number'],
-      ['label', 'string | null', "'로딩 중'", 'Accessible name for role="status". null means decorative (aria-hidden)'],
+      ['label', 'string | null', "'Loading'", 'Accessible name for role="status". null means decorative (aria-hidden)'],
       ['showLabel', 'boolean', 'false', 'Also render the label as visible text'],
       ['variant', "'default' | 'dashed' | 'double'", "'default'", 'Line style of the rotating square'],
     ],
@@ -59,12 +59,20 @@ export function SpinnerSection() {
           </div>
         </div>
       </Demo>
-      <Code>{`import { Spinner } from 'linekit';
+      <Code>{{
+        ko: `import { Spinner } from 'linekit';
 
 <Spinner />
 <Spinner size="lg" variant="dashed" />
 <Spinner size={32} label="불러오는 중" showLabel />
-<Spinner label={null} /> {/* 장식용 */}`}</Code>
+<Spinner label={null} /> {/* 장식용 */}`,
+        en: `import { Spinner } from 'linekit';
+
+<Spinner />
+<Spinner size="lg" variant="dashed" />
+<Spinner size={32} label="Loading" showLabel />
+<Spinner label={null} /> {/* decorative */}`,
+      }}</Code>
       <PropsTable rows={t.props} />
     </Section>
   );

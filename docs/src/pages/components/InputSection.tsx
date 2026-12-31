@@ -8,6 +8,7 @@ import { useStrings, type Localized } from '../../i18n';
 
 const STRINGS: Localized<{
   en: string;
+  sizesLabel: string;
   lead: string;
   drawingName: string;
   drawingPlaceholder: string;
@@ -24,6 +25,7 @@ const STRINGS: Localized<{
 }> = {
   ko: {
     en: 'Component',
+    sizesLabel: '크기',
     lead: 'label·helperText·error를 내장한 텍스트 입력입니다. error는 role="alert"와 aria-describedby로 자동 연결됩니다.',
     drawingName: '도면명',
     drawingPlaceholder: '예: A-101 평면도',
@@ -48,6 +50,7 @@ const STRINGS: Localized<{
   },
   en: {
     en: '컴포넌트',
+    sizesLabel: 'Sizes',
     lead: 'A text input with built-in label, helperText, and error. The error is wired up automatically with role="alert" and aria-describedby.',
     drawingName: 'Drawing name',
     drawingPlaceholder: 'e.g. A-101 Floor plan',
@@ -100,16 +103,17 @@ export function InputSection() {
             defaultValue={t.errorValue}
             error={t.errorMessage}
           />
-          <Input label={t.disabledLabel} placeholder="disabled" disabled />
+          <Input label={t.disabledLabel} placeholder={t.disabledLabel} disabled />
         </div>
-        <Divider variant="dashed" label="SIZES" />
+        <Divider variant="dashed" label={t.sizesLabel} />
         <div className="g-row" style={{ alignItems: 'flex-end' }}>
           <Input size="sm" placeholder="sm" aria-label={t.sizeAriaLabel('sm')} />
           <Input size="md" placeholder="md" aria-label={t.sizeAriaLabel('md')} />
           <Input size="lg" placeholder="lg" aria-label={t.sizeAriaLabel('lg')} />
         </div>
       </Demo>
-      <Code>{`import { Input } from 'linekit';
+      <Code>{{
+        ko: `import { Input } from 'linekit';
 
 <Input
   label="도면명"
@@ -117,7 +121,17 @@ export function InputSection() {
   helperText="도면 번호를 포함해 입력하세요."
 />
 <Input label="치수" numeric rightSlot="MM" />
-<Input label="이메일" error="형식이 올바르지 않습니다." />`}</Code>
+<Input label="이메일" error="형식이 올바르지 않습니다." />`,
+        en: `import { Input } from 'linekit';
+
+<Input
+  label="Drawing name"
+  placeholder="e.g. A-101 Floor plan"
+  helperText="Include the drawing number."
+/>
+<Input label="Dimension" numeric rightSlot="MM" />
+<Input label="Email" error="The format is not valid." />`,
+      }}</Code>
       <PropsTable rows={t.rows} />
     </Section>
   );

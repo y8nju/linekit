@@ -30,7 +30,7 @@ export const NAV: GuideGroup[] = [
         id: 'home',
         label: { ko: '홈', en: 'Home' },
         title: {
-          ko: 'linekit — White + Red Line Design System',
+          ko: 'linekit — 화이트 + 레드 선 디자인 시스템',
           en: 'linekit — White + Red Line Design System',
         },
       },

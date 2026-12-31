@@ -84,12 +84,20 @@ export function ButtonSection() {
           </Button>
         </div>
       </Demo>
-      <Code>{`import { Button } from 'linekit';
+      <Code>{{
+        ko: `import { Button } from 'linekit';
 
 <Button variant="primary">저장</Button>
 <Button variant="dashed" size="sm">임시 저장</Button>
 <Button loading>처리 중</Button>
-<Button variant="ghost" fullWidth>전체 너비</Button>`}</Code>
+<Button variant="ghost" fullWidth>전체 너비</Button>`,
+        en: `import { Button } from 'linekit';
+
+<Button variant="primary">Save</Button>
+<Button variant="dashed" size="sm">Save draft</Button>
+<Button loading>Processing</Button>
+<Button variant="ghost" fullWidth>Full width</Button>`,
+      }}</Code>
       <PropsTable rows={t.rows} />
     </Section>
   );

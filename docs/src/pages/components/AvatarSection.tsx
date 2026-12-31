@@ -13,6 +13,7 @@ const STRINGS: Localized<{
   away: string;
   offline: string;
   iconLabel: string;
+  personName: string;
   groupLabel: string;
   overflowLabel: (count: number) => string;
   props: PropRow[];
@@ -25,6 +26,7 @@ const STRINGS: Localized<{
     away: '자리 비움',
     offline: '오프라인',
     iconLabel: '게스트',
+    personName: '최윤주',
     groupLabel: '참여자',
     overflowLabel: (count) => `${count}명 더 있음`,
     props: [
@@ -49,6 +51,7 @@ const STRINGS: Localized<{
     away: 'away',
     offline: 'offline',
     iconLabel: 'Guest',
+    personName: 'Yoonju Choi',
     groupLabel: 'Participants',
     overflowLabel: (count) => `${count} more people`,
     props: [
@@ -58,11 +61,11 @@ const STRINGS: Localized<{
       ['size', "'sm' | 'md' | 'lg' | 'xl' | number", "'md'", 'Named size or a pixel number'],
       ['variant', "'default' | 'dashed' | 'double' | 'soft'", "'default'", 'Line style of the frame'],
       ['status', "'online' | 'offline' | 'busy' | 'away'", '—', 'Corner square marker: online = inner square, busy = double, away = dotted, offline = dashed'],
-      ['statusLabel', 'string', 'Korean default', 'Localized status text, appended to the accessible name'],
+      ['statusLabel', 'string', 'Korean status text', 'Localized status text, appended to the accessible name'],
       ['alt', 'string', '—', 'Accessible name; wins over aria-label and name. Empty string means decorative (aria-hidden)'],
       ['AvatarGroup.max', 'number', '—', 'Maximum shown; the rest collapse into a dashed "+N" avatar'],
       ['AvatarGroup.size / variant', 'AvatarSize | number / AvatarVariant', '—', 'Propagated to children that do not set their own'],
-      ['AvatarGroup.overflowLabel', 'string | ((count) => string)', "'N명 더 있음'", 'Accessible name of the "+N" avatar'],
+      ['AvatarGroup.overflowLabel', 'string | ((count) => string)', "'{count} more people'", 'Accessible name of the "+N" avatar'],
     ],
   },
 };
@@ -98,18 +101,18 @@ export function AvatarSection() {
       <Demo>
         <div className="g-stack">
           <div className="g-row">
-            <Avatar name="최윤주" size="sm" />
-            <Avatar name="최윤주" size="md" />
+            <Avatar name={t.personName} size="sm" />
+            <Avatar name={t.personName} size="md" />
             <Avatar name="Ada Lovelace" size="lg" />
             <Avatar name="Ada Lovelace" size="xl" />
             <Avatar initials="LK" size={44} alt="linekit" />
             <Avatar icon={<PersonIcon />} size="lg" alt={t.iconLabel} />
           </div>
           <div className="g-row">
-            <Avatar name="최윤주" variant="default" />
-            <Avatar name="최윤주" variant="dashed" />
-            <Avatar name="최윤주" variant="double" />
-            <Avatar name="최윤주" variant="soft" />
+            <Avatar name={t.personName} variant="default" />
+            <Avatar name={t.personName} variant="dashed" />
+            <Avatar name={t.personName} variant="double" />
+            <Avatar name={t.personName} variant="soft" />
           </div>
           <div className="g-row">
             <Avatar name="Ada Lovelace" size="lg" status="online" statusLabel={t.online} />
@@ -119,21 +122,22 @@ export function AvatarSection() {
           </div>
           <div className="g-row">
             <AvatarGroup size="lg" max={3} aria-label={t.groupLabel} overflowLabel={t.overflowLabel}>
-              <Avatar name="최윤주" />
+              <Avatar name={t.personName} />
               <Avatar name="Ada Lovelace" />
               <Avatar name="Grace Hopper" />
               <Avatar name="Alan Turing" />
               <Avatar name="Edsger Dijkstra" />
             </AvatarGroup>
             <AvatarGroup size="sm" aria-label={t.groupLabel}>
-              <Avatar name="최윤주" />
+              <Avatar name={t.personName} />
               <Avatar name="Ada Lovelace" />
               <Avatar name="Grace Hopper" />
             </AvatarGroup>
           </div>
         </div>
       </Demo>
-      <Code>{`import { Avatar, AvatarGroup } from 'linekit';
+      <Code>{{
+        ko: `import { Avatar, AvatarGroup } from 'linekit';
 
 <Avatar name="최윤주" />
 <Avatar name="Ada Lovelace" size="lg" status="online" statusLabel="온라인" />
@@ -143,7 +147,19 @@ export function AvatarSection() {
   <Avatar name="Ada Lovelace" />
   <Avatar name="Grace Hopper" />
   <Avatar name="Alan Turing" />
-</AvatarGroup>`}</Code>
+</AvatarGroup>`,
+        en: `import { Avatar, AvatarGroup } from 'linekit';
+
+<Avatar name="Yoonju Choi" />
+<Avatar name="Ada Lovelace" size="lg" status="online" statusLabel="online" />
+<Avatar initials="LK" size={44} alt="linekit" />
+<AvatarGroup size="lg" max={3} aria-label="Participants">
+  <Avatar name="Yoonju Choi" />
+  <Avatar name="Ada Lovelace" />
+  <Avatar name="Grace Hopper" />
+  <Avatar name="Alan Turing" />
+</AvatarGroup>`,
+      }}</Code>
       <PropsTable rows={t.props} />
     </Section>
   );

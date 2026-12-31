@@ -60,7 +60,7 @@ const STRINGS: Localized<{
       ['value / defaultValue', 'string', "''", 'Selected tab, controlled / uncontrolled'],
       ['onValueChange', '(value: string) => void', '—', 'Callback when the tab changes'],
       ['variant', "'default' | 'underline' | 'dashed'", "'default'", 'Set on Tabs or TabsList'],
-      ['TabsTrigger value', 'string (필수)', '—', 'Tab identifier'],
+      ['TabsTrigger value', 'string (required)', '—', 'Tab identifier'],
       ['TabsContent forceMount', 'boolean', 'false', 'Keep unselected panels mounted (hidden)'],
     ],
   },
@@ -97,7 +97,8 @@ export function TabsSection() {
           ))}
         </div>
       </Demo>
-      <Code>{`import { Tabs, TabsList, TabsTrigger, TabsContent } from 'linekit';
+      <Code>{{
+        ko: `import { Tabs, TabsList, TabsTrigger, TabsContent } from 'linekit';
 
 <Tabs defaultValue="list" variant="underline">
   <TabsList>
@@ -106,7 +107,18 @@ export function TabsSection() {
   </TabsList>
   <TabsContent value="list">…</TabsContent>
   <TabsContent value="detail">…</TabsContent>
-</Tabs>`}</Code>
+</Tabs>`,
+        en: `import { Tabs, TabsList, TabsTrigger, TabsContent } from 'linekit';
+
+<Tabs defaultValue="list" variant="underline">
+  <TabsList>
+    <TabsTrigger value="list">List</TabsTrigger>
+    <TabsTrigger value="detail">Detail</TabsTrigger>
+  </TabsList>
+  <TabsContent value="list">…</TabsContent>
+  <TabsContent value="detail">…</TabsContent>
+</Tabs>`,
+      }}</Code>
       <PropsTable rows={t.props} />
     </Section>
   );

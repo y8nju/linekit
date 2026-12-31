@@ -125,12 +125,20 @@ export function RadioGroupSection() {
           </div>
         </div>
       </Demo>
-      <Code>{`import { Radio, RadioGroup } from 'linekit';
+      <Code>{{
+        ko: `import { Radio, RadioGroup } from 'linekit';
 
 <RadioGroup label="도면 종류" value={drawing} onValueChange={setDrawing}>
   <Radio value="plan" label="평면도" description="A-101" />
   <Radio value="section" label="단면도" description="A-201" />
-</RadioGroup>`}</Code>
+</RadioGroup>`,
+        en: `import { Radio, RadioGroup } from 'linekit';
+
+<RadioGroup label="Drawing type" value={drawing} onValueChange={setDrawing}>
+  <Radio value="plan" label="Floor plan" description="A-101" />
+  <Radio value="section" label="Section" description="A-201" />
+</RadioGroup>`,
+      }}</Code>
       <PropsTable rows={t.rows} />
     </Section>
   );

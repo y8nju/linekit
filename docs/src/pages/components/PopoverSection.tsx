@@ -110,7 +110,8 @@ export function PopoverSection() {
           <p className="g-note">{t.note}</p>
         </div>
       </Demo>
-      <Code>{`import { Button, Popover } from 'linekit';
+      <Code>{{
+        ko: `import { Button, Popover } from 'linekit';
 
 <Popover
   placement="bottom"
@@ -119,7 +120,18 @@ export function PopoverSection() {
   content="A-101 평면도 · 축척 1:100"
 >
   <Button variant="secondary">정보</Button>
-</Popover>`}</Code>
+</Popover>`,
+        en: `import { Button, Popover } from 'linekit';
+
+<Popover
+  placement="bottom"
+  align="start"
+  title="Drawing info"
+  content="A-101 Floor plan · scale 1:100"
+>
+  <Button variant="secondary">Info</Button>
+</Popover>`,
+      }}</Code>
       <PropsTable rows={t.props} />
     </Section>
   );

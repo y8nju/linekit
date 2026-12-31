@@ -8,7 +8,7 @@ import {
   TableRow,
   useToast,
 } from 'linekit';
-import { useStrings, type Localized } from '../i18n';
+import { useLanguage, useStrings, type Localized } from '../i18n';
 
 const STRINGS: Localized<{
   copy: string;
@@ -21,6 +21,8 @@ const STRINGS: Localized<{
   propType: string;
   propDefault: string;
   propDesc: string;
+  codeTitle: string;
+  propName: string;
 }> = {
   ko: {
     copy: '코드 복사',
@@ -33,6 +35,8 @@ const STRINGS: Localized<{
     propType: '타입',
     propDefault: '기본값',
     propDesc: '설명',
+    codeTitle: '코드',
+    propName: '속성',
   },
   en: {
     copy: 'Copy code',
@@ -45,6 +49,8 @@ const STRINGS: Localized<{
     propType: 'Type',
     propDefault: 'Default',
     propDesc: 'Description',
+    codeTitle: 'Code',
+    propName: 'Prop',
   },
 };
 
@@ -134,15 +140,24 @@ function CopyButton({ text }: { text: string }) {
   );
 }
 
-export function Code({ title = 'Code', children }: { title?: string; children: string }) {
+export function Code({
+  title,
+  children,
+}: {
+  title?: string;
+  children: string | Localized<string>;
+}) {
+  const { lang } = useLanguage();
+  const t = useStrings(STRINGS);
+  const text = typeof children === 'string' ? children : children[lang];
   return (
     <div className="g-code">
       <div className="g-code-head">
-        <span>{title}</span>
-        <CopyButton text={children} />
+        <span>{title ?? t.codeTitle}</span>
+        <CopyButton text={text} />
       </div>
       <pre>
-        <code>{children}</code>
+        <code>{text}</code>
       </pre>
     </div>
   );
@@ -251,7 +266,7 @@ export function PropsTable({ rows, note }: { rows: PropRow[]; note?: ReactNode }
       <Table grid>
         <TableHeader>
           <TableRow>
-            <TableHead>Prop</TableHead>
+            <TableHead>{t.propName}</TableHead>
             <TableHead>{t.propType}</TableHead>
             <TableHead>{t.propDefault}</TableHead>
             <TableHead>{t.propDesc}</TableHead>

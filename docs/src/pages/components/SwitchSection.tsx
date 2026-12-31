@@ -74,13 +74,22 @@ export function SwitchSection() {
           <Switch label={t.disabledOnLabel} disabled defaultChecked />
         </div>
       </Demo>
-      <Code>{`import { Switch } from 'linekit';
+      <Code>{{
+        ko: `import { Switch } from 'linekit';
 
 <Switch
   label="세로 그리드 선 표시"
   checked={gridOn}
   onCheckedChange={setGridOn}
-/>`}</Code>
+/>`,
+        en: `import { Switch } from 'linekit';
+
+<Switch
+  label="Show vertical grid lines"
+  checked={gridOn}
+  onCheckedChange={setGridOn}
+/>`,
+      }}</Code>
       <PropsTable rows={t.rows} />
     </Section>
   );

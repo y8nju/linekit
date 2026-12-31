@@ -98,7 +98,8 @@ export function DropdownMenuSection() {
           </p>
         </div>
       </Demo>
-      <Code>{`import { DropdownMenu, Button } from 'linekit';
+      <Code>{{
+        ko: `import { DropdownMenu, Button } from 'linekit';
 
 <DropdownMenu
   placement="bottom-start"
@@ -110,7 +111,21 @@ export function DropdownMenuSection() {
   ]}
 >
   <Button variant="secondary">작업</Button>
-</DropdownMenu>`}</Code>
+</DropdownMenu>`,
+        en: `import { DropdownMenu, Button } from 'linekit';
+
+<DropdownMenu
+  placement="bottom-start"
+  items={[
+    { label: 'Duplicate', shortcut: '⌘D', onSelect: duplicate },
+    { label: 'Rename', onSelect: rename },
+    { separator: true },
+    { label: 'Delete', disabled: true, onSelect: remove },
+  ]}
+>
+  <Button variant="secondary">Actions</Button>
+</DropdownMenu>`,
+      }}</Code>
       <PropsTable rows={t.props} />
     </Section>
   );

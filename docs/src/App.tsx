@@ -105,6 +105,8 @@ const STRINGS: Localized<{
   navLabel: string;
   themeToDark: string;
   themeToLight: string;
+  switchLanguage: string;
+  license: string;
 }> = {
   ko: {
     notFoundTitle: '페이지를 찾을 수 없습니다 — linekit',
@@ -117,6 +119,8 @@ const STRINGS: Localized<{
     navLabel: '가이드 목차',
     themeToDark: '다크 모드로 전환',
     themeToLight: '라이트 모드로 전환',
+    switchLanguage: '언어 전환',
+    license: 'MIT 라이선스',
   },
   en: {
     notFoundTitle: 'Page not found — linekit',
@@ -129,17 +133,20 @@ const STRINGS: Localized<{
     navLabel: 'Guide contents',
     themeToDark: 'Switch to dark mode',
     themeToLight: 'Switch to light mode',
+    switchLanguage: 'Switch language',
+    license: 'MIT License',
   },
 };
 
 function LanguageToggle() {
   const { lang, setLang } = useLanguage();
+  const t = useStrings(STRINGS);
   return (
     <button
       type="button"
       className="g-lang-btn"
       onClick={() => setLang(lang === 'ko' ? 'en' : 'ko')}
-      aria-label="Switch language"
+      aria-label={t.switchLanguage}
     >
       {lang === 'ko' ? 'EN' : 'KO'}
     </button>
@@ -346,7 +353,7 @@ export default function App() {
         <footer className="g-footer">
           <span>LINEKIT — WHITE + RED</span>
           <span>
-            <a href="https://github.com/y8nju/linekit">GitHub</a> · MIT License
+            <a href="https://github.com/y8nju/linekit">GitHub</a> · {t.license}
           </span>
         </footer>
       </main>

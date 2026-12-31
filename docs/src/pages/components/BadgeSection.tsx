@@ -64,11 +64,18 @@ export function BadgeSection() {
           </div>
         </div>
       </Demo>
-      <Code>{`import { Badge } from 'linekit';
+      <Code>{{
+        ko: `import { Badge } from 'linekit';
 
 <Badge variant="double" marker numeric>REV-04</Badge>
 <Badge variant="dashed">검토 중</Badge>
-<Badge strikethrough>폐기</Badge>`}</Code>
+<Badge strikethrough>폐기</Badge>`,
+        en: `import { Badge } from 'linekit';
+
+<Badge variant="double" marker numeric>REV-04</Badge>
+<Badge variant="dashed">In review</Badge>
+<Badge strikethrough>Discarded</Badge>`,
+      }}</Code>
       <PropsTable rows={t.rows} />
     </Section>
   );

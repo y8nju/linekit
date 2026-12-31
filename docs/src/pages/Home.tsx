@@ -128,9 +128,11 @@ const STRINGS: Localized<{
   tileAccordionBody: string;
   tileBreadcrumbHome: string;
   tileBreadcrumbCurrent: string;
+  tileBreadcrumbAriaLabel: string;
   tileProgressLabel: string;
   tileSpinnerLabel: string;
   tileDrawerOpen: string;
+  tileDividerLabel: string;
   tileDrawerTitle: string;
   tileDrawerBody: string;
   tileDrawerCloseLabel: string;
@@ -143,15 +145,23 @@ const STRINGS: Localized<{
   tilePopoverBody: string;
   tileSliderLabel: string;
   tileAvatarName: string;
+  tileAvatarStatusLabel: string;
+  tileAvatarOverflowLabel: (count: number) => string;
   tileEmptyTitle: string;
   tileInputNumberLabel: string;
+  tileInputNumberDecrementLabel: string;
+  tileInputNumberIncrementLabel: string;
   tileRateLabel: string;
+  tileSegmentedLabel: string;
   tileSegmentedPlan: string;
   tileSegmentedSection: string;
   tileStatisticLabel: string;
+  tileStatisticDeltaAriaLabel: string;
   tileSteps: [string, string, string];
+  tileStepsAriaLabel: string;
   tileTagLabel: string;
   tileTimeline: [string, string];
+  tileTimelineAriaLabel: string;
   ctaTitle: string;
   ctaLead: string;
   ctaTokens: string;
@@ -255,9 +265,11 @@ const STRINGS: Localized<{
     tileAccordionBody: '모든 치수는 밀리미터 단위입니다.',
     tileBreadcrumbHome: '도면',
     tileBreadcrumbCurrent: 'A-101 평면도',
+    tileBreadcrumbAriaLabel: '이동 경로',
     tileProgressLabel: '검수 진행률',
     tileSpinnerLabel: '불러오는 중',
     tileDrawerOpen: '드로어 열기',
+    tileDividerLabel: '섹션',
     tileDrawerTitle: '도면 정보',
     tileDrawerBody: '측면에서 열리는 패널입니다.',
     tileDrawerCloseLabel: '닫기',
@@ -270,15 +282,23 @@ const STRINGS: Localized<{
     tilePopoverBody: '현재 리비전은 R3입니다.',
     tileSliderLabel: '선 굵기',
     tileAvatarName: '최윤주',
+    tileAvatarStatusLabel: '온라인',
+    tileAvatarOverflowLabel: (count) => `${count}명 더 있음`,
     tileEmptyTitle: '도면이 없습니다',
     tileInputNumberLabel: '수량',
+    tileInputNumberDecrementLabel: '값 감소',
+    tileInputNumberIncrementLabel: '값 증가',
     tileRateLabel: '검수 평점',
+    tileSegmentedLabel: '보기 방식',
     tileSegmentedPlan: '평면도',
     tileSegmentedSection: '단면도',
     tileStatisticLabel: '검수 완료',
+    tileStatisticDeltaAriaLabel: '증가 +12.4%',
     tileSteps: ['작성', '검수', '승인'],
+    tileStepsAriaLabel: '단계',
     tileTagLabel: '구조',
     tileTimeline: ['리비전 확정', '검수 요청'],
+    tileTimelineAriaLabel: '타임라인',
     ctaTitle: '선 하나로 시작하세요.',
     ctaLead: '설치부터 첫 컴포넌트까지, 시작하기 페이지에서 순서대로 안내합니다.',
     ctaTokens: '디자인 토큰',
@@ -382,9 +402,11 @@ const STRINGS: Localized<{
     tileAccordionBody: 'All dimensions are in millimeters.',
     tileBreadcrumbHome: 'Drawings',
     tileBreadcrumbCurrent: 'A-101 Floor plan',
+    tileBreadcrumbAriaLabel: 'Breadcrumb',
     tileProgressLabel: 'Review progress',
     tileSpinnerLabel: 'Loading',
     tileDrawerOpen: 'Open drawer',
+    tileDividerLabel: 'SECTION',
     tileDrawerTitle: 'Drawing info',
     tileDrawerBody: 'A panel that slides in from the side.',
     tileDrawerCloseLabel: 'Close',
@@ -397,15 +419,23 @@ const STRINGS: Localized<{
     tilePopoverBody: 'The current revision is R3.',
     tileSliderLabel: 'Line weight',
     tileAvatarName: 'Ada Lovelace',
+    tileAvatarStatusLabel: 'online',
+    tileAvatarOverflowLabel: (count) => `${count} more people`,
     tileEmptyTitle: 'No drawings yet',
     tileInputNumberLabel: 'Quantity',
+    tileInputNumberDecrementLabel: 'Decrease value',
+    tileInputNumberIncrementLabel: 'Increase value',
     tileRateLabel: 'Review rating',
+    tileSegmentedLabel: 'View mode',
     tileSegmentedPlan: 'Plan',
     tileSegmentedSection: 'Section',
     tileStatisticLabel: 'Reviews done',
+    tileStatisticDeltaAriaLabel: 'Increase +12.4%',
     tileSteps: ['Draft', 'Review', 'Approve'],
+    tileStepsAriaLabel: 'Steps',
     tileTagLabel: 'Structure',
     tileTimeline: ['Revision locked', 'Review requested'],
+    tileTimelineAriaLabel: 'Timeline',
     ctaTitle: 'Start with a single line.',
     ctaLead:
       'From installation to your first component, the Getting Started page walks you through it step by step.',
@@ -731,7 +761,7 @@ import { Button } from 'linekit';`}</Code>
 
           <Tile name="Divider" path="/components/divider" no="22">
             <div className="g-stack">
-              <Divider variant="default" spacing="none" label="SECTION" />
+              <Divider variant="default" spacing="none" label={t.tileDividerLabel} />
               <Divider variant="dashed" spacing="none" />
               <Divider variant="double" spacing="none" />
             </div>
@@ -753,6 +783,7 @@ import { Button } from 'linekit';`}</Code>
 
           <Tile name="Breadcrumb" path="/components/breadcrumb" no="25">
             <Breadcrumb
+              ariaLabel={t.tileBreadcrumbAriaLabel}
               items={[
                 { label: t.tileBreadcrumbHome, href: '#/' },
                 { label: t.tileBreadcrumbCurrent },
@@ -810,8 +841,8 @@ import { Button } from 'linekit';`}</Code>
           </Tile>
 
           <Tile name="Avatar" path="/components/avatar" no="32">
-            <AvatarGroup max={3}>
-              <Avatar name={t.tileAvatarName} status="online" />
+            <AvatarGroup max={3} overflowLabel={t.tileAvatarOverflowLabel}>
+              <Avatar name={t.tileAvatarName} status="online" statusLabel={t.tileAvatarStatusLabel} />
               <Avatar name="Kim Minjun" />
               <Avatar name="Lee Sara" variant="dashed" />
               <Avatar name="Park Jun" />
@@ -823,7 +854,7 @@ import { Button } from 'linekit';`}</Code>
           </Tile>
 
           <Tile name="InputNumber" path="/components/input-number" no="34">
-            <InputNumber label={t.tileInputNumberLabel} defaultValue={3} min={0} max={99} />
+            <InputNumber label={t.tileInputNumberLabel} defaultValue={3} min={0} max={99} decrementLabel={t.tileInputNumberDecrementLabel} incrementLabel={t.tileInputNumberIncrementLabel} />
           </Tile>
 
           <Tile name="Kbd" path="/components/kbd" no="35">
@@ -836,6 +867,7 @@ import { Button } from 'linekit';`}</Code>
 
           <Tile name="Segmented" path="/components/segmented" no="37">
             <Segmented
+              ariaLabel={t.tileSegmentedLabel}
               options={[
                 { label: t.tileSegmentedPlan, value: 'plan' },
                 { label: t.tileSegmentedSection, value: 'section' },
@@ -844,11 +876,12 @@ import { Button } from 'linekit';`}</Code>
           </Tile>
 
           <Tile name="Statistic" path="/components/statistic" no="38">
-            <Statistic label={t.tileStatisticLabel} value={1284} delta={12.4} deltaSuffix="%" />
+            <Statistic label={t.tileStatisticLabel} value={1284} delta={12.4} deltaSuffix="%" deltaAriaLabel={t.tileStatisticDeltaAriaLabel} />
           </Tile>
 
           <Tile name="Steps" path="/components/steps" no="39">
             <Steps
+              ariaLabel={t.tileStepsAriaLabel}
               current={1}
               items={t.tileSteps.map((title) => ({ title }))}
             />
@@ -860,6 +893,7 @@ import { Button } from 'linekit';`}</Code>
 
           <Tile name="Timeline" path="/components/timeline" no="41">
             <Timeline
+              ariaLabel={t.tileTimelineAriaLabel}
               items={[
                 { title: t.tileTimeline[0], status: 'finish' },
                 { title: t.tileTimeline[1], status: 'process' },

@@ -8,6 +8,8 @@ import { useStrings, type Localized } from '../../i18n';
 
 const STRINGS: Localized<{
   subtitle: string;
+  sizesLabel: string;
+  variantsLabel: string;
   lead: string;
   quantityLabel: string;
   quantityHelper: string;
@@ -26,6 +28,8 @@ const STRINGS: Localized<{
 }> = {
   ko: {
     subtitle: 'Component',
+    sizesLabel: '크기',
+    variantsLabel: '변형',
     lead: '− / + 스테퍼가 붙은 숫자 입력입니다. role="spinbutton" 텍스트 필드라 formatter/parser로 천 단위 구분 같은 표시를 만들 수 있고, aria-valuenow/min/max를 노출합니다. 빈 값은 null로 커밋되고, min/max 클램프와 재포맷은 blur 시점에 일어납니다.',
     quantityLabel: '수량',
     quantityHelper: '방향키 위/아래로 1씩, Shift와 함께 누르면 10씩 움직입니다.',
@@ -56,6 +60,8 @@ const STRINGS: Localized<{
   },
   en: {
     subtitle: '컴포넌트',
+    sizesLabel: 'Sizes',
+    variantsLabel: 'Variants',
     lead: 'A numeric field with − / + steppers. It is a role="spinbutton" text field, so formatter/parser can show grouped values, and it exposes aria-valuenow/min/max. Empty text commits null; clamping to min/max and reformatting happen on blur.',
     quantityLabel: 'Quantity',
     quantityHelper: 'ArrowUp/ArrowDown move by 1, or by 10 with Shift.',
@@ -77,7 +83,7 @@ const STRINGS: Localized<{
       ['formatter / parser', '(value) => string / (text) => number | null', '—', 'Display format and input parsing. A null parse reverts on blur'],
       ['label / helperText / error', 'ReactNode', '—', 'Label, helper text, and error. aria-invalid is set automatically when error is present'],
       ['controls', 'boolean', 'true', 'Show the − / + stepper buttons'],
-      ['decrementLabel / incrementLabel', 'string', "'값 감소' / '값 증가'", 'Accessible names of the stepper buttons'],
+      ['decrementLabel / incrementLabel', 'string', "'Decrease value' / 'Increase value'", 'Accessible names of the stepper buttons'],
       ['variant', "'default' | 'underline' | 'dashed'", "'default'", 'Frame line style'],
       ['size', "'sm' | 'md' | 'lg'", "'md'", 'Size'],
       ['disabled / readOnly', 'boolean', 'false', 'Disabled / read-only; the steppers lock too'],
@@ -148,7 +154,7 @@ export function InputNumberSection() {
           <InputNumber label={t.disabledLabel} defaultValue={10} disabled {...stepperLabels} />
           <InputNumber label={t.readOnlyLabel} defaultValue={10} readOnly {...stepperLabels} />
         </div>
-        <Divider variant="dashed" label="VARIANTS" />
+        <Divider variant="dashed" label={t.variantsLabel} />
         <div className="g-stack">
           {variants.map((variant) => (
             <InputNumber
@@ -160,7 +166,7 @@ export function InputNumberSection() {
             />
           ))}
         </div>
-        <Divider variant="dashed" label="SIZES" />
+        <Divider variant="dashed" label={t.sizesLabel} />
         <div className="g-stack">
           {sizes.map((size) => (
             <InputNumber
@@ -173,7 +179,8 @@ export function InputNumberSection() {
           ))}
         </div>
       </Demo>
-      <Code>{`import { InputNumber } from 'linekit';
+      <Code>{{
+        ko: `import { InputNumber } from 'linekit';
 
 const [quantity, setQuantity] = useState<number | null>(3);
 
@@ -190,7 +197,26 @@ const [quantity, setQuantity] = useState<number | null>(3);
   formatter={(value) => value.toLocaleString('en-US')}
   parser={(text) => Number(text.replace(/,/g, '')) || null}
 />
-<InputNumber label="비율" variant="underline" step={0.1} precision={2} />`}</Code>
+<InputNumber label="비율" variant="underline" step={0.1} precision={2} />`,
+        en: `import { InputNumber } from 'linekit';
+
+const [quantity, setQuantity] = useState<number | null>(3);
+
+<InputNumber
+  label="Quantity"
+  value={quantity}
+  onValueChange={setQuantity}
+  min={0}
+  max={99}
+/>
+<InputNumber
+  label="Amount"
+  step={1000}
+  formatter={(value) => value.toLocaleString('en-US')}
+  parser={(text) => Number(text.replace(/,/g, '')) || null}
+/>
+<InputNumber label="Ratio" variant="underline" step={0.1} precision={2} />`,
+      }}</Code>
       <PropsTable rows={t.props} note={t.note} />
     </Section>
   );

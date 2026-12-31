@@ -51,7 +51,7 @@ const STRINGS: Localized<{
       ['formatValue', '(percent, value, max) => string', '—', 'Formats the displayed value and aria-valuetext'],
       ['size', "'sm' | 'md' | 'lg'", "'md'", 'Track height'],
       ['variant', "'default' | 'dashed' | 'double'", "'default'", 'Line style of the track frame'],
-      ['ariaLabel', 'string', "'진행률'", 'Accessible name of the progressbar when no label is given'],
+      ['ariaLabel', 'string', "'Progress'", 'Accessible name of the progressbar when no label is given'],
     ],
   },
 };
@@ -85,12 +85,20 @@ export function ProgressSection() {
           <Progress indeterminate label={t.indeterminateLabel} ariaLabel={t.ariaLabel} />
         </div>
       </Demo>
-      <Code>{`import { Progress } from 'linekit';
+      <Code>{{
+        ko: `import { Progress } from 'linekit';
 
 <Progress value={40} label="도면 업로드" showValue />
 <Progress value={3} max={12} variant="dashed" size="sm" />
 <Progress variant="double" size="lg" value={value} />
-<Progress indeterminate label="처리 중" />`}</Code>
+<Progress indeterminate label="처리 중" />`,
+        en: `import { Progress } from 'linekit';
+
+<Progress value={40} label="Drawing upload" showValue />
+<Progress value={3} max={12} variant="dashed" size="sm" />
+<Progress variant="double" size="lg" value={value} />
+<Progress indeterminate label="Processing" />`,
+      }}</Code>
       <PropsTable rows={t.props} />
     </Section>
   );

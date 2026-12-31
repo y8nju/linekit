@@ -8,6 +8,8 @@ import { useStrings, type Localized } from '../../i18n';
 
 const STRINGS: Localized<{
   subtitle: string;
+  sizesLabel: string;
+  variantsLabel: string;
   lead: string;
   qualityLabel: string;
   qualityHelper: (value: number) => string;
@@ -23,6 +25,8 @@ const STRINGS: Localized<{
 }> = {
   ko: {
     subtitle: 'Component',
+    sizesLabel: '크기',
+    variantsLabel: '변형',
     lead: '별 대신 각진 사각 마크로 평점을 표시합니다. 선택된 마크는 채움이 아니라 해칭(사선 패턴)으로, 반쪽 마크는 왼쪽 절반만 해칭으로 표시됩니다. 전체가 하나의 role="slider"라 방향키로 1씩(allowHalf면 0.5씩), Home은 0, End는 최대값으로 움직입니다.',
     qualityLabel: '도면 품질',
     qualityHelper: (value) => `현재 ${value} / 5 — 같은 마크를 다시 누르면 0으로 지워집니다.`,
@@ -50,6 +54,8 @@ const STRINGS: Localized<{
   },
   en: {
     subtitle: '컴포넌트',
+    sizesLabel: 'Sizes',
+    variantsLabel: 'Variants',
     lead: 'A rating drawn as square line marks instead of stars. Chosen marks are hatched (diagonal line pattern), never filled, and a half mark hatches only its left half. The whole control is one role="slider": arrows move by 1 (0.5 with allowHalf), Home clears to 0, End jumps to the maximum.',
     qualityLabel: 'Drawing quality',
     qualityHelper: (value) => `Now ${value} / 5 — click the same mark again to clear to 0.`,
@@ -71,7 +77,7 @@ const STRINGS: Localized<{
       ['variant', "'default' | 'dashed' | 'double'", "'default'", 'Frame line of the empty marks'],
       ['size', "'sm' | 'md' | 'lg'", "'md'", 'Mark size'],
       ['readOnly / disabled', 'boolean', 'false', 'Read-only (still focusable) / disabled'],
-      ['ariaLabel', 'string', "'평점'", 'Accessible name of the slider when no label is given'],
+      ['ariaLabel', 'string', "'Rating'", 'Accessible name of the slider when no label is given'],
       ['formatValueText', '(value, count) => string', '`${value} / ${count}`', 'Formats aria-valuetext'],
     ],
   },
@@ -125,7 +131,7 @@ export function RateSection() {
             formatValueText={t.valueText}
           />
         </div>
-        <Divider variant="dashed" label="VARIANTS" />
+        <Divider variant="dashed" label={t.variantsLabel} />
         <div className="g-stack">
           {variants.map((variant) => (
             <Rate
@@ -138,7 +144,7 @@ export function RateSection() {
             />
           ))}
         </div>
-        <Divider variant="dashed" label="SIZES" />
+        <Divider variant="dashed" label={t.sizesLabel} />
         <div className="g-stack">
           {sizes.map((size) => (
             <Rate
@@ -151,13 +157,22 @@ export function RateSection() {
           ))}
         </div>
       </Demo>
-      <Code>{`import { Rate } from 'linekit';
+      <Code>{{
+        ko: `import { Rate } from 'linekit';
 
 const [quality, setQuality] = useState(3);
 
 <Rate label="도면 품질" value={quality} onValueChange={setQuality} />
 <Rate label="반쪽 허용" allowHalf defaultValue={2.5} />
-<Rate variant="double" size="lg" count={10} />`}</Code>
+<Rate variant="double" size="lg" count={10} />`,
+        en: `import { Rate } from 'linekit';
+
+const [quality, setQuality] = useState(3);
+
+<Rate label="Drawing quality" value={quality} onValueChange={setQuality} />
+<Rate label="Allow half" allowHalf defaultValue={2.5} />
+<Rate variant="double" size="lg" count={10} />`,
+      }}</Code>
       <PropsTable rows={t.props} note={t.note} />
     </Section>
   );

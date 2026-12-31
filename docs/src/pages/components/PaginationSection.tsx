@@ -47,8 +47,8 @@ const STRINGS: Localized<{
       ['siblingCount / boundaryCount', 'number', '1 / 1', 'Pages always shown beside the current page and at both ends'],
       ['size', "'sm' | 'md'", "'md'", 'Cell size'],
       ['disabled / showPrevNext', 'boolean', 'false / true', 'Disable everything; show prev/next buttons'],
-      ['prevLabel / nextLabel / ariaLabel', 'string', '이전/다음 페이지, 페이지 탐색', 'Accessible labels for prev/next buttons and the nav landmark'],
-      ['pageLabel', 'string | ((page: number) => string)', "(page) => `${page} 페이지`", 'aria-label for numbered page buttons; a string is a {page} template'],
+      ['prevLabel / nextLabel / ariaLabel', 'string', 'Previous page / Next page, Page navigation', 'Accessible labels for prev/next buttons and the nav landmark'],
+      ['pageLabel', 'string | ((page: number) => string)', "(page) => `Page ${page}`", 'aria-label for numbered page buttons; a string is a {page} template'],
     ],
   },
 };

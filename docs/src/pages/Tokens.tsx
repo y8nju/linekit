@@ -453,7 +453,8 @@ export function Tokens() {
           <p className="g-note">{t.contrastNote}</p>
         </div>
       </Demo>
-      <Code>{`import { LkTheme } from 'linekit';
+      <Code>{{
+        ko: `import { LkTheme } from 'linekit';
 
 // 앱 최상위를 감싸면 전역 적용 (hex 그대로 지정)
 <LkTheme accent="${hex}">
@@ -469,7 +470,25 @@ export function Tokens() {
 :root { --lk-accent-rgb: ${channels}; }
 
 // 다크에서만 밝힌 변형으로 교체
-[data-theme="dark"] { --lk-accent-rgb: ${channels}; }`}</Code>
+[data-theme="dark"] { --lk-accent-rgb: ${channels}; }`,
+        en: `import { LkTheme } from 'linekit';
+
+// Wrap the app root to apply it globally (pass hex as-is)
+<LkTheme accent="${hex}">
+  <App />
+</LkTheme>
+
+// Apply to one section only, combined with a dark canvas
+<LkTheme accent="${hex}" theme="dark">
+  ...
+</LkTheme>
+
+// Set it globally with CSS only (RGB channels)
+:root { --lk-accent-rgb: ${channels}; }
+
+// Swap in a brighter variant for dark mode only
+[data-theme="dark"] { --lk-accent-rgb: ${channels}; }`,
+      }}</Code>
       <h3 className="g-h3">{t.darkTitle}</h3>
       <p className="g-lead">{t.darkLead}</p>
       <Demo>
@@ -496,13 +515,22 @@ export function Tokens() {
           </Card>
         </div>
       </Demo>
-      <Code>{`<!-- 전역 다크 테마 -->
+      <Code>{{
+        ko: `<!-- 전역 다크 테마 -->
 <html data-theme="dark">
 
 {/* 컨테이너만 반전 (라이트 페이지 안의 다크 섹션, 반대도 가능) */}
 <section className="lk-theme" data-theme="dark">
   ...
-</section>`}</Code>
+</section>`,
+        en: `<!-- Global dark theme -->
+<html data-theme="dark">
+
+{/* Invert one container only (a dark section in a light page, or vice versa) */}
+<section className="lk-theme" data-theme="dark">
+  ...
+</section>`,
+      }}</Code>
       <p className="g-note">{t.note}</p>
     </Section>
   );

@@ -8,6 +8,8 @@ import { useStrings, type Localized } from '../../i18n';
 
 const STRINGS: Localized<{
   subtitle: string;
+  sizesLabel: string;
+  variantsLabel: string;
   lead: string;
   opacityLabel: string;
   opacityHelper: string;
@@ -21,6 +23,8 @@ const STRINGS: Localized<{
 }> = {
   ko: {
     subtitle: 'Component',
+    sizesLabel: '크기',
+    variantsLabel: '변형',
     lead: '네이티브 input[type="range"] 기반 슬라이더입니다. 키보드 조작(방향키·Home/End·PageUp/PageDown)과 slider 의미는 플랫폼이 제공합니다. 썸은 빈 사각, 트랙은 선이며, 지난 구간은 채움이 아니라 굵은 선·해칭으로 표시됩니다.',
     opacityLabel: '불투명도',
     opacityHelper: '방향키로 1씩, PageUp/PageDown으로 크게 움직입니다.',
@@ -43,6 +47,8 @@ const STRINGS: Localized<{
   },
   en: {
     subtitle: '컴포넌트',
+    sizesLabel: 'Sizes',
+    variantsLabel: 'Variants',
     lead: 'A slider built on a native input[type="range"], so keyboard support (arrows, Home/End, PageUp/PageDown) and slider semantics come from the platform. The thumb is an empty square and the track is a line; the elapsed portion is a heavier line or hatching, never a fill.',
     opacityLabel: 'Opacity',
     opacityHelper: 'Arrow keys move by 1; PageUp/PageDown move in larger steps.',
@@ -106,7 +112,7 @@ export function SliderSection() {
           />
           <Slider label={t.disabledLabel} defaultValue={30} showValue disabled />
         </div>
-        <Divider variant="dashed" label="VARIANTS" />
+        <Divider variant="dashed" label={t.variantsLabel} />
         <div className="g-stack">
           {variants.map((variant) => (
             <Slider
@@ -118,7 +124,7 @@ export function SliderSection() {
             />
           ))}
         </div>
-        <Divider variant="dashed" label="SIZES" />
+        <Divider variant="dashed" label={t.sizesLabel} />
         <div className="g-stack">
           {sizes.map((size) => (
             <Slider
@@ -130,7 +136,8 @@ export function SliderSection() {
           ))}
         </div>
       </Demo>
-      <Code>{`import { Slider } from 'linekit';
+      <Code>{{
+        ko: `import { Slider } from 'linekit';
 
 const [opacity, setOpacity] = useState(40);
 
@@ -141,7 +148,20 @@ const [opacity, setOpacity] = useState(40);
   showValue
   formatValue={(value) => \`\${value}%\`}
 />
-<Slider label="축척" variant="dashed" min={1} max={10} />`}</Code>
+<Slider label="축척" variant="dashed" min={1} max={10} />`,
+        en: `import { Slider } from 'linekit';
+
+const [opacity, setOpacity] = useState(40);
+
+<Slider
+  label="Opacity"
+  value={opacity}
+  onValueChange={setOpacity}
+  showValue
+  formatValue={(value) => \`\${value}%\`}
+/>
+<Slider label="Scale" variant="dashed" min={1} max={10} />`,
+      }}</Code>
       <PropsTable rows={t.props} note={t.note} />
     </Section>
   );

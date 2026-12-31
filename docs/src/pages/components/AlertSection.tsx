@@ -46,8 +46,8 @@ const STRINGS: Localized<{
       ['title / description', 'ReactNode', '—', 'Title and body. Falls back to children without a description'],
       ['icon', 'ReactNode', '—', 'Left icon slot (decorative, aria-hidden)'],
       ['dismissible / onClose', 'boolean / () => void', 'false', 'Show a close button; callback when closed'],
-      ['closeLabel', 'string', "'알림 닫기'", 'aria-label for the close button'],
-      ['role', "'alert' | 'status' | 'note'", 'variant 따라 자동', 'Live-region semantics. note is not announced'],
+      ['closeLabel', 'string', "'Dismiss alert'", 'aria-label for the close button'],
+      ['role', "'alert' | 'status' | 'note'", 'automatic by variant', 'Live-region semantics. note is not announced'],
     ],
   },
 };
@@ -96,12 +96,20 @@ export function AlertSection() {
           )}
         </div>
       </Demo>
-      <Code>{`import { Alert } from 'linekit';
+      <Code>{{
+        ko: `import { Alert } from 'linekit';
 
 <Alert title="공지" description="도면이 갱신되었습니다." />
 <Alert variant="double" title="긴급" dismissible onClose={...}>
   본문은 children으로도 넣을 수 있습니다.
-</Alert>`}</Code>
+</Alert>`,
+        en: `import { Alert } from 'linekit';
+
+<Alert title="Notice" description="The drawing has been updated." />
+<Alert variant="double" title="Urgent" dismissible onClose={...}>
+  The body can also be passed as children.
+</Alert>`,
+      }}</Code>
       <PropsTable rows={t.props} />
     </Section>
   );

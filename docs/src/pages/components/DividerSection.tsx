@@ -6,6 +6,7 @@ import { useStrings, type Localized } from '../../i18n';
 
 const STRINGS: Localized<{
   subtitle: string;
+  sectionLabel: string;
   lead: string;
   left: string;
   center: string;
@@ -14,6 +15,7 @@ const STRINGS: Localized<{
 }> = {
   ko: {
     subtitle: 'Component',
+    sectionLabel: '섹션 01',
     lead: '섹션을 나누는 선입니다. 인라인 라벨을 얹거나 세로 방향으로 쓸 수 있으며 role="separator"를 노출합니다.',
     left: '왼쪽',
     center: '가운데',
@@ -27,6 +29,7 @@ const STRINGS: Localized<{
   },
   en: {
     subtitle: '컴포넌트',
+    sectionLabel: 'SECTION 01',
     lead: 'A line that separates sections. It can carry an inline label or run vertically, and exposes role="separator".',
     left: 'Left',
     center: 'Center',
@@ -53,7 +56,7 @@ export function DividerSection() {
       <Demo>
         <div className="g-stack">
           <Divider variant="default" spacing="none" />
-          <Divider variant="dashed" spacing="none" label="SECTION 01" />
+          <Divider variant="dashed" spacing="none" label={t.sectionLabel} />
           <Divider variant="dotted" spacing="none" />
           <Divider variant="double" spacing="none" />
           <Divider variant="soft" spacing="none" />
@@ -66,10 +69,16 @@ export function DividerSection() {
           </div>
         </div>
       </Demo>
-      <Code>{`import { Divider } from 'linekit';
+      <Code>{{
+        ko: `import { Divider } from 'linekit';
+
+<Divider variant="dashed" label="섹션 01" />
+<Divider orientation="vertical" spacing="sm" />`,
+        en: `import { Divider } from 'linekit';
 
 <Divider variant="dashed" label="SECTION 01" />
-<Divider orientation="vertical" spacing="sm" />`}</Code>
+<Divider orientation="vertical" spacing="sm" />`,
+      }}</Code>
       <PropsTable rows={t.props} />
     </Section>
   );

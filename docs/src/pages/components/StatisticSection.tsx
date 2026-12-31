@@ -14,6 +14,7 @@ const STRINGS: Localized<{
   people: string;
   vsPrevMonth: string;
   vsPrevWeek: string;
+  deltaAriaLabel: (direction: string, value: string) => string;
   props: PropRow[];
 }> = {
   ko: {
@@ -28,6 +29,7 @@ const STRINGS: Localized<{
     people: '명',
     vsPrevMonth: '전월 대비',
     vsPrevWeek: '전주 대비',
+    deltaAriaLabel: (direction, value) => `${direction === 'up' ? '증가' : direction === 'down' ? '감소' : '변화 없음'} ${value}`,
     props: [
       ['label', 'ReactNode', '—', '값 위의 모노 대문자 라벨'],
       ['value', 'number | string', '필수', '수치. 숫자는 천 단위 구분 + tabular-nums, 문자열은 그대로 표시'],
@@ -58,6 +60,7 @@ const STRINGS: Localized<{
     people: 'people',
     vsPrevMonth: 'vs prev. month',
     vsPrevWeek: 'vs prev. week',
+    deltaAriaLabel: (direction, value) => `${direction === 'up' ? 'Increase' : direction === 'down' ? 'Decrease' : 'No change'} ${value}`,
     props: [
       ['label', 'ReactNode', '—', 'Mono uppercase label above the value'],
       ['value', 'number | string', 'required', 'The figure. Numbers are grouped with tabular numerals; strings render as given'],
@@ -69,7 +72,7 @@ const STRINGS: Localized<{
       ['deltaPrecision / deltaSuffix', 'number / ReactNode', 'precision / —', 'Fraction digits and unit for the delta (e.g. %)'],
       ['deltaLabel', 'ReactNode', '—', 'Caption beside the delta (e.g. vs prev. month)'],
       ['deltaDirection', "'up' | 'down' | 'flat'", 'sign of delta', 'Force the arrow/underline direction'],
-      ['deltaAriaLabel', 'string', "'증가/감소/변화 없음 …'", 'Accessible name of the delta'],
+      ['deltaAriaLabel', 'string', "'Increase / decrease / no change …'", 'Accessible name of the delta'],
       ['description', 'ReactNode', '—', 'Footnote under the delta row'],
       ['size', "'sm' | 'md' | 'lg'", "'md'", 'Value type size'],
       ['variant', "'default' | 'boxed' | 'dashed' | 'double'", "'default'", 'Frame line style; default is a single top rule'],
@@ -99,6 +102,7 @@ export function StatisticSection() {
               deltaPrecision={1}
               deltaSuffix="%"
               deltaLabel={t.vsPrevMonth}
+              deltaAriaLabel={t.deltaAriaLabel('up', '+12.4%')}
             />
             <Statistic
               label={t.orders}
@@ -108,6 +112,7 @@ export function StatisticSection() {
               deltaPrecision={1}
               deltaSuffix="%"
               deltaLabel={t.vsPrevMonth}
+              deltaAriaLabel={t.deltaAriaLabel('down', '-3.2%')}
             />
             <Statistic
               label={t.conversion}
@@ -118,6 +123,7 @@ export function StatisticSection() {
               deltaPrecision={1}
               deltaSuffix="%p"
               deltaLabel={t.vsPrevWeek}
+              deltaAriaLabel={t.deltaAriaLabel('flat', '0.0%p')}
             />
             <Statistic
               label={t.visitors}
@@ -125,6 +131,7 @@ export function StatisticSection() {
               suffix={t.people}
               delta={1204}
               deltaLabel={t.vsPrevWeek}
+              deltaAriaLabel={t.deltaAriaLabel('up', '+1,204')}
               variant="boxed"
             />
           </div>
@@ -134,13 +141,22 @@ export function StatisticSection() {
           </div>
         </div>
       </Demo>
-      <Code>{`import { Statistic } from 'linekit';
+      <Code>{{
+        ko: `import { Statistic } from 'linekit';
 
 <Statistic label="월 매출" value={12845000} suffix="원"
   delta={12.4} deltaPrecision={1} deltaSuffix="%" deltaLabel="전월 대비" />
 <Statistic label="주문 수" value={3421} suffix="건" delta={-3.2} deltaSuffix="%" />
 <Statistic label="전환율" value={4.27} precision={2} suffix="%" delta={0} deltaSuffix="%p" />
-<Statistic label="방문자" value={98240} suffix="명" variant="boxed" />`}</Code>
+<Statistic label="방문자" value={98240} suffix="명" variant="boxed" />`,
+        en: `import { Statistic } from 'linekit';
+
+<Statistic label="Monthly revenue" value={12845000} suffix="KRW"
+  delta={12.4} deltaPrecision={1} deltaSuffix="%" deltaLabel="vs prev. month" />
+<Statistic label="Orders" value={3421} suffix="orders" delta={-3.2} deltaSuffix="%" />
+<Statistic label="Conversion" value={4.27} precision={2} suffix="%" delta={0} deltaSuffix="%p" />
+<Statistic label="Visitors" value={98240} suffix="people" variant="boxed" />`,
+      }}</Code>
       <PropsTable rows={t.props} />
     </Section>
   );

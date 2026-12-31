@@ -87,8 +87,8 @@ const STRINGS: Localized<{
       ['TableRow muted / dashed', 'boolean', 'false', 'Faded row / dashed separator row'],
       ['TableHead·Cell align', "'left' | 'center' | 'right'", "'left'", 'Cell alignment'],
       ['TableHead·Cell numeric', 'boolean', 'false', 'tabular-nums number alignment'],
-      ['TableEmpty colSpan', 'number (필수)', '—', 'Empty-state row. Pass children to localize the text (default "표시할 항목이 없습니다.")'],
-      ['슬롯', 'TableHeader / TableBody / TableFooter / TableCaption', '—', 'Plain semantic table structure'],
+      ['TableEmpty colSpan', 'number (required)', '—', 'Empty-state row. Pass children to localize the text (default "No items to display.")'],
+      ['Slots', 'TableHeader / TableBody / TableFooter / TableCaption', '—', 'Plain semantic table structure'],
     ],
   },
 };
@@ -161,7 +161,8 @@ export function TableSection() {
           </Table>
         </div>
       </Demo>
-      <Code>{`import {
+      <Code>{{
+        ko: `import {
   Table, TableHeader, TableBody, TableRow,
   TableHead, TableCell, TableEmpty,
 } from 'linekit';
@@ -179,7 +180,27 @@ export function TableSection() {
       <TableCell align="right" numeric>840.5</TableCell>
     </TableRow>
   </TableBody>
-</Table>`}</Code>
+</Table>`,
+        en: `import {
+  Table, TableHeader, TableBody, TableRow,
+  TableHead, TableCell, TableEmpty,
+} from 'linekit';
+
+<Table grid>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Item</TableHead>
+      <TableHead align="right">Dimension (MM)</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow dashed>
+      <TableCell>Inner partition</TableCell>
+      <TableCell align="right" numeric>840.5</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>`,
+      }}</Code>
       <PropsTable rows={t.props} />
     </Section>
   );

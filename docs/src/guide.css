@@ -330,6 +330,10 @@ body {
   letter-spacing: 0.14em;
 }
 
+:lang(ko) .g-demo::before {
+  content: '실시간 데모';
+}
+
 .g-row {
   display: flex;
   flex-wrap: wrap;

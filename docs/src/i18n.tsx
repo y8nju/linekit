@@ -15,6 +15,11 @@ export type Localized<T> = Record<Lang, T>;
 
 const STORAGE_KEY = 'linekit-guide-lang';
 
+const META_DESCRIPTIONS: Localized<string> = {
+  ko: 'linekit — 화이트 배경 위에 레드 직선·점선·이중선·각진 박스만으로 구성하는 두 컬러 React 컴포넌트 라이브러리 가이드',
+  en: 'linekit — a two-color React component library guide built only from red straight, dashed, and double lines and sharp boxes on white',
+};
+
 function initialLang(): Lang {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
@@ -40,6 +45,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute('content', META_DESCRIPTIONS[lang]);
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);
     } catch {

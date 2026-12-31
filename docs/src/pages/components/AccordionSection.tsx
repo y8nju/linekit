@@ -99,7 +99,8 @@ export function AccordionSection() {
           </Accordion>
         </div>
       </Demo>
-      <Code>{`import { Accordion, AccordionItem } from 'linekit';
+      <Code>{{
+        ko: `import { Accordion, AccordionItem } from 'linekit';
 
 <Accordion type="single" collapsible defaultValue="drawing">
   <AccordionItem value="drawing" title="도면 정보">
@@ -112,7 +113,22 @@ export function AccordionSection() {
 
 <Accordion type="multiple" variant="dashed" value={open} onValueChange={setOpen}>
   ...
-</Accordion>`}</Code>
+</Accordion>`,
+        en: `import { Accordion, AccordionItem } from 'linekit';
+
+<Accordion type="single" collapsible defaultValue="drawing">
+  <AccordionItem value="drawing" title="Drawing info">
+    Scale 1:100, with the north direction and grid baselines shown.
+  </AccordionItem>
+  <AccordionItem value="material" title="Material schedule" disabled>
+    Structural and finish material specs are listed here.
+  </AccordionItem>
+</Accordion>
+
+<Accordion type="multiple" variant="dashed" value={open} onValueChange={setOpen}>
+  ...
+</Accordion>`,
+      }}</Code>
       <PropsTable rows={t.props} />
     </Section>
   );

@@ -68,7 +68,8 @@ export function BreadcrumbSection() {
           <Breadcrumb items={items} separator=">" ariaLabel={t.ariaLabel} />
         </div>
       </Demo>
-      <Code>{`import { Breadcrumb } from 'linekit';
+      <Code>{{
+        ko: `import { Breadcrumb } from 'linekit';
 
 <Breadcrumb
   items={[
@@ -78,7 +79,19 @@ export function BreadcrumbSection() {
     { label: '평면도' },
   ]}
 />
-<Breadcrumb items={items} separator=">" ariaLabel="breadcrumb" />`}</Code>
+<Breadcrumb items={items} separator=">" ariaLabel="breadcrumb" />`,
+        en: `import { Breadcrumb } from 'linekit';
+
+<Breadcrumb
+  items={[
+    { label: 'Home', href: '/' },
+    { label: 'Projects', href: '/projects' },
+    { label: 'Drawings', onClick: () => navigate('/drawings') },
+    { label: 'Floor plan' },
+  ]}
+/>
+<Breadcrumb items={items} separator=">" ariaLabel="breadcrumb" />`,
+      }}</Code>
       <PropsTable rows={t.props} />
     </Section>
   );

@@ -107,10 +107,11 @@ export function TextareaSection() {
             error={t.errorMessage}
             rows={3}
           />
-          <Textarea label={t.disabledLabel} placeholder="disabled" disabled rows={3} />
+          <Textarea label={t.disabledLabel} placeholder={t.disabledLabel} disabled rows={3} />
         </div>
       </Demo>
-      <Code>{`import { Textarea } from 'linekit';
+      <Code>{{
+        ko: `import { Textarea } from 'linekit';
 
 <Textarea
   label="검수 메모"
@@ -118,7 +119,17 @@ export function TextareaSection() {
   helperText="도면 번호를 포함해 입력하세요."
   rows={4}
 />
-<Textarea label="설명" autoResize maxRows={6} />`}</Code>
+<Textarea label="설명" autoResize maxRows={6} />`,
+        en: `import { Textarea } from 'linekit';
+
+<Textarea
+  label="Inspection memo"
+  placeholder="e.g. Recheck the grid A dimension"
+  helperText="Include the drawing number."
+  rows={4}
+/>
+<Textarea label="Description" autoResize maxRows={6} />`,
+      }}</Code>
       <PropsTable rows={t.rows} />
     </Section>
   );

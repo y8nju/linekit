@@ -91,12 +91,20 @@ export function GettingStarted() {
 
       <h3 className="g-h3">{t.stylesTitle}</h3>
       <p className="g-lead">{t.stylesLead}</p>
-      <Code title="main.tsx">{`import 'linekit/styles.css'; // 토큰 + base + 컴포넌트 전체
+      <Code title="main.tsx">{{
+        ko: `import 'linekit/styles.css'; // 토큰 + base + 컴포넌트 전체
 
 // 또는 분리해서:
 import 'linekit/tokens.css';     // CSS 변수 토큰 + .lk-box / .lk-rule 유틸리티
 import 'linekit/base.css';       // (선택) 전역 문서 기본값
-import 'linekit/components.css'; // 컴포넌트 스타일 (.lk-*)`}</Code>
+import 'linekit/components.css'; // 컴포넌트 스타일 (.lk-*)`,
+        en: `import 'linekit/styles.css'; // tokens + base + all components
+
+// Or import them separately:
+import 'linekit/tokens.css';     // CSS variable tokens + .lk-box / .lk-rule utilities
+import 'linekit/base.css';       // (optional) global document defaults
+import 'linekit/components.css'; // component styles (.lk-*)`,
+      }}</Code>
 
       <h3 className="g-h3">{t.firstTitle}</h3>
       <Demo>
@@ -108,7 +116,8 @@ import 'linekit/components.css'; // 컴포넌트 스타일 (.lk-*)`}</Code>
           </Badge>
         </div>
       </Demo>
-      <Code>{`import { Badge, Button } from 'linekit';
+      <Code>{{
+        ko: `import { Badge, Button } from 'linekit';
 import 'linekit/styles.css';
 
 export function Toolbar() {
@@ -119,7 +128,20 @@ export function Toolbar() {
       <Badge variant="double" marker numeric>REV-04</Badge>
     </div>
   );
-}`}</Code>
+}`,
+        en: `import { Badge, Button } from 'linekit';
+import 'linekit/styles.css';
+
+export function Toolbar() {
+  return (
+    <div>
+      <Button>Save</Button>
+      <Button variant="dashed">Save draft</Button>
+      <Badge variant="double" marker numeric>REV-04</Badge>
+    </div>
+  );
+}`,
+      }}</Code>
       <p className="g-note">{t.note}</p>
     </Section>
   );

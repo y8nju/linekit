@@ -45,7 +45,7 @@ const STRINGS: Localized<{
     smallTitle: 'No comments yet.',
     props: [
       ['icon', 'ReactNode | null', 'Dashed square frame', 'Icon slot above the title. null hides it; decorative (aria-hidden)'],
-      ['title', 'ReactNode | null', "'표시할 항목이 없습니다.'", 'Heading line. null renders no title'],
+      ['title', 'ReactNode | null', "'No items to display.'", 'Heading line. null renders no title'],
       ['description', 'ReactNode', '—', 'Supporting text under the title; children is used when omitted'],
       ['action', 'ReactNode', '—', 'Action slot under the description, e.g. a Button'],
       ['variant', "'default' | 'dashed'", "'default'", 'Line style of the frame'],
@@ -81,7 +81,8 @@ export function EmptySection() {
           </div>
         </div>
       </Demo>
-      <Code>{`import { Button, Empty } from 'linekit';
+      <Code>{{
+        ko: `import { Button, Empty } from 'linekit';
 
 <Empty
   title="표시할 항목이 없습니다."
@@ -89,7 +90,17 @@ export function EmptySection() {
   action={<Button variant="dashed" size="sm">새 도면 추가</Button>}
 />
 <Empty variant="dashed" title="검색 결과가 없습니다." />
-<Empty size="sm" title="댓글이 없습니다." />`}</Code>
+<Empty size="sm" title="댓글이 없습니다." />`,
+        en: `import { Button, Empty } from 'linekit';
+
+<Empty
+  title="No items to display."
+  description="No drawings match the conditions."
+  action={<Button variant="dashed" size="sm">Add a drawing</Button>}
+/>
+<Empty variant="dashed" title="No search results." />
+<Empty size="sm" title="No comments." />`,
+      }}</Code>
       <PropsTable rows={t.props} />
     </Section>
   );

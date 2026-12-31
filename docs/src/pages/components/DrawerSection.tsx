@@ -61,7 +61,7 @@ const STRINGS: Localized<{
       ['showCloseButton', 'boolean', 'true', 'Show the close button'],
       ['closeOnOverlayClick / closeOnEscape', 'boolean', 'true', 'Allow closing via overlay click / Esc'],
       ['disableClose', 'boolean', 'false', 'Disable every close path'],
-      ['closeLabel', 'string', "'닫기'", 'aria-label for the close button'],
+      ['closeLabel', 'string', "'Close'", 'aria-label for the close button'],
     ],
   },
 };
@@ -112,7 +112,8 @@ export function DrawerSection() {
       >
         <p style={{ margin: 0 }}>{t.drawerBody}</p>
       </Drawer>
-      <Code>{`import { Drawer, Button } from 'linekit';
+      <Code>{{
+        ko: `import { Drawer, Button } from 'linekit';
 
 const [open, setOpen] = useState(false);
 
@@ -127,7 +128,24 @@ const [open, setOpen] = useState(false);
   footer={<Button onClick={() => setOpen(false)}>적용</Button>}
 >
   본문 내용
-</Drawer>`}</Code>
+</Drawer>`,
+        en: `import { Drawer, Button } from 'linekit';
+
+const [open, setOpen] = useState(false);
+
+<Button onClick={() => setOpen(true)}>Open</Button>
+<Drawer
+  open={open}
+  onClose={() => setOpen(false)}
+  side="right"
+  size="md"
+  title="Filters"
+  description="Choose conditions and apply them."
+  footer={<Button onClick={() => setOpen(false)}>Apply</Button>}
+>
+  Body content
+</Drawer>`,
+      }}</Code>
       <PropsTable rows={t.props} />
     </Section>
   );

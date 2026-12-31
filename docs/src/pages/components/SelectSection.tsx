@@ -133,10 +133,11 @@ export function SelectSection() {
             placeholder={t.choosePlaceholder}
             options={[{ value: '1', label: t.option1 }]}
           />
-          <Select label={t.disabledLabel} disabled placeholder="disabled" options={[]} />
+          <Select label={t.disabledLabel} disabled placeholder={t.disabledLabel} options={[]} />
         </div>
       </Demo>
-      <Code>{`import { Select } from 'linekit';
+      <Code>{{
+        ko: `import { Select } from 'linekit';
 
 <Select
   label="도면 선택"
@@ -145,7 +146,18 @@ export function SelectSection() {
     { label: '건축', options: [{ value: 'a101', label: 'A-101 평면도' }] },
     { value: 'etc', label: '기타' },
   ]}
-/>`}</Code>
+/>`,
+        en: `import { Select } from 'linekit';
+
+<Select
+  label="Select a drawing"
+  placeholder="Choose a drawing"
+  options={[
+    { label: 'Architecture', options: [{ value: 'a101', label: 'A-101 Floor plan' }] },
+    { value: 'etc', label: 'Other' },
+  ]}
+/>`,
+      }}</Code>
       <PropsTable rows={t.rows} />
     </Section>
   );

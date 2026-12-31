@@ -88,7 +88,8 @@ export function CardSection() {
           </Card>
         </div>
       </Demo>
-      <Code>{`import {
+      <Code>{{
+        ko: `import {
   Card, CardHeader, CardEyebrow, CardTitle,
   CardDescription, CardContent, CardFooter,
 } from 'linekit';
@@ -104,7 +105,25 @@ export function CardSection() {
     <CardDescription>설명 텍스트</CardDescription>
   </CardContent>
   <CardFooter>…</CardFooter>
-</Card>`}</Code>
+</Card>`,
+        en: `import {
+  Card, CardHeader, CardEyebrow, CardTitle,
+  CardDescription, CardContent, CardFooter,
+} from 'linekit';
+
+<Card variant="strong">
+  <CardHeader>
+    <div>
+      <CardEyebrow>SHEET 01</CardEyebrow>
+      <CardTitle>Drawing specification</CardTitle>
+    </div>
+  </CardHeader>
+  <CardContent>
+    <CardDescription>Description text</CardDescription>
+  </CardContent>
+  <CardFooter>…</CardFooter>
+</Card>`,
+      }}</Code>
       <PropsTable rows={t.rows} />
     </Section>
   );

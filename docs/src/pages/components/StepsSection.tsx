@@ -70,7 +70,7 @@ const STRINGS: Localized<{
       ['size', "'sm' | 'md'", "'md'", 'Marker and title size'],
       ['variant', "'default' | 'boxed'", "'default'", 'Default connects markers with a line; boxed frames each step by status line style'],
       ['onChange', '(current: number) => void', '—', 'Makes each step a button and reports the clicked index; disabled steps cannot be selected'],
-      ['ariaLabel', 'string', "'단계'", 'Accessible name of the list'],
+      ['ariaLabel', 'string', "'Steps'", 'Accessible name of the list'],
     ],
   },
 };
@@ -108,12 +108,13 @@ export function StepsSection() {
               {t.next}
             </Button>
           </div>
-          <Steps items={t.reviewSteps} current={1} orientation="vertical" size="sm" />
-          <Steps items={t.orderSteps} current={2} variant="boxed" />
-          <Steps items={t.reviewSteps} current={1} status="error" />
+          <Steps items={t.reviewSteps} current={1} orientation="vertical" size="sm" ariaLabel={t.ariaLabel} />
+          <Steps items={t.orderSteps} current={2} variant="boxed" ariaLabel={t.ariaLabel} />
+          <Steps items={t.reviewSteps} current={1} status="error" ariaLabel={t.ariaLabel} />
         </div>
       </Demo>
-      <Code>{`import { Steps } from 'linekit';
+      <Code>{{
+        ko: `import { Steps } from 'linekit';
 
 const items = [
   { title: '장바구니', description: '담은 상품 확인' },
@@ -125,7 +126,21 @@ const items = [
 <Steps items={items} current={current} onChange={setCurrent} />
 <Steps items={items} current={1} orientation="vertical" size="sm" />
 <Steps items={items} current={2} variant="boxed" />
-<Steps items={items} current={1} status="error" />`}</Code>
+<Steps items={items} current={1} status="error" />`,
+        en: `import { Steps } from 'linekit';
+
+const items = [
+  { title: 'Cart', description: 'Review selected items' },
+  { title: 'Shipping', description: 'Address and contact details' },
+  { title: 'Payment', description: 'Choose a payment method' },
+  { title: 'Done', description: 'Confirm the order' },
+];
+
+<Steps items={items} current={current} onChange={setCurrent} />
+<Steps items={items} current={1} orientation="vertical" size="sm" />
+<Steps items={items} current={2} variant="boxed" />
+<Steps items={items} current={1} status="error" />`,
+      }}</Code>
       <PropsTable rows={t.props} />
     </Section>
   );

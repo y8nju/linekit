@@ -78,11 +78,18 @@ export function TooltipSection() {
           <p className="g-note">{t.note}</p>
         </div>
       </Demo>
-      <Code>{`import { Button, Tooltip } from 'linekit';
+      <Code>{{
+        ko: `import { Button, Tooltip } from 'linekit';
 
 <Tooltip content="저장 (Ctrl+S)" placement="top" delay={300}>
   <Button>저장</Button>
-</Tooltip>`}</Code>
+</Tooltip>`,
+        en: `import { Button, Tooltip } from 'linekit';
+
+<Tooltip content="Save (Ctrl+S)" placement="top" delay={300}>
+  <Button>Save</Button>
+</Tooltip>`,
+      }}</Code>
       <PropsTable rows={t.props} />
     </Section>
   );

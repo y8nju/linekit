@@ -47,7 +47,7 @@ const STRINGS: Localized<{
       ['icon', 'ReactNode', '—', 'Leading slot; decorative (aria-hidden)'],
       ['closable', 'boolean', 'true when onClose is given', 'Show the close button'],
       ['onClose', '(event) => void', '—', 'Called when the close button is pressed; the tag does not hide itself'],
-      ['closeLabel', 'string', "'{label} 태그 닫기'", 'Accessible name of the close button; pass a localized string'],
+      ['closeLabel', 'string', "'Close {label} tag'", 'Accessible name of the close button; pass a localized string'],
       ['checkable', 'boolean', 'true when a checked prop is given', 'Turn the label into an aria-pressed toggle button'],
       ['checked / defaultChecked', 'boolean', '— / false', 'Controlled / uncontrolled checked state'],
       ['onCheckedChange', '(checked) => void', '—', 'Called when the checked state changes'],
@@ -126,7 +126,8 @@ export function TagSection() {
           </div>
         </div>
       </Demo>
-      <Code>{`import { Tag } from 'linekit';
+      <Code>{{
+        ko: `import { Tag } from 'linekit';
 
 <Tag closable closeLabel="평면도 태그 닫기" onClose={() => remove('평면도')}>
   평면도
@@ -134,7 +135,17 @@ export function TagSection() {
 <Tag checkable checked={checked} onCheckedChange={setChecked}>
   구조
 </Tag>
-<Tag variant="dashed" size="sm">검토 중</Tag>`}</Code>
+<Tag variant="dashed" size="sm">검토 중</Tag>`,
+        en: `import { Tag } from 'linekit';
+
+<Tag closable closeLabel="Close Floor plan tag" onClose={() => remove('Floor plan')}>
+  Floor plan
+</Tag>
+<Tag checkable checked={checked} onCheckedChange={setChecked}>
+  Structure
+</Tag>
+<Tag variant="dashed" size="sm">In review</Tag>`,
+      }}</Code>
       <PropsTable rows={t.props} />
     </Section>
   );

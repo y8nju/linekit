@@ -61,7 +61,7 @@ const STRINGS: Localized<{
       ['reverse', 'boolean', 'false', 'Show items in reverse order without mutating the array'],
       ['size', "'sm' | 'md'", "'md'", 'Marker and title size'],
       ['variant', "'default' | 'boxed'", "'default'", 'Boxed frames each entry by its status line style'],
-      ['ariaLabel', 'string', "'타임라인'", 'Accessible name of the list'],
+      ['ariaLabel', 'string', "'Timeline'", 'Accessible name of the list'],
     ],
   },
 };
@@ -74,10 +74,11 @@ export function TimelineSection() {
         <div className="g-stack">
           <Timeline items={t.history} ariaLabel={t.ariaLabel} />
           <Timeline items={t.history} mode="alternate" ariaLabel={t.ariaLabel} />
-          <Timeline items={t.release} variant="boxed" reverse size="sm" />
+          <Timeline items={t.release} variant="boxed" reverse size="sm" ariaLabel={t.ariaLabel} />
         </div>
       </Demo>
-      <Code>{`import { Timeline } from 'linekit';
+      <Code>{{
+        ko: `import { Timeline } from 'linekit';
 
 const items = [
   { time: '2026-12-01', title: '도면 접수', status: 'finish' },
@@ -87,7 +88,19 @@ const items = [
 
 <Timeline items={items} />
 <Timeline items={items} mode="alternate" />
-<Timeline items={items} variant="boxed" reverse size="sm" />`}</Code>
+<Timeline items={items} variant="boxed" reverse size="sm" />`,
+        en: `import { Timeline } from 'linekit';
+
+const items = [
+  { time: '2026-12-01', title: 'Drawing received', status: 'finish' },
+  { time: '2026-12-20', title: 'Under construction', description: 'Frame progress 60%', status: 'process' },
+  { time: '2027-01-15', title: 'Completion inspection', status: 'wait' },
+];
+
+<Timeline items={items} />
+<Timeline items={items} mode="alternate" />
+<Timeline items={items} variant="boxed" reverse size="sm" />`,
+      }}</Code>
       <PropsTable rows={t.props} />
     </Section>
   );
