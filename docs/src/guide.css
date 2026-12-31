@@ -418,3 +418,41 @@ body {
     scroll-margin-top: 76px;
   }
 }
+
+/* Prev/next page navigation (routed guide) */
+.g-page-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 40px;
+}
+
+.g-page-nav-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid var(--lk-line);
+  padding: 10px 16px;
+  text-decoration: none;
+  font-weight: 700;
+  min-width: 160px;
+}
+
+.g-page-nav-link.is-next {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.g-page-nav-link:hover {
+  outline: 1px dashed var(--lk-line);
+  outline-offset: 3px;
+}
+
+.g-page-nav-dir {
+  font-family: var(--lk-font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lk-text-muted);
+}
