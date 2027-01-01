@@ -109,7 +109,7 @@ const STRINGS: Localized<{
   license: string;
 }> = {
   ko: {
-    notFoundTitle: '페이지를 찾을 수 없습니다 — linekit',
+    notFoundTitle: 'linekit - 페이지를 찾을 수 없습니다',
     pageNavLabel: '이전/다음 페이지',
     prev: '← 이전',
     next: '다음 →',
@@ -123,7 +123,7 @@ const STRINGS: Localized<{
     license: 'MIT 라이선스',
   },
   en: {
-    notFoundTitle: 'Page not found — linekit',
+    notFoundTitle: 'linekit - Page not found',
     pageNavLabel: 'Previous / next page',
     prev: '← Previous',
     next: 'Next →',

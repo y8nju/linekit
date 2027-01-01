@@ -18,7 +18,7 @@ const component = (id: string, label: string): GuideRoute => ({
   path: `/components/${id}`,
   id,
   label: { ko: label, en: label },
-  title: { ko: `${label} — linekit`, en: `${label} — linekit` },
+  title: { ko: `linekit - ${label}`, en: `linekit - ${label}` },
 });
 
 export const NAV: GuideGroup[] = [
@@ -30,33 +30,33 @@ export const NAV: GuideGroup[] = [
         id: 'home',
         label: { ko: '홈', en: 'Home' },
         title: {
-          ko: 'linekit — 화이트 + 레드 선 디자인 시스템',
-          en: 'linekit — White + Red Line Design System',
+          ko: 'linekit - 화이트 + 레드 선 디자인 시스템',
+          en: 'linekit - White + Red Line Design System',
         },
       },
       {
         path: '/getting-started',
         id: 'getting-started',
         label: { ko: '시작하기', en: 'Getting Started' },
-        title: { ko: '시작하기 — linekit', en: 'Getting Started — linekit' },
+        title: { ko: 'linekit - 시작하기', en: 'linekit - Getting Started' },
       },
       {
         path: '/principles',
         id: 'principles',
         label: { ko: '디자인 원칙', en: 'Design Principles' },
-        title: { ko: '디자인 원칙 — linekit', en: 'Design Principles — linekit' },
+        title: { ko: 'linekit - 디자인 원칙', en: 'linekit - Design Principles' },
       },
       {
         path: '/tokens',
         id: 'tokens',
         label: { ko: '디자인 토큰', en: 'Design Tokens' },
-        title: { ko: '디자인 토큰 — linekit', en: 'Design Tokens — linekit' },
+        title: { ko: 'linekit - 디자인 토큰', en: 'linekit - Design Tokens' },
       },
       {
         path: '/accessibility',
         id: 'accessibility',
         label: { ko: '접근성', en: 'Accessibility' },
-        title: { ko: '접근성 — linekit', en: 'Accessibility — linekit' },
+        title: { ko: 'linekit - 접근성', en: 'linekit - Accessibility' },
       },
     ],
   },
