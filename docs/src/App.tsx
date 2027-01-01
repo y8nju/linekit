@@ -18,6 +18,13 @@ import { Principles } from './pages/Principles';
 import { Tokens } from './pages/Tokens';
 import { Accessibility } from './pages/Accessibility';
 import { NotFound } from './pages/NotFound';
+import { ExamplesIndex } from './pages/examples/ExamplesIndex';
+import { DashboardExample } from './pages/examples/DashboardExample';
+import { LoginExample } from './pages/examples/LoginExample';
+import { SettingsExample } from './pages/examples/SettingsExample';
+import { ProductsExample } from './pages/examples/ProductsExample';
+import { BoardExample } from './pages/examples/BoardExample';
+import { CheckoutExample } from './pages/examples/CheckoutExample';
 import { ButtonSection } from './pages/components/ButtonSection';
 import { CardSection } from './pages/components/CardSection';
 import { BadgeSection } from './pages/components/BadgeSection';
@@ -199,6 +206,22 @@ function ComponentPage() {
   return <Page />;
 }
 
+const EXAMPLE_PAGES: Record<string, () => React.JSX.Element> = {
+  dashboard: DashboardExample,
+  login: LoginExample,
+  settings: SettingsExample,
+  products: ProductsExample,
+  board: BoardExample,
+  checkout: CheckoutExample,
+};
+
+function ExamplePage() {
+  const { name } = useParams();
+  const Page = name ? EXAMPLE_PAGES[name] : undefined;
+  if (!Page) return <NotFound />;
+  return <Page />;
+}
+
 /** Scroll to top and sync the document title on every route change. */
 function RouteEffects() {
   const { pathname } = useLocation();
@@ -321,7 +344,7 @@ export default function App() {
                   <NavLink
                     key={item.path}
                     to={item.path}
-                    end={item.path === '/'}
+                    end={item.path === '/' || item.path === '/examples'}
                     className={({ isActive }) => (isActive ? 'is-active' : undefined)}
                     onClick={() => setNavOpen(false)}
                   >
@@ -343,6 +366,8 @@ export default function App() {
           <Route path="/principles" element={<Principles />} />
           <Route path="/tokens" element={<Tokens />} />
           <Route path="/accessibility" element={<Accessibility />} />
+          <Route path="/examples" element={<ExamplesIndex />} />
+          <Route path="/examples/:name" element={<ExamplePage />} />
           <Route path="/components/:name" element={<ComponentPage />} />
           <Route path="/getting-started" element={<GettingStarted />} />
           <Route path="*" element={<NotFound />} />

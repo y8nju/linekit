@@ -893,3 +893,271 @@ body {
     padding: 28px 22px;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Examples                                                            */
+/* ------------------------------------------------------------------ */
+
+.g-ex-head {
+  margin-top: 14px;
+}
+
+.g-ex-used {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 22px;
+}
+
+.g-ex-used-label {
+  font-family: var(--lk-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lk-text-muted);
+  margin-right: 4px;
+}
+
+.g-ex-used-link {
+  text-decoration: none;
+}
+
+.g-ex-used-link:hover {
+  outline: 1px dashed var(--lk-line);
+  outline-offset: 2px;
+}
+
+/* The example screen itself, framed like a sheet of drafting paper. */
+.g-ex-canvas {
+  border: 2px solid var(--lk-line);
+  outline: 1px dashed var(--lk-line-soft);
+  outline-offset: 5px;
+  background: var(--lk-bg);
+  padding: 28px;
+  margin: 6px 0 8px;
+}
+
+.g-ex-appbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  border-bottom: 3px double var(--lk-line);
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+}
+
+.g-ex-appbar-title {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.g-ex-appbar-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--lk-text-muted);
+}
+
+.g-ex-spacer {
+  margin-left: auto;
+}
+
+.g-ex-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.g-ex-row-between {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.g-ex-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.g-ex-muted {
+  color: var(--lk-text-muted);
+  font-size: 13.5px;
+}
+
+.g-ex-small {
+  font-size: 13px;
+}
+
+.g-ex-strong {
+  font-weight: 700;
+}
+
+.g-ex-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+.g-ex-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.g-ex-cols-even {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.g-ex-form {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.g-ex-center {
+  text-align: center;
+}
+
+.g-ex-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--lk-line-soft) 0,
+    var(--lk-line-soft) 1px,
+    transparent 1px,
+    transparent 7px
+  );
+}
+
+/* Bar chart drawn with hatched fills instead of color blocks. */
+.g-ex-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.g-ex-bar-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.g-ex-bar-track {
+  border: 1px solid var(--lk-line-soft);
+  height: 18px;
+  position: relative;
+}
+
+.g-ex-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-right: 2px solid var(--lk-line);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--lk-line-medium) 0,
+    var(--lk-line-medium) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+
+.g-ex-bar-value {
+  font-family: var(--lk-font-num);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Product thumbnails: line-drawn placeholders, no imagery. */
+.g-ex-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.g-ex-thumb {
+  aspect-ratio: 4 / 3;
+  border: 1px dashed var(--lk-line-soft);
+  display: grid;
+  place-items: center;
+  font-family: var(--lk-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--lk-text-muted);
+  margin-bottom: 12px;
+}
+
+.g-ex-price {
+  font-family: var(--lk-font-num);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.g-ex-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  font-size: 14px;
+}
+
+.g-ex-summary-row.is-total {
+  border-top: 3px double var(--lk-line);
+  margin-top: 6px;
+  padding-top: 12px;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.g-ex-setting-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--lk-line-soft);
+}
+
+.g-ex-setting-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.g-ex-setting-row:first-child {
+  padding-top: 0;
+}
+
+.g-ex-setting-text {
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.g-ex-setting-text p {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: var(--lk-text-muted);
+}
+
+@media (max-width: 860px) {
+  .g-ex-canvas {
+    padding: 20px 16px;
+  }
+
+  .g-ex-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .g-ex-bar-row {
+    grid-template-columns: 36px minmax(0, 1fr) 56px;
+  }
+}

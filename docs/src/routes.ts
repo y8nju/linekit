@@ -21,6 +21,13 @@ const component = (id: string, label: string): GuideRoute => ({
   title: { ko: `linekit - ${label}`, en: `linekit - ${label}` },
 });
 
+const example = (id: string, ko: string, en: string): GuideRoute => ({
+  path: `/examples/${id}`,
+  id: `example-${id}`,
+  label: { ko, en },
+  title: { ko: `linekit - ${ko}`, en: `linekit - ${en}` },
+});
+
 export const NAV: GuideGroup[] = [
   {
     title: { ko: '가이드', en: 'Guide' },
@@ -58,6 +65,23 @@ export const NAV: GuideGroup[] = [
         label: { ko: '접근성', en: 'Accessibility' },
         title: { ko: 'linekit - 접근성', en: 'linekit - Accessibility' },
       },
+    ],
+  },
+  {
+    title: { ko: '예시', en: 'Examples' },
+    items: [
+      {
+        path: '/examples',
+        id: 'examples',
+        label: { ko: '한눈에 보기', en: 'Overview' },
+        title: { ko: 'linekit - 예시', en: 'linekit - Examples' },
+      },
+      example('dashboard', '대시보드', 'Dashboard'),
+      example('login', '로그인', 'Login'),
+      example('settings', '설정', 'Settings'),
+      example('products', '상품 목록', 'Products'),
+      example('board', '게시판', 'Board'),
+      example('checkout', '주문·결제', 'Checkout'),
     ],
   },
   {
