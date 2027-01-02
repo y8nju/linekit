@@ -88,6 +88,7 @@ export const NAV: GuideGroup[] = [
       example('products', '상품 목록', 'Products'),
       example('board', '게시판', 'Board'),
       example('checkout', '주문·결제', 'Checkout'),
+      example('theme-playground', '테마 플레이그라운드', 'Theme Playground'),
     ],
   },
   {

@@ -1148,9 +1148,143 @@ body {
   color: var(--lk-text-muted);
 }
 
+/* Theme playground: controls stay in the guide theme; only the LkTheme
+   preview below them repaints with the picked accent / canvas mode. */
+.g-ex-theme-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px 24px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+
+.g-ex-theme-label {
+  display: block;
+  font-family: var(--lk-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lk-text-muted);
+  margin-bottom: 8px;
+}
+
+.g-ex-theme-accent-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.g-ex-theme-color {
+  width: 48px;
+  height: 38px;
+  padding: 2px;
+  border: 1px solid var(--lk-line);
+  border-radius: 0;
+  background: var(--lk-bg);
+  cursor: pointer;
+}
+
+.g-ex-theme-color::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.g-ex-theme-color::-webkit-color-swatch {
+  border: 0;
+  border-radius: 0;
+}
+
+.g-ex-theme-color::-moz-color-swatch {
+  border: 0;
+  border-radius: 0;
+}
+
+.g-ex-theme-hex {
+  width: 118px;
+  padding: 8px 10px;
+  border: 1px solid var(--lk-line);
+  border-radius: 0;
+  background: var(--lk-bg);
+  color: var(--lk-text);
+  font-family: var(--lk-font-mono);
+  font-size: 13.5px;
+}
+
+.g-ex-theme-hex[aria-invalid='true'] {
+  border-style: dashed;
+}
+
+.g-ex-theme-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.g-ex-theme-preset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px dashed var(--lk-line-soft);
+  border-radius: 0;
+  background: transparent;
+  color: var(--lk-text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.g-ex-theme-preset:hover {
+  border-style: solid;
+  border-color: var(--lk-line-medium);
+}
+
+.g-ex-theme-preset.is-active {
+  border-style: solid;
+  border-color: var(--lk-line);
+  font-weight: 700;
+}
+
+.g-ex-theme-preset:focus-visible,
+.g-ex-theme-color:focus-visible,
+.g-ex-theme-hex:focus-visible {
+  outline: 1px dashed var(--lk-line);
+  outline-offset: 2px;
+}
+
+.g-ex-theme-preset-dot {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--lk-line-soft);
+}
+
+.g-ex-theme-contrast {
+  margin: 10px 0 0;
+  font-family: var(--lk-font-mono);
+  font-size: 12.5px;
+  color: var(--lk-text-muted);
+}
+
+.g-ex-theme-contrast.is-low {
+  color: var(--lk-text);
+  font-weight: 700;
+  text-decoration: underline dashed;
+  text-underline-offset: 3px;
+}
+
+/* The LkTheme container paints its own canvas; frame it as a sheet. */
+.g-ex-theme-preview {
+  border: 1px solid var(--lk-line);
+  padding: 20px;
+}
+
 @media (max-width: 860px) {
   .g-ex-canvas {
     padding: 20px 16px;
+  }
+
+  .g-ex-theme-preview {
+    padding: 16px;
   }
 
   .g-ex-cols {

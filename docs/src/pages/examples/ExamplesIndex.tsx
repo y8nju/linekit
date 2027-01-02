@@ -65,6 +65,13 @@ const STRINGS: Localized<{
         description: '배송 정보부터 결제, 배송 추적까지 단계별로 진행하는 주문 화면',
         components: ['Steps', 'RadioGroup', 'Timeline', 'Alert'],
       },
+      {
+        slug: 'theme-playground',
+        code: 'EX-07',
+        title: '테마 플레이그라운드',
+        description: '액센트 컬러와 다크 모드를 골라 미리보고 --lk-accent-rgb 스니펫을 복사하는 화면',
+        components: ['LkTheme', 'Button', 'Segmented', 'Card'],
+      },
     ],
   },
   en: {
@@ -114,6 +121,13 @@ const STRINGS: Localized<{
         title: 'Checkout',
         description: 'Step-by-step order flow from shipping to payment and delivery tracking',
         components: ['Steps', 'RadioGroup', 'Timeline', 'Alert'],
+      },
+      {
+        slug: 'theme-playground',
+        code: 'EX-07',
+        title: 'Theme Playground',
+        description: 'Pick an accent color and dark mode, preview live, and copy the --lk-accent-rgb snippet',
+        components: ['LkTheme', 'Button', 'Segmented', 'Card'],
       },
     ],
   },

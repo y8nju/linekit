@@ -26,6 +26,7 @@ import { SettingsExample } from './pages/examples/SettingsExample';
 import { ProductsExample } from './pages/examples/ProductsExample';
 import { BoardExample } from './pages/examples/BoardExample';
 import { CheckoutExample } from './pages/examples/CheckoutExample';
+import { ThemePlaygroundExample } from './pages/examples/ThemePlaygroundExample';
 import { ButtonSection } from './pages/components/ButtonSection';
 import { CardSection } from './pages/components/CardSection';
 import { BadgeSection } from './pages/components/BadgeSection';
@@ -214,6 +215,7 @@ const EXAMPLE_PAGES: Record<string, () => React.JSX.Element> = {
   products: ProductsExample,
   board: BoardExample,
   checkout: CheckoutExample,
+  'theme-playground': ThemePlaygroundExample,
 };
 
 function ExamplePage() {

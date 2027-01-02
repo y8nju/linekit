@@ -8,7 +8,7 @@
 - **순수 CSS 변수 토큰 + 컴포넌트 CSS**: Tailwind 없이 바로 사용할 수 있습니다.
 - **순수 `tsc` 빌드**: 별도 번들러 없이 ESM + `.d.ts` 타입 선언을 출력합니다.
 
-가이드와 컴포넌트만으로 조립한 화면 예시(대시보드·로그인·설정·상품 목록·게시판·주문·결제)는 [linekit 가이드](https://y8nju.github.io/linekit/)의 예시 메뉴에서 확인할 수 있습니다. 세트로 쓰는 squarekit 아이콘 69종도 가이드의 [아이콘 메뉴](https://y8nju.github.io/linekit/icons)에서 검색·복사할 수 있습니다.
+가이드와 컴포넌트만으로 조립한 화면 예시(대시보드·로그인·설정·상품 목록·게시판·주문·결제·테마 플레이그라운드)는 [linekit 가이드](https://y8nju.github.io/linekit/)의 예시 메뉴에서 확인할 수 있습니다. 세트로 쓰는 squarekit 아이콘 69종도 가이드의 [아이콘 메뉴](https://y8nju.github.io/linekit/icons)에서 검색·복사할 수 있습니다.
 
 ---
 
