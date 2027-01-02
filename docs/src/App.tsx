@@ -17,6 +17,7 @@ import { GettingStarted } from './pages/GettingStarted';
 import { Principles } from './pages/Principles';
 import { Tokens } from './pages/Tokens';
 import { Accessibility } from './pages/Accessibility';
+import { Icons } from './pages/Icons';
 import { NotFound } from './pages/NotFound';
 import { ExamplesIndex } from './pages/examples/ExamplesIndex';
 import { DashboardExample } from './pages/examples/DashboardExample';
@@ -366,6 +367,7 @@ export default function App() {
           <Route path="/principles" element={<Principles />} />
           <Route path="/tokens" element={<Tokens />} />
           <Route path="/accessibility" element={<Accessibility />} />
+          <Route path="/icons" element={<Icons />} />
           <Route path="/examples" element={<ExamplesIndex />} />
           <Route path="/examples/:name" element={<ExamplePage />} />
           <Route path="/components/:name" element={<ComponentPage />} />

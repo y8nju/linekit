@@ -8,7 +8,7 @@
 - **순수 CSS 변수 토큰 + 컴포넌트 CSS**: Tailwind 없이 바로 사용할 수 있습니다.
 - **순수 `tsc` 빌드**: 별도 번들러 없이 ESM + `.d.ts` 타입 선언을 출력합니다.
 
-가이드와 컴포넌트만으로 조립한 화면 예시(대시보드·로그인·설정·상품 목록·게시판·주문·결제)는 [linekit 가이드](https://y8nju.github.io/linekit/)의 예시 메뉴에서 확인할 수 있습니다.
+가이드와 컴포넌트만으로 조립한 화면 예시(대시보드·로그인·설정·상품 목록·게시판·주문·결제)는 [linekit 가이드](https://y8nju.github.io/linekit/)의 예시 메뉴에서 확인할 수 있습니다. 세트로 쓰는 squarekit 아이콘 69종도 가이드의 [아이콘 메뉴](https://y8nju.github.io/linekit/icons)에서 검색·복사할 수 있습니다.
 
 ---
 
@@ -167,6 +167,22 @@ import { LINEKIT_TOKENS, LINEKIT_DARK_TOKENS, LINEKIT_CSS_VARS } from 'linekit/t
 | `Timeline` | 사각 마커(완료 이중선/현재 굵은 선/대기 점선), `mode`(`left` / `alternate`), `reverse`, `boxed` |
 
 모든 컴포넌트의 기본 변형 이름은 `default`로 통일되어 있습니다(Button의 `primary`/`secondary`만 의미 기반 이름 유지).
+
+---
+
+## 아이콘
+
+linekit과 세트로 쓰는 아이콘은 별도 패키지 [squarekit](https://github.com/y8nju/squarekit)(24×24 격자, 각진 선, 69종)입니다. 가이드의 [아이콘 메뉴](https://y8nju.github.io/linekit/icons)에서 검색·카테고리 필터로 찾고, 클릭하면 JSX가 복사됩니다.
+
+```bash
+npm install github:y8nju/squarekit
+```
+
+```tsx
+import { SearchIcon } from 'squarekit';
+
+<SearchIcon size={24} />
+```
 
 ---
 

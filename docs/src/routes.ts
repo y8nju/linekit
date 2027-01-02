@@ -65,6 +65,12 @@ export const NAV: GuideGroup[] = [
         label: { ko: '접근성', en: 'Accessibility' },
         title: { ko: 'linekit - 접근성', en: 'linekit - Accessibility' },
       },
+      {
+        path: '/icons',
+        id: 'icons',
+        label: { ko: '아이콘', en: 'Icons' },
+        title: { ko: 'linekit - 아이콘', en: 'linekit - Icons' },
+      },
     ],
   },
   {
